@@ -1,6 +1,6 @@
 # Reader Quality Taskboard
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-04_
 
 Scope: improve the shared reading experience across every chapter and collection. Reading text always takes priority over decorative artwork. Preserve mobile/desktop layouts, word tapping, syllable modes, contextual meanings and narration behavior.
 
@@ -13,6 +13,8 @@ Scope: improve the shared reading experience across every chapter and collection
 
 | Priority | Task | Status | Acceptance criteria |
 |---|---|---|---|
+| P0 | Replace eager chapter/page loading with a shared request-driven content store | Implemented on branch; CI/deployment pending | Home loads only the app shell; Reading loads a small catalogue; chapter metadata and each page are separate requests; only requested pages are cached; Sahifa uses the same loader. |
+| P1 | Defer feature modules, translations and visual assets until requested | Implemented on branch; CI/deployment pending | Speaking, flags, reader enhancements and learner-language modules/styles load on their respective view/selection; illustrations and Concepts load only on explicit action. |
 | P0 | Keep lesson artwork out of the reading area | Merged in PR #57; CI and Pages deployment passed; physical browser review pending | The reading pane contains text only; artwork appears on demand in the Concepts modal. |
 | P0 | Remove child-facing external activity links | Implemented in PR #53; CI passed | No external activity or source URLs render in the child reading pane; plain attribution and Qur’an cross-references remain. |
 | P1 | Apply consistent vocabulary emphasis across all chapters | Implemented in PR #53; CI passed; visual review pending | New glossary words and key concepts use bold, varied colours; ordinary text stays calm; definitions, tapping and narration highlighting continue to work. |
@@ -38,6 +40,13 @@ Scope: improve the shared reading experience across every chapter and collection
 - [ ] Verify at 320px, 375px, tablet and desktop widths; reading pane must remain the dominant visual element.
 - [ ] Verify mobile Chrome narration on a physical device; confirm boundary-event fallback, pause/resume and speed changes.
 - [ ] Verify word-meaning dialog on phone and desktop, including Escape, outside click, focus return and definition audio.
+
+## Request-driven architecture acceptance checks
+- [x] A chapter catalogue contains metadata and page-file references only—no page paragraphs or media payloads.
+- [x] Every page has its own JSON file and is fetched only after chapter/page navigation requests it.
+- [x] Sahifa, ordinary stories, science and supplementary passages share the same generic loader.
+- [x] IndexedDB stores only pages already opened, keyed by content version.
+- [ ] Inspect browser Network panel to prove unrelated page files remain unrequested and revisit a page to confirm cache hits.
 
 ## Root-cause findings
 - [x] **Metadata registration order identified:** metadata was assigned before the six STEM chapters were appended. Their pages therefore had no chapterIndex, chapterPage, chapterLength or chapterMedia.
