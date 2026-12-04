@@ -203,41 +203,32 @@ function renderParagraph(paragraph){
 }
 function renderChapterCategoryFilters(){
  const host=$("chapterCategoryFilters");if(!host)return;
- // Count the live chapter registry, including every imported Sahifa supplication
- // and any future chapter category, rather than relying on a historic fixed total.
  const counts=Object.fromEntries(chapterCategories.map(category=>[category.id,readingChapters.filter(chapter=>chapter.category===category.id).length]));
- const allCount=readingChapters.length;
- host.innerHTML='<button class="category-filter '+(activeChapterCategory==="all"?"active":"")+'" data-category="all" type="button" aria-pressed="'+(activeChapterCategory==="all")+'">All <span>'+allCount+'</span></button>'+
+ host.innerHTML='<button class="category-filter '+(activeChapterCategory==="all"?"active":"")+'" data-category="all" type="button" aria-pressed="'+(activeChapterCategory==="all")+'">All <span>'+readingChapters.length+'</span></button>'+
  chapterCategories.map(category=>'<button class="category-filter category-'+category.color+' '+(activeChapterCategory===category.id?"active":"")+'" data-category="'+category.id+'" type="button" aria-pressed="'+(activeChapterCategory===category.id)+'" '+(counts[category.id]===0?'disabled title="More chapters coming soon"':'')+'><span class="category-filter-icon">'+category.icon+'</span>'+escapeHtml(category.label)+' <span>'+counts[category.id]+'</span></button>').join("");
 }
 function renderStoryLibrary(){
  const host=$("storyLibrary");if(!host)return;
+ if(!readingCatalog){host.innerHTML='<p class="reading-no-results">Open Reading to load the chapter catalogue.</p>';return;}
  renderChapterCategoryFilters();
  const query=($("chapterSearch")?.value||"").trim().toLowerCase();
  const matches=readingChapters.map((chapter,index)=>({chapter,index})).filter(({chapter})=>(activeChapterCategory==="all"||chapter.category===activeChapterCategory)&&(!query||[chapter.title,chapter.subtitle,chapter.source,chapter.takeaway,...(chapter.tags||[])].join(" ").toLowerCase().includes(query)));
  const count=$("chapterSearchCount");
- if(count){const category=chapterCategories.find(item=>item.id===activeChapterCategory);count.textContent=query?matches.length+" passage"+(matches.length===1?"":"s")+" found":activeChapterCategory==="all"?readingChapters.length+" passages to explore":matches.length+" passages · "+(category?category.label:"");}
- const search=$("chapterSearch");if(search)search.setAttribute("aria-label","Search all "+readingChapters.length+" reading passages");
- host.innerHTML=matches.length?matches.map(({chapter,index})=>'<button class="story-choice '+(index===storyPages[page].chapterIndex?"selected":"")+'" data-chapter="'+index+'" type="button"><span class="story-thumb">'+chapter.icon+'</span><span class="story-choice-copy"><b>'+escapeHtml(chapter.title)+'</b><small>'+escapeHtml(chapter.subtitle)+'</small><small class="story-category-label">'+escapeHtml(chapterCategories.find(item=>item.id===chapter.category)?.label||"")+'</small></span>'+(index===storyPages[page].chapterIndex?'<span class="choice-check">✓</span>':'')+'</button>').join(""):'<div class="reading-no-results">'+(activeChapterCategory!=="all"&&!readingChapters.some(chapter=>chapter.category===activeChapterCategory)?"More adventures in this collection are coming soon.":"No chapters match that search. Try another word.")+'</div>';
+ if(count){const category=chapterCategories.find(item=>item.id===activeChapterCategory);count.textContent=query?matches.length+" chapter"+(matches.length===1?"":"s")+" found":activeChapterCategory==="all"?readingChapters.length+" adventures to explore":matches.length+" chapters · "+(category?category.label:"");}
+ const search=$("chapterSearch");if(search)search.setAttribute("aria-label","Search all "+readingChapters.length+" reading chapters");
+ host.innerHTML=matches.length?matches.map(({chapter,index})=>'<button class="story-choice '+(index===activeChapterIndex?"selected":"")+'" data-chapter="'+index+'" type="button"><span class="story-thumb">'+chapter.icon+'</span><span class="story-choice-copy"><b>'+escapeHtml(chapter.title)+'</b><small>'+escapeHtml(chapter.subtitle||"Open this chapter to read its pages.")+'</small><small class="story-category-label">'+escapeHtml(chapterCategories.find(item=>item.id===chapter.category)?.label||"")+'</small></span>'+(index===activeChapterIndex?'<span class="choice-check">✓</span>':'')+'</button>').join(""):'<div class="reading-no-results">'+(activeChapterCategory!=="all"&&!readingChapters.some(chapter=>chapter.category===activeChapterCategory)?"More adventures in this collection are coming soon.":"No chapters match that search. Try another word.")+'</div>';
 }
 $("chapterCategoryFilters")?.addEventListener("click",event=>{
  const button=event.target.closest("[data-category]");if(!button||button.disabled)return;
  activeChapterCategory=button.dataset.category;renderChapterCategoryFilters();renderStoryLibrary();
- if(activeChapterCategory==="sahifa"&&!window.__littleLanternsSahifaHydrated){
-  const count=$("chapterSearchCount");if(count)count.textContent="Loading the complete 54-supplication collection…";
-  loadSahifaContent();
- }
 });
 $("chapterSearch")?.addEventListener("input",renderStoryLibrary);
-$("storyLibrary")?.addEventListener("click",event=>{
-  const button=event.target.closest("[data-chapter]");
-  if(!button)return;
-  if(isReadingStory)stopReading();
-  const chapter=readingChapters[Number(button.dataset.chapter)];
-  page=chapter.start;
-  renderStory();
-  syncReadingRoute();
-  closeChapterDrawer();
+$("storyLibrary")?.addEventListener("click",async event=>{
+ const button=event.target.closest("[data-chapter]");if(!button)return;
+ if(isReadingStory)stopReading();
+ const index=Number(button.dataset.chapter);
+ const loaded=await loadReadingPage(index,1);
+ if(loaded){syncReadingRoute();closeChapterDrawer();}
 });
 function openChapterDrawer(){
   closeSettingsDrawer(false);
