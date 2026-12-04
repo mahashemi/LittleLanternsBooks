@@ -99,4 +99,25 @@ const catalog={
  chapters
 };
 fs.writeFileSync(path.join(outputRoot,"catalog.json"),JSON.stringify(catalog));
-console.log("Built "+chapters.length+" chapters and "+catalog.pageCount+" page files; each page can be requested separately.");
+const searchTerms=new Map();
+for(const chapter of chapters){
+ const addTerms=text=>{
+  for(const word of String(text||"").toLowerCase().match(/[a-z0-9]+/g)||[]){
+   if(word.length<2)continue;
+   if(!searchTerms.has(word))searchTerms.set(word,new Set());
+   searchTerms.get(word).add(chapter.id);
+  }
+ };
+ addTerms([chapter.title,chapter.subtitle,chapter.takeaway,...(chapter.tags||[])].join(" "));
+ for(const relative of chapter.pageFiles){
+  const page=JSON.parse(fs.readFileSync(path.join(outputRoot,relative),"utf8"));
+  addTerms(page.title);
+  addTerms(page.paragraphs.join(" "));
+ }
+}
+const searchIndex={
+ schemaVersion:1,version:catalog.version,
+ terms:Object.fromEntries([...searchTerms.entries()].map(([term,ids])=>[term,[...ids]]))
+};
+fs.writeFileSync(path.join(outputRoot,"search-index.json"),JSON.stringify(searchIndex));
+console.log("Built "+chapters.length+" chapters, "+catalog.pageCount+" page files and an on-demand search index.");
