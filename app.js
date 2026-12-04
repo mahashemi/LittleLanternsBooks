@@ -321,12 +321,8 @@ function conceptMediaForPage(pageData){
  return {sprite:visual?"./assets/stem-illustrations.svg#"+visual:"./assets/reading-illustrations.svg#"+art,title:pageData.title||pageData.chapterTitle||"Explore the idea",alt:meaningfulAlt||(pageData.title||pageData.chapterTitle||"Lesson")+" illustration",caption,paragraphs};
 }
 function renderConceptExplorer(current){
- const chapter=readingChapters[current.chapterIndex];
- const pages=chapter?storyPages.slice(chapter.start,chapter.end+1):[current];
- const illustratedPages=pages.filter(pageData=>pageData.chapterMedia||pageData.media);
- conceptSlides=(illustratedPages.length?illustratedPages:[current]).map(conceptMediaForPage);
- if(!conceptSlides.length)conceptSlides=[conceptMediaForPage(current)];
- conceptSlideIndex=Math.max(0,conceptSlides.findIndex(slide=>slide.title===current.title));
+ conceptSlides=[conceptMediaForPage(current)];
+ conceptSlideIndex=0;
  showConceptSlide(conceptSlideIndex,false);
 }
 function prepareConceptNarration(text){
@@ -383,47 +379,51 @@ function openConceptModal(){
 }
 
 function renderStory(){
-  const current=storyPages[page];
-  $("storyTitle").textContent=current.chapterTitle||current.title;
-  $("storySubtitle").textContent=current.chapterSubtitle||"A story inspired by the Qur'anic account of Prophet Yusuf (peace be upon him).";
-  const safeChapterIndex=Number.isInteger(current.chapterIndex)?current.chapterIndex:readingChapters.findIndex(chapter=>page>=chapter.start&&page<=chapter.end);
-  const safeChapterPage=Number.isInteger(current.chapterPage)?current.chapterPage:1;
-  const safeChapterLength=Number.isInteger(current.chapterLength)?current.chapterLength:1;
-  $("readerTag").textContent=safeChapterIndex>=0?"READING CHAPTER "+String(safeChapterIndex+1).padStart(2,"0"):"READING";
-  $("pageCount").textContent="PAGE "+safeChapterPage+" OF "+safeChapterLength;
-  storyText.style.setProperty("font-size",fontSize+"px","important");
-  const reflectionHtml=current.chapterReflection&&current.chapterPage===current.chapterLength?'<aside class="islamic-reflection"><b>'+(current.chapterCategory==="sahifa"?"A little rhyme to remember":"Think with the Qur’an and Ahlulbayt")+'</b><p>'+linkQuranReferences(renderParagraph(current.chapterReflection),current.chapterReflection,current)+'</p></aside>':'';
-  storyText.innerHTML=current.paragraphs.map(p=>"<p>"+linkQuranReferences(renderParagraph(p),p,current)+"</p>").join("")+reflectionHtml;
-  const storySpeakButton=$("storySpeakButton");
-  if(storySpeakButton){
-    const chapterMeta=readingChapters[safeChapterIndex]||{};
-    storySpeakButton.dataset.storyTitle=current.chapterTitle||chapterMeta.title||current.title;
-    storySpeakButton.dataset.storyTakeaway=current.chapterTakeaway||chapterMeta.takeaway||"";
-    storySpeakButton.dataset.storyCategory=current.chapterCategory||chapterMeta.category||"";
-    storySpeakButton.dataset.storySummary=current.paragraphs.join(" ").slice(0,1200);
-  }
-  storyText.classList.toggle("word-borders-visible",showWordBorders);
-  $("previousPage").disabled=page===0;
-  $("nextPage").textContent=current.chapterPage===current.chapterLength?"Next chapter →":"Next page →";
-  $("progressDots").innerHTML=Array.from({length:current.chapterLength},(_,i)=>'<i class="'+(i===current.chapterPage-1?"on":"")+'"></i>').join("");
-  $("sourceNoteText").innerHTML=linkQuranSourceNote(current.chapterSource);
-  $("readingTakeaway").textContent=current.chapterTakeaway||"Read carefully, think deeply and choose one good action.";
-  $("storyArt").dataset.art=current.chapterArt||"dream";
-  $("storyArt").setAttribute("aria-label",current.chapterTitle+" illustration");
-  const media=current.chapterMedia||current.media;
-  const artHost=$("storyArt");
-  if(artHost){
-    const sprite=media&&media.visual?"./assets/stem-illustrations.svg#"+media.visual:"./assets/reading-illustrations.svg#"+(current.chapterArt||"dream");
-    const label=media&&media.alt?media.alt:(current.chapterTitle+" illustration");
-    artHost.innerHTML='<span class="art-sparkle art-sparkle-one" aria-hidden="true">✦</span><span class="art-sparkle art-sparkle-two" aria-hidden="true">✧</span><span class="art-illustration" aria-hidden="true"><svg viewBox="0 0 320 200" role="presentation" focusable="false"><use href="'+sprite+'" xlink:href="'+sprite+'"></use></svg></span>';
-    artHost.setAttribute("aria-label",label);
-    artHost.setAttribute("role","img");
-    artHost.classList.toggle("has-lesson-illustration",!!media);
-  }
-  renderConceptExplorer(current,media);
-  closeWordModal();
-  $("modeHint").textContent=mode==="syllables"?"Longer words are divided into syllables. Tap any word to hear it and explore its meaning.":mode==="mixed"?"Longer words are divided; shorter words stay whole. Tap any word to hear it and explore its meaning.":"Read in ordinary English spelling. Tap a word to hear it and explore its meaning.";
-  renderStoryLibrary();
+ const current=storyPages[0];
+ if(!current)return;
+ const chapter=readingChapters[activeChapterIndex]||{};
+ const safeChapterIndex=activeChapterIndex;
+ const safeChapterPage=currentPageNumber;
+ const safeChapterLength=chapter.pageCount||1;
+ $("storyTitle").textContent=chapter.title||current.title;
+ $("storySubtitle").textContent=chapter.subtitle||"Take your time. Every page is a new discovery.";
+ $("readerTag").textContent="READING CHAPTER "+String(safeChapterIndex+1).padStart(2,"0");
+ $("pageCount").textContent="PAGE "+safeChapterPage+" OF "+safeChapterLength;
+ storyText.style.setProperty("font-size",fontSize+"px","important");
+ const reflectionHtml=chapter.reflection&&safeChapterPage===safeChapterLength?'<aside class="islamic-reflection"><b>'+(chapter.category==="sahifa"?"A little rhyme to remember":"Think with the Qur’an and Ahlulbayt")+'</b><p>'+linkQuranReferences(renderParagraph(chapter.reflection),chapter.reflection,current)+'</p></aside>':"";
+ storyText.innerHTML=current.paragraphs.map(p=>"<p>"+linkQuranReferences(renderParagraph(p),p,current)+"</p>").join("")+reflectionHtml;
+ const storySpeakButton=$("storySpeakButton");
+ if(storySpeakButton){
+  storySpeakButton.dataset.storyTitle=chapter.title||current.title;
+  storySpeakButton.dataset.storyTakeaway=chapter.takeaway||"";
+  storySpeakButton.dataset.storyCategory=chapter.category||"";
+  storySpeakButton.dataset.storySummary=current.paragraphs.join(" ").slice(0,1200);
+ }
+ storyText.classList.toggle("word-borders-visible",showWordBorders);
+ $("previousPage").disabled=safeChapterIndex===0&&safeChapterPage===1;
+ $("nextPage").textContent=safeChapterPage===safeChapterLength?(safeChapterIndex===readingChapters.length-1?"Finish reading ✨":"Next chapter →"):"Next page →";
+ $("progressDots").innerHTML=Array.from({length:safeChapterLength},(_,i)=>'<i class="'+(i===safeChapterPage-1?"on":"")+'"></i>').join("");
+ $("sourceNoteText").innerHTML=linkQuranSourceNote(chapter.source);
+ $("readingTakeaway").textContent=chapter.takeaway||"Read carefully, think deeply and choose one good action.";
+ const artHost=$("storyArt");
+ if(artHost){
+  artHost.dataset.art=chapter.art||"dream";
+  artHost.innerHTML='<button class="art-load-button" type="button">✨ See this page’s illustration</button>';
+  artHost.setAttribute("aria-label",(chapter.title||current.title)+" illustration is available on request");
+  artHost.setAttribute("role","group");
+  artHost.classList.remove("has-lesson-illustration");
+  artHost.querySelector("button")?.addEventListener("click",()=>{
+   const media=current.media;
+   const sprite=media&&media.visual?"./assets/stem-illustrations.svg#"+media.visual:"./assets/reading-illustrations.svg#"+(chapter.art||"dream");
+   const label=media&&media.alt?media.alt:(chapter.title||current.title)+" illustration";
+   artHost.innerHTML='<span class="art-sparkle art-sparkle-one" aria-hidden="true">✦</span><span class="art-sparkle art-sparkle-two" aria-hidden="true">✧</span><span class="art-illustration" aria-hidden="true"><svg viewBox="0 0 320 200" role="presentation" focusable="false"><use href="'+sprite+'" xlink:href="'+sprite+'"></use></svg></span>';
+   artHost.setAttribute("aria-label",label);artHost.setAttribute("role","img");
+   artHost.classList.toggle("has-lesson-illustration",!!media);
+  },{once:true});
+ }
+ closeWordModal();
+ $("modeHint").textContent=mode==="syllables"?"Longer words are divided into syllables. Tap any word to hear it and explore its meaning.":mode==="mixed"?"Longer words are divided; shorter words stay whole. Tap any word to hear it and explore its meaning.":"Read in ordinary English spelling. Tap a word to hear it and explore its meaning.";
+ renderStoryLibrary();
 }
 function selectWord(target){
   openWordModal(target);
