@@ -413,6 +413,7 @@ function renderStory(){
  const current=storyPages[0];
  if(!current)return;
  $("readerLayout").classList.remove("is-library-home");
+ $("readingView").classList.remove("library-home");
  $("storySidebar").setAttribute("aria-hidden","true");
  closeChapterDrawer(false);
  const chapter=readingChapters[activeChapterIndex]||{};
@@ -929,6 +930,7 @@ async function loadReadingPage(chapterIndex,pageNumber){
 }
 function renderReaderEmptyState(){
  $("readerLayout").classList.add("is-library-home");
+ $("readingView").classList.add("library-home");
  $("storySidebar").setAttribute("aria-hidden","false");
  $("storyTitle").textContent="Choose a chapter";
  $("storySubtitle").textContent="Pick a story from the library to begin reading.";

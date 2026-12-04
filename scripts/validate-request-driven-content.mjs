@@ -48,6 +48,7 @@ assert.ok(readyStart>=0&&readyEnd>readyStart&&!app.slice(readyStart,readyEnd).in
 assert.ok(app.includes('if(!parts[1]){if(!storyPages[0])renderReaderEmptyState();return;}'),"A bare Reading route must show the catalogue without fetching a page.");
 assert.ok(app.includes("function renderReaderEmptyState()"),"The reader must show a clear empty state before a chapter is selected.");
 assert.ok(app.includes('$("readerLayout").classList.add("is-library-home")'),"The chapter catalogue must become the main Reading landing page before a page is selected.");
+assert.ok(app.includes('$("readingView").classList.add("library-home")'),"The mobile chapter landing must be allowed to scroll instead of being clipped to reader height.");
 assert.ok(app.includes('$("readerLayout").classList.remove("is-library-home")'),"Selecting a chapter must switch from the library landing to the reader.");
 assert.ok(app.includes('const current=storyPages[0];'),"A bare Reading route must not be rewritten as the first chapter before a page is selected.");
 assert.ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("chapter-landing-welcome"),"The Reading landing page must have a clear child-friendly introduction.");

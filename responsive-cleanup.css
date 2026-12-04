@@ -715,11 +715,11 @@ body.settings-drawer-open #readingView .settings-sidebar[aria-hidden="false"]{
 #readingView.active .reader-bottom .page-buttons .button{flex:0 0 auto;visibility:visible!important}
 #readingView.active .reader-lesson-inline{display:none}
 @media(max-width:760px){
-  #readingView.active.is-not-used{display:block}
-  #readingView.active>.page-heading{display:flex!important;padding:16px 1px 14px}
-  #readingView.active>.page-heading h1{font-size:26px}
-  #readingView.active>.page-heading p{display:block;font-size:10px}
-  #readingView.active>.page-heading .heading-emoji{width:38px;height:38px}
+  #readingView.active.library-home{height:auto;min-height:calc(100dvh - 70px);display:block;overflow:visible}
+  #readingView.active.library-home>.page-heading{display:flex!important;padding:16px 1px 14px}
+  #readingView.active.library-home>.page-heading h1{font-size:26px}
+  #readingView.active.library-home>.page-heading p{display:block;font-size:10px}
+  #readingView.active.library-home>.page-heading .heading-emoji{width:38px;height:38px}
   #readingView.active>.reader-layout.is-library-home{
     display:block!important;flex:0 0 auto!important;min-height:0!important;
     height:auto!important;overflow:visible!important;
@@ -746,7 +746,7 @@ body.settings-drawer-open #readingView .settings-sidebar[aria-hidden="false"]{
   #readingView.active>.reader-layout.is-library-home .story-choice-copy b{font-size:11px}
   #readingView.active>.reader-layout.is-library-home .story-choice-copy small{font-size:9px}
   #readingView.active>.reader-layout.is-library-home .sidebar-tip{display:none}
-  #readingView.active .reader-bottom{position:sticky;bottom:0;padding:7px 0 max(7px,env(safe-area-inset-bottom));background:#fffefa}
+  #readingView.active .reader-bottom{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:4px;padding:7px 0 max(7px,env(safe-area-inset-bottom));background:#fffefa}
   #readingView.active .reader-lesson-inline{
     display:inline-flex;align-items:center;justify-content:center;
     width:100%;min-height:30px;margin-top:5px;padding:5px 8px;
