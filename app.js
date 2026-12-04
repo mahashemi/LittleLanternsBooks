@@ -362,12 +362,15 @@ function hydrateSahifaContent(){
  if(!Array.isArray(importedSahifa)||importedSahifa.length!==54)return;
  const legacy=readingChapters.filter(c=>c.category==="sahifa"),rhymes={};
  const currentChapter=readingChapters[storyPages[page]?.chapterIndex]||null;
- const currentDua=Number(currentChapter?.title.match(/Dua\\s*(\\d+)/i)?.[1])||Number((location.hash||window.__initialLessonHash||"").match(/dua-(\\d+)/i)?.[1])||null;
- legacy.forEach(c=>{const m=c.title.match(/Dua\\s*(\\d+)/i);if(m&&c.rhyme)rhymes[Number(m[1])]=c.rhyme;});
+ const currentDua=Number(currentChapter?.title.match(/Dua\s*(\d+)/i)?.[1])||Number((location.hash||window.__initialLessonHash||"").match(/dua-(\d+)/i)?.[1])||null;
+ legacy.forEach(c=>{const m=c.title.match(/Dua\s*(\d+)/i);if(m&&c.rhyme)rhymes[Number(m[1])]=c.rhyme;});
  const insertAt=legacy.length?Math.min(...legacy.map(c=>readingChapters.indexOf(c))):readingChapters.length;
  const ranges=legacy.map(c=>({start:c.start,end:c.end})).sort((a,b)=>b.start-a.start);
+ const oldPage=page;
+ const removedBeforePage=ranges.reduce((total,range)=>total+Math.max(0,Math.min(range.end,oldPage-1)-range.start+1),0);
  // Remove the old short summaries wherever they sit, then shift later chapter offsets.
  for(const range of ranges)storyPages.splice(range.start,range.end-range.start+1);
+ page=Math.max(0,oldPage-removedBeforePage);
  for(const chapter of readingChapters){
   if(chapter.category==="sahifa")continue;
   const removedBefore=start=>ranges.reduce((total,range)=>total+Math.max(0,Math.min(range.end,start-1)-range.start+1),0);
@@ -375,7 +378,7 @@ function hydrateSahifaContent(){
   chapter.end-=removedBefore(chapter.end+1);
  }
  for(let i=readingChapters.length-1;i>=0;i--)if(readingChapters[i].category==="sahifa")readingChapters.splice(i,1);
- const split=paragraphs=>{const out=[];let group=[],words=0;paragraphs.forEach(p=>{const n=p.trim().split(/\\s+/).length;if(group.length&&(group.length>=5||words+n>480)){out.push(group);group=[];words=0;}group.push(p);words+=n;});if(group.length)out.push(group);return out.length?out:[["The source text is being prepared."]];};
+ const split=paragraphs=>{const out=[];let group=[],words=0;paragraphs.forEach(p=>{const n=p.trim().split(/\s+/).length;if(group.length&&(group.length>=5||words+n>480)){out.push(group);group=[];words=0;}group.push(p);words+=n;});if(group.length)out.push(group);return out.length?out:[["The source text is being prepared."]];};
  let chapterInsertIndex=Math.min(insertAt,readingChapters.length);
  importedSahifa.forEach(dua=>{const groups=split(dua.paragraphs||[]),start=storyPages.length;
   groups.forEach((paragraphs,i)=>storyPages.push({title:"Dua "+dua.number+(groups.length>1?" · Part "+(i+1):""),paragraphs}));
@@ -395,11 +398,12 @@ function hydrateSahifaContent(){
  if(currentDua){const match=readingChapters.find(c=>c.category==="sahifa"&&new RegExp("Dua\\\\s*"+currentDua+"\\\\s*:","i").test(c.title));if(match)page=match.start;}
  if(location.hash.startsWith("#/reading/"))applyLocationRouteForHydratedSahifa();
  else if(document.getElementById("readingView")?.classList.contains("active"))renderStory();
+ if(document.getElementById("rhymesView")?.classList.contains("active"))window.renderRhymesView?.();
  renderStoryLibrary();
 }
 function applyLocationRouteForHydratedSahifa(){
  const slug=location.hash.split("?")[0].split("/").pop()||"";
- const match=slug.match(/(?:sahifa-)?dua-(\\d+)/i);
+ const match=slug.match(/(?:sahifa-)?dua-(\d+)/i);
  if(match){const chapter=readingChapters.find(c=>c.category==="sahifa"&&new RegExp("Dua\\\\s*"+Number(match[1])+"\\\\s*:","i").test(c.title));if(chapter){page=chapter.start;renderStory();activateView("reading",false);history.replaceState({view:"reading"},"",currentLessonRoute());return;}}
  applyLocationRoute();
 }
