@@ -48,7 +48,7 @@ The build-only source files live under `_tools/` (excluded from the published si
 
 The workflow in `.github/workflows/pages.yml` deploys the repository root to GitHub Pages when changes are pushed to `main`.
 
-In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions** if it is not already selected.
+In GitHub, keep **Settings → Pages → Build and deployment → Source** set to **Deploy from a branch**, using **main** and the **/(root)** folder. GitHub’s native Pages build publishes the committed site; the repository workflow validates and prepares generated page content before that build.
 
 ## Editorial principles
 
