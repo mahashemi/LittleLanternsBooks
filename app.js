@@ -433,6 +433,7 @@ function renderStory(){
  }
  storyText.classList.toggle("word-borders-visible",showWordBorders);
  $("previousPage").disabled=safeChapterIndex===0&&safeChapterPage===1;
+ $("nextPage").disabled=false;
  $("nextPage").textContent=safeChapterPage===safeChapterLength?(safeChapterIndex===readingChapters.length-1?"Finish reading ✨":"Next chapter →"):"Next page →";
  $("progressDots").innerHTML=Array.from({length:safeChapterLength},(_,i)=>'<i class="'+(i===safeChapterPage-1?"on":"")+'"></i>').join("");
  $("sourceNoteText").innerHTML=linkQuranSourceNote(chapter.source);
