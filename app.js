@@ -279,8 +279,8 @@ $("chapterDrawerToggle").addEventListener("click",()=>{
   document.body.classList.contains("chapter-drawer-open")?closeChapterDrawer():openChapterDrawer();
 });
 $("conceptExplorerToggle").addEventListener("click",openConceptModal);
-$("previousConcept").addEventListener("click",()=>showConceptSlide(conceptSlideIndex-1,true));
-$("nextConcept").addEventListener("click",()=>showConceptSlide(conceptSlideIndex+1,true));
+$("previousConcept").addEventListener("click",()=>navigateConceptPage(-1));
+$("nextConcept").addEventListener("click",()=>navigateConceptPage(1));
 $("hearConcept").addEventListener("click",()=>{const slide=conceptSlides[conceptSlideIndex];if(slide)speakConceptNarration(slide.caption||slide.alt);});
 $("closeConceptModal").addEventListener("click",()=>$("conceptModal").close());
 $("conceptModal").addEventListener("click",event=>{if(event.target===$("conceptModal"))$("conceptModal").close();});
@@ -381,11 +381,24 @@ function showConceptSlide(index,announce){
  $("conceptModalDescription").textContent=slide.caption;
  const words=[...new Set((slide.paragraphs.join(" ").toLowerCase().match(/[a-z]+/g))||[])].filter(word=>keyConceptWords.has(word)).slice(0,8);
  $("conceptTags").innerHTML=words.length?words.map(word=>'<span class="concept-tag">'+escapeHtml(word)+'</span>').join(""):'';
- $("conceptSlideCount").textContent=(conceptSlideIndex+1)+" of "+conceptSlides.length;
- $("previousConcept").disabled=conceptSlideIndex===0;
- $("nextConcept").disabled=conceptSlideIndex===conceptSlides.length-1;
- $("nextConcept").textContent=conceptSlideIndex===conceptSlides.length-1?"All explored ✓":"Next ✨";
+ const chapter=readingChapters[activeChapterIndex]||{};
+ $("conceptSlideCount").textContent="Page "+currentPageNumber+" of "+(chapter.pageCount||1);
+ $("previousConcept").disabled=conceptSlideIndex===0&&currentPageNumber===1;
+ $("nextConcept").disabled=conceptSlideIndex===conceptSlides.length-1&&currentPageNumber===(chapter.pageCount||1);
+ $("nextConcept").textContent=$("nextConcept").disabled?"All explored ✓":"Next ✨";
  if(announce)speakConceptNarration(slide.caption||slide.alt);
+}
+async function navigateConceptPage(direction){
+ if(conceptSlideIndex+direction>=0&&conceptSlideIndex+direction<conceptSlides.length){showConceptSlide(conceptSlideIndex+direction,true);return;}
+ const chapter=readingChapters[activeChapterIndex];
+ const targetPage=currentPageNumber+direction;
+ if(!chapter||targetPage<1||targetPage>chapter.pageCount)return;
+ if(isReadingStory)stopReading();
+ if(await loadReadingPage(activeChapterIndex,targetPage)){
+  syncReadingRoute();
+  renderConceptExplorer(storyPages[0]);
+  showConceptSlide(0,true);
+ }
 }
 function openConceptModal(){
  closeWordModal();
