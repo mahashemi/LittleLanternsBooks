@@ -33,7 +33,7 @@ Then visit http://localhost:8000.
 
 Reading content is generated into a lightweight catalogue and one JSON file per page. The browser requests the catalogue only when the Reading or Rhymes view is opened, then requests a page only when the learner opens that chapter or navigates to that page. It does not download the rest of the chapter or the full collection. This applies equally to ordinary stories, STEM lessons, supplementary passages and all 54 complete Sahifa supplications.
 
-Already requested pages are cached in memory and in versioned IndexedDB storage. The cache is not prefilled with the whole library. Reader enhancements, speaking practice, flags and learner-language translations are loaded only when their feature is opened or selected. Page illustrations are fetched only after the learner asks to see them; concept content is prepared when the Concepts dialog opens.
+Already requested pages are cached in memory and in versioned IndexedDB storage. The cache is not prefilled with the whole library. Full-text search has its own compact index, which is fetched only after a learner starts searching. Reader enhancements, speaking practice, flags and learner-language translations are loaded only when their feature is opened or selected. Page illustrations are fetched only after the learner asks to see them; concept content is prepared when the Concepts dialog opens.
 
 To build the generated page store before serving the site locally:
 
