@@ -385,7 +385,7 @@ function hydrateSahifaContent(){
   readingChapters.splice(chapterInsertIndex++,0,{title:"Sahifa · Dua "+dua.number+": "+dua.title,icon:"🌙",category:"sahifa",tags:["sahifa","dua",...(dua.themes||[])],subtitle:"The complete English supplication, presented in its original sequence.",source:"Al-Sahifa al-Sajjadiyya, Supplication "+dua.number+". Full English translation from the duas.org edition; see About & Sources for attribution.",sourceUrl:dua.sourcePageUrl,sourceLabel:"Open English source at duas.org",art:"stars",takeaway:"Read slowly and reflect on the Imam’s words.",rhyme:rhymes[dua.number]||"",start,end:storyPages.length-1,contentId:dua.id,contentType:"primary-supplication"});
  });
  // Rebuild page metadata after the lazy corpus has replaced the legacy summaries.
- readingChapters.forEach((chapter,index)=>{
+ for(const [index,chapter] of readingChapters.entries()){
   for(let i=chapter.start;i<=chapter.end;i++)Object.assign(storyPages[i],{
    chapterTitle:chapter.title,chapterSubtitle:chapter.subtitle,chapterSource:chapter.source,
    chapterArt:chapter.art,chapterIcon:chapter.icon,chapterTakeaway:chapter.takeaway,chapterReflection:chapter.reflection,
