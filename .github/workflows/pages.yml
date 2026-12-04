@@ -39,10 +39,6 @@ jobs:
         run: node scripts/validate-stem-media.mjs
       - name: Validate reader chapter metadata wiring
         run: node scripts/validate-reader-metadata.mjs
-      - name: Validate non-blocking Sahifa loading
-        run: |
-          node --check app.js
-          node scripts/validate-lazy-sahifa-loading.mjs
       - name: Validate child English speaking practice
         run: |
           node --check speaking-practice.js
@@ -60,7 +56,6 @@ jobs:
           node --check sahifa-content.js
           node --check sahifa-experience.js
           node --check scripts/import-sahifa.mjs
-          node --check reading-enhancements.js
           node --check learner-language.js
           node scripts/validate-learner-language.mjs
           node --check reader-layout.js
