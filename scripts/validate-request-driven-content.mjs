@@ -16,6 +16,8 @@ for(const chapter of catalog.chapters){
  assert.ok(chapter.id&&!ids.has(chapter.id),"Chapter IDs must be unique and stable.");
  ids.add(chapter.id);
  assert.ok(Array.isArray(chapter.pageFiles)&&chapter.pageFiles.length===chapter.pageCount);
+ assert.ok(!("paragraphs" in chapter),"Catalogue entries must not contain page text.");
+ assert.ok(!("media" in chapter),"Page illustrations must stay in page payloads.");
  for(let i=0;i<chapter.pageFiles.length;i++){
   const file=path.join(root,"content","reading",chapter.pageFiles[i]);
   assert.ok(fs.existsSync(file),"Missing on-demand page file: "+chapter.pageFiles[i]);
@@ -30,6 +32,12 @@ for(const chapter of catalog.chapters){
 assert.equal(pageCount,catalog.pageCount);
 const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
 assert.ok(app.includes("async function loadReadingPage("),"Reader must fetch pages through the shared content loader.");
+assert.ok(app.includes("async function loadReadingCatalog("),"The chapter catalogue must have a shared loader.");
+assert.ok(app.includes("async function loadReaderAssets("),"Reader enhancements must be loaded on demand.");
+assert.ok(app.includes("loadStyleOnce(\"./speaking-practice.css\")"),"Speaking assets must be loaded only when the speech view is opened.");
+assert.ok(app.includes("loadScriptOnce(\"./learner-language.js\")"),"Translations must be loaded only when a learner selects a language.");
+assert.ok(app.includes("art-load-button"),"Illustrations must have an explicit on-demand control.");
+assert.ok(app.includes("if(storyPages[0])renderConceptExplorer(storyPages[0])"),"Concept media must load only when the explorer is opened.");
 assert.ok(app.includes("indexedDB.open("),"Requested pages must be cached locally.");
 assert.ok(app.includes('fetch(url,{cache:"force-cache"})'),"Page payloads should use browser caching.");
 assert.ok(!app.includes("const storyPages = ["),"The app shell must not embed chapter/page content.");
