@@ -13,8 +13,9 @@ Scope: improve the shared reading experience across every chapter and collection
 
 | Priority | Task | Status | Acceptance criteria |
 |---|---|---|---|
-| P0 | Replace eager chapter/page loading with a shared request-driven content store | Implemented on branch; CI/deployment pending | Home loads only the app shell; Reading loads a small catalogue; chapter metadata and each page are separate requests; only requested pages are cached; Sahifa uses the same loader. |
-| P1 | Defer feature modules, translations and visual assets until requested | Implemented on branch; CI/deployment pending | Speaking, flags, reader enhancements and learner-language modules/styles load on their respective view/selection; illustrations and Concepts load only on explicit action. |
+| P0 | Replace eager chapter/page loading with a shared request-driven content store | Merged in PR #72; all CI checks and Pages deployment passed; real-browser network review pending | Home loads only the app shell; Reading loads a small catalogue; chapter metadata and each page are separate requests; only requested pages are cached; Sahifa uses the same loader. |
+| P1 | Defer feature modules, translations and visual assets until requested | Merged in PR #72; all CI checks and Pages deployment passed; real-browser network review pending | Speaking, flags, reader enhancements and learner-language modules/styles load on their respective view/selection; illustrations and Concepts load only on explicit action. |
+| P0 | Persist generated page files for both GitHub Pages build paths | Merged in PR #73; 291-file content-store commit published; Pages build succeeded | The deterministic build commits the catalogue, search index and all page JSON files; unchanged builds create no repeated commits. |
 | P0 | Keep lesson artwork out of the reading area | Merged in PR #57; CI and Pages deployment passed; physical browser review pending | The reading pane contains text only; artwork appears on demand in the Concepts modal. |
 | P0 | Remove child-facing external activity links | Implemented in PR #53; CI passed | No external activity or source URLs render in the child reading pane; plain attribution and Qur’an cross-references remain. |
 | P1 | Apply consistent vocabulary emphasis across all chapters | Implemented in PR #53; CI passed; visual review pending | New glossary words and key concepts use bold, varied colours; ordinary text stays calm; definitions, tapping and narration highlighting continue to work. |
@@ -46,6 +47,9 @@ Scope: improve the shared reading experience across every chapter and collection
 - [x] Every page has its own JSON file and is fetched only after chapter/page navigation requests it.
 - [x] Sahifa, ordinary stories, science and supplementary passages share the same generic loader.
 - [x] IndexedDB stores only pages already opened, keyed by content version.
+- [x] Generated page JSON files are committed so branch-based and Actions-based Pages builds publish the same content.
+- [x] Deterministic content hashing prevents deployment loops when generated files are unchanged.
+- [x] Full-text search uses a separate index requested only after the learner searches.
 - [ ] Inspect browser Network panel to prove unrelated page files remain unrequested and revisit a page to confirm cache hits.
 
 ## Root-cause findings
