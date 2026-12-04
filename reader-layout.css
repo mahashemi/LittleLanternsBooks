@@ -673,3 +673,14 @@ body.reader-immersive #readingView.active .story-reading-stage{flex:1;min-height
  #readingView.active .reader-drawer-toolbar .button{padding:7px 8px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.concept-navigation button{transition:none}}
+
+
+/* Illustrations are fetched only after a learner asks to see them. */
+.story-art .art-load-button{
+ position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;
+ min-height:44px;padding:10px 16px;border:1px solid rgba(115,91,65,.2);
+ border-radius:999px;background:rgba(255,255,255,.82);color:#69533c;
+ font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 5px 16px rgba(80,60,35,.08);
+}
+.story-art .art-load-button:hover{transform:translateY(-1px);background:#fff;}
+.story-art .art-load-button:focus-visible{outline:3px solid #8a73c9;outline-offset:3px;}

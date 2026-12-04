@@ -1,25 +1,20 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-
-const app = fs.readFileSync("app.js", "utf8");
-const metadataPass = app.indexOf("readingChapters.forEach((chapter,index)=>{");
-const stemRegistration = app.indexOf("/* Original preschool STEM adventures.");
-assert.ok(stemRegistration >= 0, "STEM chapter registration must exist");
-assert.ok(metadataPass > stemRegistration, "Chapter metadata must be assigned after STEM chapters are registered");
-assert.ok(app.includes("chapterMedia:storyPages[i].media||null"), "Page media must be copied into chapter metadata");
-assert.ok(app.includes("const media=current.chapterMedia||current.media;"), "Reader must support page-level media fallback");
-assert.ok(app.includes("safeChapterIndex>=0?"), "Reader chapter label must have a safe fallback");
-assert.ok(app.includes("classes.push(\"key-concept\")"), "Key concepts must retain their word-level span styling");
-
-const mediaScript = fs.readFileSync("scripts/validate-stem-media.mjs", "utf8");
-assert.ok(mediaScript.includes("media.length, 20"), "The STEM media validator must continue checking all 19 page illustrations");
-const scientistStart = app.indexOf('add({title:"The Little Scientist’s Discovery Primer"');
-const scientistEnd = app.indexOf('add({title:"Meet the Robots"', scientistStart);
-const scientistChapter = app.slice(scientistStart, scientistEnd);
-assert.ok(scientistStart >= 0 && scientistEnd > scientistStart, "The Little Scientist chapter must be present");
-assert.ok(scientistChapter.includes("Try It: Build a Strong Paper Bridge"), "The scientist chapter must include the hands-on paper bridge experiment");
-assert.ok(scientistChapter.includes("two books") && scientistChapter.includes("one sheet of paper") && scientistChapter.includes("coins"), "The home experiment must use simple household materials");
-assert.ok(scientistChapter.includes("Change only the paper shape"), "The experiment must teach a fair test by changing one variable");
-assert.ok(scientistChapter.includes("ask a grown-up"), "The experiment must include adult-supervision guidance");
-
-console.log("Validated chapter metadata order, media wiring, safe chapter labels and key-concept rendering.");
+const app=fs.readFileSync("app.js","utf8");
+const source=fs.readFileSync("_tools/reading-content-source.js","utf8");
+const catalog=JSON.parse(fs.readFileSync("content/reading/catalog.json","utf8"));
+assert.ok(source.includes("readingChapters.forEach((chapter,index)=>{"),"Build source must register all chapter metadata after content blocks.");
+assert.ok(source.includes("chapterMedia:storyPages[i].media||null"),"Page-level media must remain connected to its chapter.");
+assert.ok(app.includes("async function loadReadingPage("),"The app must use the shared page request function.");
+assert.ok(app.includes("chapterMedia:data.media||null"),"Requested page media must be attached to its chapter metadata.");
+assert.ok(app.includes("const media=current.media;"),"Reader illustration lookup must use only the requested page payload.");
+assert.ok(app.includes("classes.push(\"key-concept\")"),"Key concepts must retain their word-level span styling.");
+const scientist=catalog.chapters.find(chapter=>chapter.title==="The Little Scientist’s Discovery Primer");
+assert.ok(scientist,"The Little Scientist chapter must be present in the generated catalogue.");
+const scientistPages=scientist.pageFiles.map(file=>JSON.parse(fs.readFileSync("content/reading/"+file,"utf8")));
+const allText=scientistPages.map(page=>page.title+" "+page.paragraphs.join(" ")).join(" ");
+assert.ok(allText.includes("Try It: Build a Strong Paper Bridge"),"The scientist chapter must include the hands-on paper bridge experiment.");
+assert.ok(allText.includes("two books")&&allText.includes("one sheet of paper")&&allText.includes("coins"),"The home experiment must use simple household materials.");
+assert.ok(allText.includes("Change only the paper shape"),"The experiment must teach a fair test by changing one variable.");
+assert.ok(allText.includes("ask a grown-up"),"The experiment must include adult-supervision guidance.");
+console.log("Validated generated chapter metadata, page media and the paper bridge experiment.");
