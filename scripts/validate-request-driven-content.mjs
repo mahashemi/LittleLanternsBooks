@@ -79,4 +79,16 @@ assert.ok(workflow.includes("git add assets/flags data/sahifa/core.json sahifa-c
 assert.ok(!workflow.includes("actions/deploy-pages"),"Do not run a duplicate Actions deployment alongside the native branch Pages build.");
 const enhancements=fs.readFileSync(path.join(root,"reading-enhancements.js"),"utf8");
 assert.ok(!enhancements.includes("const newChapters = ["),"Supplementary chapters must live in the page store, not the browser bundle.");
+
+assert.ok(html.includes('id="homeStoryLibrary"')&&html.includes('id="homeCategoryFilters"')&&html.includes('id="homeChapterSearch"'),"The home page must expose its searchable, filterable story library.");
+assert.ok(app.includes("function renderHomeLibrary()"),"The home story tiles must be rendered from the lightweight reading catalogue.");
+assert.ok(app.includes('else if(view==="home"){await loadReadingCatalog();renderHomeLibrary();}'),"Returning home must refresh the catalogue view without requesting story pages.");
+assert.ok(app.includes('if(view!=="reading")document.body.classList.remove("reader-immersive")'),"Leaving the reader must reset immersive mode so the home page can scroll.");
+const globalCss=fs.readFileSync(path.join(root,"styles.css"),"utf8");
+assert.ok(globalCss.includes("body:not(.reader-immersive){overflow-y:auto!important}"),"The normal site document must retain vertical scrolling.");
+assert.ok(globalCss.includes("#homeView.active{display:block;height:auto;min-height:0;overflow:visible"),"The home view must not be trapped in a fixed-height scrolling container.");
+assert.ok(globalCss.includes(".home-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),"Home stories must use a responsive tile grid.");
+assert.ok(globalCss.includes(".home-category-filters{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}"),"Home topic filters must wrap on larger screens.");
+assert.ok(globalCss.includes("overflow-x:auto;overflow-y:hidden;padding:1px 1px 8px;scrollbar-width:thin"),"Mobile topic filters must scroll horizontally without trapping page scrolling.");
+
 console.log("Request-driven content validated: "+catalog.chapterCount+" chapters, "+catalog.pageCount+" separately requested pages.");
