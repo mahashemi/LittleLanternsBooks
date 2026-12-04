@@ -12,7 +12,7 @@ assert.ok(app.includes("classes.push(\"key-concept\")"),"Key concepts must retai
 const scientist=catalog.chapters.find(chapter=>chapter.title==="The Little Scientist’s Discovery Primer");
 assert.ok(scientist,"The Little Scientist chapter must be present in the generated catalogue.");
 const scientistPages=scientist.pageFiles.map(file=>JSON.parse(fs.readFileSync("content/reading/"+file,"utf8")));
-const allText=scientistPages.flatMap(page=>page.paragraphs).join(" ");
+const allText=scientistPages.map(page=>page.title+" "+page.paragraphs.join(" ")).join(" ");
 assert.ok(allText.includes("Try It: Build a Strong Paper Bridge"),"The scientist chapter must include the hands-on paper bridge experiment.");
 assert.ok(allText.includes("two books")&&allText.includes("one sheet of paper")&&allText.includes("coins"),"The home experiment must use simple household materials.");
 assert.ok(allText.includes("Change only the paper shape"),"The experiment must teach a fair test by changing one variable.");
