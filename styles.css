@@ -731,3 +731,140 @@ body.reader-immersive #readingView.active .mode-hint{display:none}
 .story-text .story-word.key-concept{color:#8053a6;font-weight:900;text-decoration:underline;text-decoration-color:#d9c3e8;text-decoration-thickness:2px;text-underline-offset:4px;border-radius:4px}
 .story-text .story-word.key-concept:hover,.story-text .story-word.key-concept:focus-visible{color:#68408d;background:#f5edfb;text-decoration-color:#b99bd2}
 .story-text .story-word.key-concept.is-speaking{color:#4d6f43!important;background:#e4f2d9!important;text-decoration-color:#9bc58b}
+
+
+/* Critical reader controls: keep the actual reading toolbar and page navigation
+   visible after a chapter is selected. These rules live in the global stylesheet
+   so they are present before deferred reader styles are requested. */
+#readingView.active>.reader-layout:not(.is-library-home){
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+#readingView.active>.reader-layout:not(.is-library-home)>.reader-card{
+  display:flex!important;
+  flex-direction:column!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  gap:0!important;
+}
+#readingView.active .reader-drawer-toolbar,
+#readingView.active .reader-topline,
+#readingView.active .reader-title-row,
+#readingView.active .audio-toolbar,
+#readingView.active .reader-bottom,
+#readingView.active .source-note{
+  visibility:visible!important;
+  opacity:1!important;
+}
+#readingView.active .reader-drawer-toolbar{
+  display:grid!important;
+  grid-template-columns:max-content max-content minmax(0,1fr) 38px;
+  align-items:center;
+  gap:8px;
+  min-height:40px;
+  width:100%;
+}
+#readingView.active .reader-topline{display:flex!important;flex:0 0 auto}
+#readingView.active .reader-title-row{display:flex!important;flex:0 0 auto}
+#readingView.active .story-reading-stage{
+  display:flex!important;
+  flex:0 1 auto!important;
+  min-height:260px!important;
+  max-height:58vh;
+  overflow:auto!important;
+}
+#readingView.active .audio-toolbar{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%;
+  margin-top:10px;
+}
+#readingView.active .audio-toolbar-main{
+  display:flex!important;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  min-width:0;
+}
+#readingView.active .reader-bottom{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:52px;
+  margin-top:10px;
+  padding:10px 0;
+  border-top:1px solid #e9ece4;
+}
+#readingView.active .reader-bottom .page-buttons{
+  display:flex!important;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  width:auto!important;
+}
+#readingView.active .reader-bottom .page-buttons .button{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  min-width:104px;
+  min-height:40px;
+  flex:0 0 auto!important;
+  visibility:visible!important;
+  opacity:1;
+}
+#readingView.active .reader-bottom .page-buttons .button:disabled{opacity:.42}
+#readingView.active .reader-lesson-inline{display:none!important}
+#readingView.active .reader-bottom [data-open-concepts]:disabled,
+#readingView.active .after-reading [data-open-concepts]:disabled{opacity:.4;cursor:not-allowed}
+#readingView.active .after-reading{
+  display:flex!important;
+  visibility:visible!important;
+}
+@media(max-width:760px){
+  #readingView.active>.reader-layout:not(.is-library-home)>.reader-card{
+    padding:12px 10px!important;
+    border-radius:15px;
+  }
+  #readingView.active .reader-drawer-toolbar{
+    grid-template-columns:max-content max-content minmax(0,1fr) 36px;
+    gap:5px;
+  }
+  #readingView.active .reader-drawer-toolbar .button{padding:7px 8px;font-size:10px}
+  #readingView.active .reader-drawer-toolbar>.settings-toolbar-button{width:36px;height:36px;flex-basis:36px}
+  #readingView.active .story-reading-stage{
+    min-height:220px!important;
+    max-height:48vh;
+    padding:12px 9px;
+  }
+  #readingView.active .audio-toolbar{padding:6px;margin-top:8px}
+  #readingView.active .audio-toolbar-main{gap:4px}
+  #readingView.active .reader-bottom{
+    position:sticky!important;
+    bottom:0;
+    z-index:5;
+    flex-wrap:wrap;
+    background:#fffefa;
+    padding:8px 0 max(8px,env(safe-area-inset-bottom));
+  }
+  #readingView.active .reader-bottom .progress-dots{display:none}
+  #readingView.active .reader-bottom .page-buttons{width:100%!important;justify-content:space-between}
+  #readingView.active .reader-bottom .page-buttons .button{min-width:0;flex:1 1 0!important}
+  #readingView.active .after-reading{align-items:flex-start;gap:8px}
+}
+@media(max-width:360px){
+  #readingView.active .reader-drawer-toolbar{grid-template-columns:max-content max-content 34px;gap:4px}
+  #readingView.active .reader-drawer-toolbar>span{display:none}
+  #readingView.active .reader-drawer-toolbar>.settings-toolbar-button{grid-column:3}
+}

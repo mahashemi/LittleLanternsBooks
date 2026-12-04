@@ -279,6 +279,7 @@ $("chapterDrawerToggle").addEventListener("click",()=>{
   document.body.classList.contains("chapter-drawer-open")?closeChapterDrawer():openChapterDrawer();
 });
 $("conceptExplorerToggle").addEventListener("click",openConceptModal);
+document.querySelectorAll("[data-open-concepts]").forEach(button=>button.addEventListener("click",openConceptModal));
 $("previousConcept").addEventListener("click",()=>navigateConceptPage(-1));
 $("nextConcept").addEventListener("click",()=>navigateConceptPage(1));
 $("hearConcept").addEventListener("click",()=>{const slide=conceptSlides[conceptSlideIndex];if(slide)speakConceptNarration(slide.caption||slide.alt);});
@@ -422,6 +423,7 @@ function renderStory(){
  const safeChapterLength=chapter.pageCount||1;
  $("storyTitle").textContent=chapter.title||current.title;
  $("conceptExplorerToggle").disabled=false;$("storySpeakButton").disabled=false;
+ document.querySelectorAll("[data-open-concepts]").forEach(button=>button.disabled=false);
  $("storySubtitle").textContent=chapter.subtitle||"Take your time. Every page is a new discovery.";
  $("readerTag").textContent="READING CHAPTER "+String(safeChapterIndex+1).padStart(2,"0");
  $("pageCount").textContent="PAGE "+safeChapterPage+" OF "+safeChapterLength;
@@ -944,6 +946,7 @@ function renderReaderEmptyState(){
  $("storyArt").innerHTML="";
  $("conceptExplorerToggle").disabled=true;
  $("storySpeakButton").disabled=true;
+ document.querySelectorAll("[data-open-concepts]").forEach(button=>button.disabled=true);
 }
 async function ensureReadingReady(){
  if(!storyPages[0])$("storyText").textContent="Loading the chapter list…";
