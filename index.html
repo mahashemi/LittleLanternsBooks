@@ -40,41 +40,44 @@
 
   <main>
     <section class="view active" id="homeView">
-      <section class="hero">
-        <div class="hero-copy">
+      <section class="home-hero">
+        <div class="home-hero-copy">
           <div class="eyebrow"><span class="eyebrow-star">✦</span> A little learning, a lot of wonder</div>
-          <h1>Every word is<br>an <span>adventure.</span></h1>
-          <p class="hero-intro">Read wonderful stories. Discover beautiful values. Find your voice and let it shine.</p>
-          <div class="hero-actions">
-            <button class="button button-primary" data-go="reading">Let’s start reading <span>→</span></button>
+          <h1>Stories that help<br>little minds <span>shine.</span></h1>
+          <p>Explore wonderful stories, discover how the world works, and grow in knowledge, kindness and confidence.</p>
+          <div class="home-hero-actions">
+            <button class="button button-primary" data-go="reading">Open the reading room <span aria-hidden="true">→</span></button>
+            <span class="home-hero-note">📖 Read · Listen · Discover · Grow</span>
           </div>
-          <div class="hero-note"><span class="tiny-avatar">🌱</span><span>A happy place to learn a little more every day.</span></div>
         </div>
-        <div class="hero-art" aria-label="Illustration of a magical storybook garden">
-          <div class="sun-disc"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
-          <div class="star star-one">✦</div><div class="star star-two">✧</div><div class="star star-three">✦</div>
-          <div class="hill hill-back"></div><div class="hill hill-front"></div>
-          <div class="book-illustration"><div class="book-page left-page"></div><div class="book-page right-page"></div><div class="book-spine"></div><span class="book-spark">✦</span></div>
-          <div class="floating-pill pill-read">📖 <b>Read</b></div><div class="floating-pill pill-grow">🌼 <b>Grow</b></div>
-          <div class="little-flower flower-one">✿</div><div class="little-flower flower-two">✿</div>
+        <div class="home-hero-art" aria-hidden="true">
+          <div class="home-art-sun"></div><span class="home-art-star star-a">✦</span><span class="home-art-star star-b">✧</span>
+          <div class="home-art-book"><span></span><span></span><i>✦</i></div>
+          <div class="home-art-hill hill-a"></div><div class="home-art-hill hill-b"></div>
+          <span class="home-art-flower flower-a">✿</span><span class="home-art-flower flower-b">✿</span>
         </div>
       </section>
 
-      <section class="welcome-strip">
-        <div><span class="strip-icon">☀️</span><div><strong>Today is full of possibility!</strong><small>Choose a little adventure and make it yours.</small></div></div>
-        <div class="streak"><span>✨</span><b>One day at a time</b><small>Every effort counts</small></div>
+      <section class="home-library" aria-labelledby="homeLibraryTitle">
+        <div class="home-library-heading">
+          <div><div class="eyebrow">THE LITTLE LANTERNS LIBRARY</div><h2 id="homeLibraryTitle">Find your next adventure</h2><p>Browse by topic or search for something you are curious about.</p></div>
+          <span class="home-library-count" id="homeChapterCount">Loading stories…</span>
+        </div>
+        <label class="home-search" for="homeChapterSearch"><span aria-hidden="true">⌕</span><input id="homeChapterSearch" type="search" placeholder="Search stories, science, nature, values…" autocomplete="off"><kbd>⌕</kbd></label>
+        <div class="home-filter-row"><span class="home-filter-label">EXPLORE TOPICS</span><div class="home-category-filters" id="homeCategoryFilters" aria-label="Filter stories by topic"><button class="home-filter-chip active" type="button" data-home-category="all" aria-pressed="true">All stories</button></div></div>
+        <div class="home-story-grid" id="homeStoryLibrary" aria-live="polite"><div class="home-library-loading"><span>✦</span><b>Opening the story shelves…</b><small>Your library is getting ready.</small></div></div>
+        <div class="home-library-footer"><span>✨ New ideas to explore, one page at a time.</span><button class="text-button" type="button" data-go="reading">Browse the full library →</button></div>
       </section>
 
-      <section class="section-block">
-        <div class="section-heading"><div><div class="eyebrow">YOUR LEARNING GARDEN</div><h2>What shall we explore?</h2></div><span class="heading-doodle">✳</span></div>
-        <div class="learning-grid">
-          <button class="learning-card card-peach" data-go="reading"><span class="card-art">📚</span><span class="card-label">STORIES & WORDS</span><strong>Reading adventures</strong><small>Sound it out, follow the story and discover new words.</small><span class="card-arrow">Explore reading →</span></button>
-          <button class="learning-card card-lilac" data-go="speak"><span class="card-art">🎤</span><span class="card-label">FIND YOUR VOICE</span><strong>My speech stage</strong><small>Share an idea, tell a story and speak with confidence.</small><span class="card-arrow">Take the stage →</span></button>
-          <button class="learning-card card-yellow" data-go="values"><span class="card-art">💛</span><span class="card-label">HEART & CHARACTER</span><strong>Values in action</strong><small>Explore kindness, truth, gratitude, faith and our fitrat.</small><span class="card-arrow">Discover values →</span></button>
+      <section class="home-discover">
+        <div class="section-heading"><div><div class="eyebrow">MORE WAYS TO GROW</div><h2>Learn, practise and shine</h2></div></div>
+        <div class="home-feature-grid">
+          <button class="home-feature-card feature-speak" data-go="speak" type="button"><span class="home-feature-icon">🎤</span><span class="card-label">FIND YOUR VOICE</span><strong>My speech stage</strong><small>Share an idea, tell a story and speak with confidence.</small><span class="home-feature-link">Take the stage →</span></button>
+          <button class="home-feature-card feature-rhymes" data-go="rhymes" type="button"><span class="home-feature-icon">🎵</span><span class="card-label">WORDS TO REMEMBER</span><strong>Little rhymes</strong><small>Enjoy gentle rhymes that help beautiful words stay with you.</small><span class="home-feature-link">Explore rhymes →</span></button>
+          <button class="home-feature-card feature-values" data-go="values" type="button"><span class="home-feature-icon">💛</span><span class="card-label">HEART & CHARACTER</span><strong>Values in action</strong><small>Explore kindness, truth, gratitude, faith and our fitrat.</small><span class="home-feature-link">Discover values →</span></button>
         </div>
       </section>
-
-      <section class="quote-banner"><span class="quote-mark">“</span><div><p>Read with curiosity. Speak with kindness. Let your knowledge become good action.</p><small>A LITTLE LANTERNS REMINDER</small></div><span class="quote-spark">✧</span></section>
+      <section class="home-quote"><span>“</span><p>Read with curiosity. Speak with kindness. Let your knowledge become good action.</p><small>A LITTLE LANTERNS REMINDER</small></section>
       <footer class="site-footer"><span>✦ little lanterns</span><span>Made for curious hearts and growing minds.</span><button class="footer-about-link" type="button" data-view="about">About us</button></footer>
     </section>
 
