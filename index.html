@@ -105,7 +105,7 @@
                 <button class="mode-button" data-mode="syllables" type="button">Syllables</button><button class="mode-button" data-mode="mixed" type="button">Mixed</button><button class="mode-button active" data-mode="normal" type="button">Normal</button>
               </div>
             </div>
-            <div class="drawer-setting-group"><label class="drawer-setting-label">TEXT SIZE</label><div class="text-size-controls"><button id="smallerText" type="button" aria-label="Decrease text size">A−</button><span>Reading text</span><button id="largerText" type="button" aria-label="Increase text size">A+</button></div></div>
+            <div class="drawer-setting-group"><label class="drawer-setting-label">TEXT SIZE</label><div class="text-size-controls" role="group" aria-label="Reading text size"><button id="smallerText" type="button" aria-label="Decrease text size" title="Make text smaller">A−</button><output id="textSizeValue" class="text-size-value" aria-live="polite">19 px</output><button id="largerText" type="button" aria-label="Increase text size" title="Make text larger">A+</button></div></div>
             <label class="drawer-check"><input id="toggleWordBorders" type="checkbox"> Show a soft border around each word</label>
             <label class="drawer-check"><input id="autoScrollToggle" type="checkbox" checked> Follow the highlighted word while listening</label>
             <div class="drawer-setting-group voice-preference"><label class="drawer-setting-label" for="speechVoice">NARRATOR VOICE</label><select id="speechVoice"><option value="">Automatic · US English preferred</option></select><small id="voiceHelp">Choose an English voice available in this browser. Nigerian English is not selected automatically.</small></div>
