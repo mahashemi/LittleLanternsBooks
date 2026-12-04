@@ -37,7 +37,7 @@ function addChapter(meta,pages){
   }));
   pageFiles.push(relative);
  });
- const {start,end,...metadata}=meta;
+ const {start,end,paragraphs:sourceParagraphs,...metadata}=meta;
  chapters.push({id,...metadata,pageCount:pages.length,pageFiles});
 }
 for(const chapter of readingChapters){
