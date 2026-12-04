@@ -91,4 +91,13 @@ assert.ok(globalCss.includes(".home-story-grid{display:grid;grid-template-column
 assert.ok(globalCss.includes(".home-category-filters{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}"),"Home topic filters must wrap on larger screens.");
 assert.ok(globalCss.includes("overflow-x:auto;overflow-y:hidden;padding:1px 1px 8px;scrollbar-width:thin"),"Mobile topic filters must scroll horizontally without trapping page scrolling.");
 
+
+const readerCss=fs.readFileSync(path.join(root,"responsive-cleanup.css"),"utf8");
+assert.ok(html.includes("What would you love to discover today?"),"The Reading route must have a welcoming, child-friendly library introduction.");
+assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome::after"),"The Reading library must have a responsive hero illustration treatment.");
+assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home .story-library{\n  display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),"The Reading library must use a clear desktop story-card grid.");
+assert.ok(readerCss.includes("content:\"EXPLORE BY TOPIC\""),"The Reading library must clearly label topic filters.");
+assert.ok(readerCss.includes("overflow-x:auto;overflow-y:hidden;gap:7px;"),"Mobile Reading topic filters must scroll horizontally without trapping vertical page scrolling.");
+assert.ok(readerCss.includes("#readingView.active.library-home{height:auto!important;min-height:0!important;display:block!important;overflow:visible!important}"),"The Reading library must not inherit the fixed-height immersive reader layout on mobile.");
+
 console.log("Request-driven content validated: "+catalog.chapterCount+" chapters, "+catalog.pageCount+" separately requested pages.");
