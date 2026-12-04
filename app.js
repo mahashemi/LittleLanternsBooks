@@ -340,21 +340,70 @@ const readingChapters = [
 
 
 ];
-// Replace short Sahifa paraphrases with complete source-imported English text.
-const importedSahifa=window.LITTLE_LANTERNS_SAHIFA&&window.LITTLE_LANTERNS_SAHIFA.duas;
-if(Array.isArray(importedSahifa)&&importedSahifa.length===54){
+// Load the full Sahifa corpus only when a learner opens that collection.
+// Ordinary home and reading visits must not download or parse the 1 MB source corpus.
+let sahifaLoadPromise=null;
+function loadSahifaContent(){
+ if(window.__littleLanternsSahifaHydrated)return Promise.resolve(true);
+ if(sahifaLoadPromise)return sahifaLoadPromise;
+ sahifaLoadPromise=new Promise(resolve=>{
+  const script=document.createElement("script");
+  script.src="./sahifa-content.js";
+  script.async=true;
+  script.onload=()=>{window.dispatchEvent(new Event("little-lanterns-sahifa-ready"));resolve(true);};
+  script.onerror=()=>{sahifaLoadPromise=null;showToast("The full supplication collection could not load. Please try again.");resolve(false);};
+  document.head.appendChild(script);
+ });
+ return sahifaLoadPromise;
+}
+function hydrateSahifaContent(){
+ if(window.__littleLanternsSahifaHydrated)return;
+ const importedSahifa=window.LITTLE_LANTERNS_SAHIFA&&window.LITTLE_LANTERNS_SAHIFA.duas;
+ if(!Array.isArray(importedSahifa)||importedSahifa.length!==54)return;
  const legacy=readingChapters.filter(c=>c.category==="sahifa"),rhymes={};
- legacy.forEach(c=>{const m=c.title.match(/Dua\s*(\d+)/i);if(m&&c.rhyme)rhymes[Number(m[1])]=c.rhyme;});
- const first=Math.min(...legacy.map(c=>c.start)),last=Math.max(...legacy.map(c=>c.end));
- if(Number.isFinite(first)&&last===storyPages.length-1)storyPages.splice(first,last-first+1);
+ const currentChapter=readingChapters[storyPages[page]?.chapterIndex]||null;
+ const currentDua=Number(currentChapter?.title.match(/Dua\\s*(\\d+)/i)?.[1])||Number((location.hash||window.__initialLessonHash||"").match(/dua-(\\d+)/i)?.[1])||null;
+ legacy.forEach(c=>{const m=c.title.match(/Dua\\s*(\\d+)/i);if(m&&c.rhyme)rhymes[Number(m[1])]=c.rhyme;});
+ const insertAt=legacy.length?Math.min(...legacy.map(c=>readingChapters.indexOf(c))):readingChapters.length;
+ const ranges=legacy.map(c=>({start:c.start,end:c.end})).sort((a,b)=>b.start-a.start);
+ // Remove the old short summaries wherever they sit, then shift later chapter offsets.
+ for(const range of ranges)storyPages.splice(range.start,range.end-range.start+1);
+ for(const chapter of readingChapters){
+  if(chapter.category==="sahifa")continue;
+  const removedBefore=start=>ranges.reduce((total,range)=>total+Math.max(0,Math.min(range.end,start-1)-range.start+1),0);
+  chapter.start-=removedBefore(chapter.start);
+  chapter.end-=removedBefore(chapter.end+1);
+ }
  for(let i=readingChapters.length-1;i>=0;i--)if(readingChapters[i].category==="sahifa")readingChapters.splice(i,1);
- const split=paragraphs=>{const out=[];let group=[],words=0;paragraphs.forEach(p=>{const n=p.trim().split(/\s+/).length;if(group.length&&(group.length>=5||words+n>480)){out.push(group);group=[];words=0;}group.push(p);words+=n;});if(group.length)out.push(group);return out.length?out:[["The source text is being prepared."]];};
+ const split=paragraphs=>{const out=[];let group=[],words=0;paragraphs.forEach(p=>{const n=p.trim().split(/\\s+/).length;if(group.length&&(group.length>=5||words+n>480)){out.push(group);group=[];words=0;}group.push(p);words+=n;});if(group.length)out.push(group);return out.length?out:[["The source text is being prepared."]];};
+ let chapterInsertIndex=Math.min(insertAt,readingChapters.length);
  importedSahifa.forEach(dua=>{const groups=split(dua.paragraphs||[]),start=storyPages.length;
   groups.forEach((paragraphs,i)=>storyPages.push({title:"Dua "+dua.number+(groups.length>1?" · Part "+(i+1):""),paragraphs}));
-  readingChapters.push({title:"Sahifa · Dua "+dua.number+": "+dua.title,icon:"🌙",category:"sahifa",tags:["sahifa","dua",...(dua.themes||[])],subtitle:"The complete English supplication, presented in its original sequence.",source:"Al-Sahifa al-Sajjadiyya, Supplication "+dua.number+". Full English translation from the duas.org edition; see About & Sources for attribution.",sourceUrl:dua.sourcePageUrl,sourceLabel:"Open English source at duas.org",art:"stars",takeaway:"Read slowly and reflect on the Imam’s words.",rhyme:rhymes[dua.number]||"",start,end:storyPages.length-1,contentId:dua.id,contentType:"primary-supplication"});
+  readingChapters.splice(chapterInsertIndex++,0,{title:"Sahifa · Dua "+dua.number+": "+dua.title,icon:"🌙",category:"sahifa",tags:["sahifa","dua",...(dua.themes||[])],subtitle:"The complete English supplication, presented in its original sequence.",source:"Al-Sahifa al-Sajjadiyya, Supplication "+dua.number+". Full English translation from the duas.org edition; see About & Sources for attribution.",sourceUrl:dua.sourcePageUrl,sourceLabel:"Open English source at duas.org",art:"stars",takeaway:"Read slowly and reflect on the Imam’s words.",rhyme:rhymes[dua.number]||"",start,end:storyPages.length-1,contentId:dua.id,contentType:"primary-supplication"});
  });
+ // Rebuild page metadata after the lazy corpus has replaced the legacy summaries.
+ readingChapters.forEach((chapter,index)=>{
+  for(let i=chapter.start;i<=chapter.end;i++)Object.assign(storyPages[i],{
+   chapterTitle:chapter.title,chapterSubtitle:chapter.subtitle,chapterSource:chapter.source,
+   chapterArt:chapter.art,chapterIcon:chapter.icon,chapterTakeaway:chapter.takeaway,chapterReflection:chapter.reflection,
+   chapterRhyme:chapter.rhyme,chapterSourceUrl:chapter.sourceUrl,chapterSourceLabel:chapter.sourceLabel,
+   chapterMedia:storyPages[i].media||null,chapterIndex:index,chapterCategory:chapter.category,
+   chapterStart:i===chapter.start,chapterPage:i-chapter.start+1,chapterLength:chapter.end-chapter.start+1
+  });
+ });
+ window.__littleLanternsSahifaHydrated=true;
+ if(currentDua){const match=readingChapters.find(c=>c.category==="sahifa"&&new RegExp("Dua\\\\s*"+currentDua+"\\\\s*:","i").test(c.title));if(match)page=match.start;}
+ if(location.hash.startsWith("#/reading/"))applyLocationRouteForHydratedSahifa();
+ else if(document.getElementById("readingView")?.classList.contains("active"))renderStory();
+ renderStoryLibrary();
 }
- 
+function applyLocationRouteForHydratedSahifa(){
+ const slug=location.hash.split("?")[0].split("/").pop()||"";
+ const match=slug.match(/(?:sahifa-)?dua-(\\d+)/i);
+ if(match){const chapter=readingChapters.find(c=>c.category==="sahifa"&&new RegExp("Dua\\\\s*"+Number(match[1])+"\\\\s*:","i").test(c.title));if(chapter){page=chapter.start;renderStory();activateView("reading",false);history.replaceState({view:"reading"},"",currentLessonRoute());return;}}
+ applyLocationRoute();
+}
+window.addEventListener("little-lanterns-sahifa-ready",hydrateSahifaContent);
 // A new science adventure: how a sheet of paper is made.
 {
  const start=storyPages.length;
@@ -645,6 +694,10 @@ function renderStoryLibrary(){
 $("chapterCategoryFilters")?.addEventListener("click",event=>{
  const button=event.target.closest("[data-category]");if(!button||button.disabled)return;
  activeChapterCategory=button.dataset.category;renderChapterCategoryFilters();renderStoryLibrary();
+ if(activeChapterCategory==="sahifa"&&!window.__littleLanternsSahifaHydrated){
+  const count=$("chapterSearchCount");if(count)count.textContent="Loading the complete 54-supplication collection…";
+  loadSahifaContent();
+ }
 });
 $("chapterSearch")?.addEventListener("input",renderStoryLibrary);
 $("storyLibrary")?.addEventListener("click",event=>{
@@ -1238,6 +1291,7 @@ $("toggleWordBorders").checked=showWordBorders;
 $("autoScrollToggle").checked=autoScrollEnabled;
 document.querySelectorAll(".mode-button").forEach(btn=>btn.classList.toggle("active",btn.dataset.mode===mode));
 applyLocationRoute();
+if(location.hash.startsWith("#/reading/")&&/sahifa|dua-/i.test(location.hash))loadSahifaContent();
 
 // Editorial QA: every token is classified as reviewed syllables, known one-syllable,
 // or REVIEW. Possessives are checked against their base word without losing the suffix.
