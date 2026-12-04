@@ -779,6 +779,9 @@ async function loadReaderAssets(){
 async function loadSpeakingAssets(){
  await Promise.all([loadStyleOnce("./speaking-practice.css"),loadScriptOnce("./speaking-practice.js")]);
 }
+async function loadRhymesAssets(){
+ await Promise.all([loadStyleOnce("./sahifa-experience.css"),loadScriptOnce("./sahifa-experience.js")]);
+}
 async function loadFlagAssets(){
  await Promise.all([loadScriptOnce("./flags-data.js"),loadScriptOnce("./flags.js")]);
 }
@@ -840,6 +843,7 @@ async function loadReadingPage(chapterIndex,pageNumber){
  try{
   let data=readingMemoryCache.get(cacheKey)||await readCachedPage(cacheKey);
   if(!data){
+   $("storyText").textContent="Loading page "+boundedPage+" of "+chapter.pageCount+"…";
    const url="./content/reading/"+relative+"?v="+encodeURIComponent(readingCatalog.version);
    const response=await fetch(url,{cache:"force-cache"});
    if(!response.ok)throw new Error("Page request failed ("+response.status+")");
@@ -871,6 +875,7 @@ async function loadReadingPage(chapterIndex,pageNumber){
  }
 }
 async function ensureReadingReady(){
+ $("storyText").textContent="Opening your storybook…";
  await loadReaderAssets();
  try{
   await loadReadingCatalog();
@@ -904,7 +909,7 @@ async function navigate(view,options={}){
  activateView(view,options.scroll!==false);
  try{
   if(view==="reading"){await ensureReadingReady();renderStoryLibrary();}
-  else if(view==="rhymes"){await loadReaderAssets();await loadReadingCatalog();window.renderRhymesView?.();}
+  else if(view==="rhymes"){await loadRhymesAssets();await loadReadingCatalog();window.renderRhymesView?.();}
   else if(view==="speak")await loadSpeakingAssets();
   else if(view==="flagSpotter"||view==="flagMemorizer")await loadFlagAssets();
   else if(view==="about"){}
@@ -948,7 +953,7 @@ async function applyLocationRoute(){
  const view=views[route]||"home";
  activateView(view,false);
  try{
-  if(view==="rhymes"){await loadReaderAssets();await loadReadingCatalog();window.renderRhymesView?.();}
+  if(view==="rhymes"){await loadRhymesAssets();await loadReadingCatalog();window.renderRhymesView?.();}
   else if(view==="speak")await loadSpeakingAssets();
   else if(view==="flagSpotter"||view==="flagMemorizer")await loadFlagAssets();
  }catch(error){showToast("This activity could not load. Please try again.");}
