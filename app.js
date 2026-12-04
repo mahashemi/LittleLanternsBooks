@@ -955,6 +955,9 @@ async function applyLocationRoute(){
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>navigate(btn.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(btn=>btn.addEventListener("click",()=>navigate(btn.dataset.go)));
+document.querySelectorAll("#learnerLanguage,#learnerLanguageGlobal").forEach(select=>select.addEventListener("change",()=>loadLearnerLanguage(select.value).catch(()=>showToast("Language support could not load. Please try again."))));
+let savedLearnerLanguage="en";try{savedLearnerLanguage=localStorage.getItem("littleLanternsLearnerLanguage")||"en";}catch(error){}
+if(savedLearnerLanguage!=="en")loadLearnerLanguage(savedLearnerLanguage).catch(()=>{});
 window.addEventListener("popstate",applyLocationRoute);
 window.addEventListener("hashchange",applyLocationRoute);
 $("mobileMenu").addEventListener("click",()=>{
