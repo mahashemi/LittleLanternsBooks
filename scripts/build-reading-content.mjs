@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import {createHash} from "node:crypto";
 
 const root=process.cwd();
 const sourcePath=path.join(root,"_tools","reading-content-source.js");
@@ -91,14 +92,6 @@ for(const dua of duas){
   contentId:dua.id,contentType:"primary-supplication"
  },pages);
 }
-const catalog={
- schemaVersion:1,version:process.env.GITHUB_SHA||new Date().toISOString(),
- categories:chapterCategories,
- chapterCount:chapters.length,
- pageCount:chapters.reduce((sum,c)=>sum+c.pageCount,0),
- chapters
-};
-fs.writeFileSync(path.join(outputRoot,"catalog.json"),JSON.stringify(catalog));
 const searchTerms=new Map();
 for(const chapter of chapters){
  const addTerms=text=>{
@@ -115,9 +108,20 @@ for(const chapter of chapters){
   addTerms(page.paragraphs.join(" "));
  }
 }
-const searchIndex={
- schemaVersion:1,version:catalog.version,
- terms:Object.fromEntries([...searchTerms.entries()].map(([term,ids])=>[term,[...ids]]))
+const searchTermsObject=Object.fromEntries([...searchTerms.entries()].map(([term,ids])=>[term,[...ids]]));
+const digest=createHash("sha256");
+digest.update(JSON.stringify(chapters));
+for(const chapter of chapters)for(const relative of chapter.pageFiles)digest.update(fs.readFileSync(path.join(outputRoot,relative)));
+digest.update(JSON.stringify(searchTermsObject));
+const contentVersion=digest.digest("hex").slice(0,20);
+const catalog={
+ schemaVersion:1,version:contentVersion,
+ categories:chapterCategories,
+ chapterCount:chapters.length,
+ pageCount:chapters.reduce((sum,c)=>sum+c.pageCount,0),
+ chapters
 };
+const searchIndex={schemaVersion:1,version:contentVersion,terms:searchTermsObject};
+fs.writeFileSync(path.join(outputRoot,"catalog.json"),JSON.stringify(catalog));
 fs.writeFileSync(path.join(outputRoot,"search-index.json"),JSON.stringify(searchIndex));
-console.log("Built "+chapters.length+" chapters, "+catalog.pageCount+" page files and an on-demand search index.");
+console.log("Built "+chapters.length+" chapters, "+catalog.pageCount+" page files and an on-demand search index (version "+contentVersion+").");
