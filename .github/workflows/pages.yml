@@ -31,6 +31,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y poppler-utils
           node scripts/import-sahifa.mjs
+      - name: Build and validate request-driven reading content
+        run: |
+          node scripts/build-reading-content.mjs
+          node scripts/validate-request-driven-content.mjs
       - name: Validate preschool STEM media references
         run: node scripts/validate-stem-media.mjs
       - name: Validate reader chapter metadata wiring
@@ -50,6 +54,9 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check reading-enhancements.js
+          node --check scripts/build-reading-content.mjs
+          node --check scripts/validate-request-driven-content.mjs
           node --check sahifa-content.js
           node --check sahifa-experience.js
           node --check scripts/import-sahifa.mjs
@@ -93,6 +100,8 @@ jobs:
           node --check scripts/vendor-flags.mjs
       - name: Download and vendor flag SVGs
         run: node scripts/vendor-flags.mjs
+      - name: Build request-driven reading content for Pages
+        run: node scripts/build-reading-content.mjs
       - name: Commit local flag assets
         run: |
           git config user.name "github-actions[bot]"
