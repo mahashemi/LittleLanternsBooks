@@ -42,7 +42,7 @@ node scripts/build-reading-content.mjs
 python3 -m http.server 8000
 ```
 
-The build-only source files live under `_tools/` (excluded from the published site). The Pages workflow generates `content/reading/` before uploading the site.
+The build-only source files live under `_tools/` (excluded from the published site). The Pages workflow generates and commits `content/reading/` before deployment so both branch-based and Actions-based Pages builds publish the same requestable page files. The content version is a deterministic hash, so unchanged builds do not create repeated commits.
 
 ## GitHub Pages
 
