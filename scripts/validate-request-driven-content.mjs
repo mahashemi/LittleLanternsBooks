@@ -47,6 +47,7 @@ const readyStart=app.indexOf("async function ensureReadingReady()"),readyEnd=app
 assert.ok(readyStart>=0&&readyEnd>readyStart&&!app.slice(readyStart,readyEnd).includes("loadReadingPage("),"Opening the Reading library must not request the first chapter page.");
 assert.ok(app.includes('if(!parts[1]){if(!storyPages[0])renderReaderEmptyState();return;}'),"A bare Reading route must show the catalogue without fetching a page.");
 assert.ok(app.includes("function renderReaderEmptyState()"),"The reader must show a clear empty state before a chapter is selected.");
+assert.ok(app.includes('$("nextPage").disabled=false;'),"Next-page navigation must be re-enabled after a page is loaded.");
 assert.ok(app.includes("async function loadReadingCatalog("),"The chapter catalogue must have a shared loader.");
 assert.ok(app.includes("async function loadReadingSearchIndex("),"Full-text search index must have a separate loader.");
 assert.ok(app.includes("async function handleChapterSearch()"),"The search index should load only after a search request.");
