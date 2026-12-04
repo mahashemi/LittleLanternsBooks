@@ -64,6 +64,10 @@ assert.ok(!app.includes("loadSahifaContent"),"Sahifa must use the same generic p
 const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
 assert.ok(!html.includes("sahifa-content.js")&&!html.includes("reading-enhancements.js"),"Large reading data and enhancements must not be eager scripts.");
 assert.ok((html.match(/<script defer src=/g)||[]).length===1,"Only the lightweight app shell should be an eager external script.");
+const workflow=fs.readFileSync(path.join(root,".github","workflows","pages.yml"),"utf8");
+assert.ok(workflow.includes("prepare-content"),"The workflow must prepare and commit generated page files before native Pages publishing.");
+assert.ok(workflow.includes("git add assets/flags data/sahifa/core.json sahifa-content.js content/reading"),"The generated page store must be committed to main for the native Pages build.");
+assert.ok(!workflow.includes("actions/deploy-pages"),"Do not run a duplicate Actions deployment alongside the native branch Pages build.");
 const enhancements=fs.readFileSync(path.join(root,"reading-enhancements.js"),"utf8");
 assert.ok(!enhancements.includes("const newChapters = ["),"Supplementary chapters must live in the page store, not the browser bundle.");
 console.log("Request-driven content validated: "+catalog.chapterCount+" chapters, "+catalog.pageCount+" separately requested pages.");
