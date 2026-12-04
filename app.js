@@ -375,6 +375,7 @@ function openConceptModal(){
  if(isReadingStory)stopReading();
  const dialog=$("conceptModal");
  if(!dialog.open)dialog.showModal();
+ if(storyPages[0])renderConceptExplorer(storyPages[0]);
  showConceptSlide(conceptSlideIndex,true);
 }
 
