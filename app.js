@@ -880,15 +880,14 @@ function lessonSlug(chapter){
   return chapter.title.toLowerCase().replace(/[’\']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
 function currentLessonRoute(){
-  const current=storyPages[page];
-  const chapter=readingChapters[current.chapterIndex]||readingChapters[0];
-  return "#/reading/"+lessonSlug(chapter)+(current.chapterPage>1?"?page="+current.chapterPage:"");
+ const chapter=readingChapters[activeChapterIndex]||readingChapters[0];
+ return chapter?"#/reading/"+lessonSlug(chapter)+(currentPageNumber>1?"?page="+currentPageNumber:""):"#/reading";
 }
 function routeForView(view){
-  if(view==="reading")return currentLessonRoute();
-  const routes={home:"home",speak:"speech",flagSpotter:"flag-spotter",flagMemorizer:"flag-memorizer",values:"values"};
-  const extraRoutes={rhymes:"rhymes",about:"about"};
-  return "#/"+(routes[view]||extraRoutes[view]||view);
+ if(view==="reading")return currentLessonRoute();
+ const routes={home:"home",speak:"speech",flagSpotter:"flag-spotter",flagMemorizer:"flag-memorizer",values:"values"};
+ const extraRoutes={rhymes:"rhymes",about:"about"};
+ return "#/"+(routes[view]||extraRoutes[view]||view);
 }
 function activateView(view,scroll=true){
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
@@ -900,40 +899,59 @@ function activateView(view,scroll=true){
   $("mobileMenu").textContent="☰";
   if(scroll)window.scrollTo({top:0,behavior:"auto"});
 }
-function navigate(view,options={}){
-  if(view==="reading")renderStory();
-  if(view==="rhymes"&&window.renderRhymesView)window.renderRhymesView();
-  activateView(view,options.scroll!==false);
-  const next=routeForView(view);
-  if(options.replace)history.replaceState({view},"",next);
-  else if(location.hash!==next)history.pushState({view},"",next);
+async function navigate(view,options={}){
+ activateView(view,options.scroll!==false);
+ try{
+  if(view==="reading"){await ensureReadingReady();renderStoryLibrary();}
+  else if(view==="rhymes"){await loadReaderAssets();await loadReadingCatalog();window.renderRhymesView?.();}
+  else if(view==="speak")await loadSpeakingAssets();
+  else if(view==="flagSpotter"||view==="flagMemorizer")await loadFlagAssets();
+  else if(view==="about"){}
+ }catch(error){showToast("This part of the learning garden could not load. Please try again.");}
+ const next=view==="reading"?currentLessonRoute():routeForView(view);
+ if(options.replace)history.replaceState({view},"",next);
+ else if(location.hash!==next)history.pushState({view},"",next);
 }
 function syncReadingRoute(replace=false){
   const next=currentLessonRoute();
   if(replace)history.replaceState({view:"reading"},"",next);
   else if(location.hash!==next)history.pushState({view:"reading"},"",next);
 }
-function applyLocationRoute(){
-  const raw=location.hash.slice(1);
-  const clean=raw.startsWith("/")?raw.slice(1):raw;
-  const [path,query=""]=clean.split("?");
-  const parts=path.split("/").filter(Boolean);
-  const route=parts[0]||"home";
-  if(route==="reading"){
-    const slug=parts[1]||lessonSlug(readingChapters[0]);
-    const index=readingChapters.findIndex(chapter=>lessonSlug(chapter)===slug);
-    const chapter=readingChapters[index>=0?index:0];
-    const params=new URLSearchParams(query);
-    const requestedPage=Math.max(1,Math.min(chapter.end-chapter.start+1,Number(params.get("page"))||1));
-    page=chapter.start+requestedPage-1;
-    renderStory();
-    activateView("reading",false);
-    if(index<0)history.replaceState({view:"reading"},"",currentLessonRoute());
-    return;
-  }
-  const views={"home":"home","speech":"speak","flag-spotter":"flagSpotter","flag-memorizer":"flagMemorizer","values":"values","rhymes":"rhymes","about":"about"};
-  activateView(views[route]||"home",false);
-  if(!raw)history.replaceState({view:"home"},"","#/home");
+async function applyLocationRoute(){
+ const raw=location.hash.slice(1);
+ const clean=raw.startsWith("/")?raw.slice(1):raw;
+ const [path,query=""]=clean.split("?");
+ const parts=path.split("/").filter(Boolean);
+ const route=parts[0]||"home";
+ if(route==="reading"){
+  activateView("reading",false);
+  try{
+   await loadReaderAssets();
+   await loadReadingCatalog();
+   const slug=parts[1]||lessonSlug(readingChapters[0]||{title:""});
+   let index=readingChapters.findIndex(chapter=>chapter.id===slug||lessonSlug(chapter)===slug);
+   if(index<0){
+    const dua=slug.match(/dua-(\d+)/i);
+    if(dua)index=readingChapters.findIndex(chapter=>chapter.category==="sahifa"&&chapter.contentId==="sahifa-core-"+String(Number(dua[1])).padStart(3,"0"));
+   }
+   if(index<0)index=0;
+   const chapter=readingChapters[index];
+   const params=new URLSearchParams(query);
+   const requestedPage=Math.max(1,Math.min(chapter.pageCount,Number(params.get("page"))||1));
+   await loadReadingPage(index,requestedPage);
+   if(parts[1]!==lessonSlug(chapter))history.replaceState({view:"reading"},"",currentLessonRoute());
+  }catch(error){showToast("The reading library could not load. Please try again.");}
+  return;
+ }
+ const views={"home":"home","speech":"speak","flag-spotter":"flagSpotter","flag-memorizer":"flagMemorizer","values":"values","rhymes":"rhymes","about":"about"};
+ const view=views[route]||"home";
+ activateView(view,false);
+ try{
+  if(view==="rhymes"){await loadReaderAssets();await loadReadingCatalog();window.renderRhymesView?.();}
+  else if(view==="speak")await loadSpeakingAssets();
+  else if(view==="flagSpotter"||view==="flagMemorizer")await loadFlagAssets();
+ }catch(error){showToast("This activity could not load. Please try again.");}
+ if(!raw)history.replaceState({view:"home"},"","#/home");
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>navigate(btn.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(btn=>btn.addEventListener("click",()=>navigate(btn.dataset.go)));
@@ -950,12 +968,11 @@ $("mobileMenu").addEventListener("click",()=>{
 $("parentButton").addEventListener("click",()=>$("parentModal").hidden=false);
 $("closeModal").addEventListener("click",()=>$("parentModal").hidden=true);
 $("gotIt").addEventListener("click",()=>$("parentModal").hidden=true);
-renderStory();
+renderStoryLibrary();
 $("toggleWordBorders").checked=showWordBorders;
 $("autoScrollToggle").checked=autoScrollEnabled;
 document.querySelectorAll(".mode-button").forEach(btn=>btn.classList.toggle("active",btn.dataset.mode===mode));
 applyLocationRoute();
-if(location.hash.startsWith("#/reading/")&&/sahifa|dua-/i.test(location.hash))loadSahifaContent();
 
 // Editorial QA: every token is classified as reviewed syllables, known one-syllable,
 // or REVIEW. Possessives are checked against their base word without losing the suffix.
