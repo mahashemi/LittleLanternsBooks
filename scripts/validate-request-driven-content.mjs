@@ -93,11 +93,15 @@ assert.ok(globalCss.includes("overflow-x:auto;overflow-y:hidden;padding:1px 1px 
 
 
 const readerCss=fs.readFileSync(path.join(root,"responsive-cleanup.css"),"utf8");
-assert.ok(html.includes("What would you love to discover today?"),"The Reading route must have a welcoming, child-friendly library introduction.");
-assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome::after"),"The Reading library must have a responsive hero illustration treatment.");
+assert.ok(html.includes("Find your next little adventure."),"The Reading route must have a concise library introduction.");
+assert.ok(readerCss.includes(".chapter-landing-welcome::after{display:none!important;content:none!important}"),"The Reading library must not use the oversized decorative hero illustration.");
 assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home .story-library{\n  display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),"The Reading library must use a clear desktop story-card grid.");
 assert.ok(readerCss.includes("content:\"EXPLORE BY TOPIC\""),"The Reading library must clearly label topic filters.");
 assert.ok(readerCss.includes("overflow-x:auto;overflow-y:hidden;gap:7px;"),"Mobile Reading topic filters must scroll horizontally without trapping vertical page scrolling.");
 assert.ok(readerCss.includes("#readingView.active.library-home{height:auto!important;min-height:0!important;display:block!important;overflow:visible!important}"),"The Reading library must not inherit the fixed-height immersive reader layout on mobile.");
 
 console.log("Request-driven content validated: "+catalog.chapterCount+" chapters, "+catalog.pageCount+" separately requested pages.");
+
+assert.ok(readerCss.includes(".chapter-category-filters::before{display:none!important;content:none!important}"),"Reading topic filters must not add a full-width decorative heading row.");
+assert.ok(readerCss.includes("flex-wrap:nowrap;gap:7px;")&&readerCss.includes("overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain"),"Reading topic filters must stay compact in a horizontal scrolling row.");
+assert.ok(readerCss.includes("min-height:31px;padding:6px 10px"),"Reading topic chips must use compact dimensions.");
