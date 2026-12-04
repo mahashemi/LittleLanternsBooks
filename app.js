@@ -438,8 +438,19 @@ $("toggleWordBorders").addEventListener("change",()=>{
 document.querySelectorAll(".mode-button").forEach(btn=>btn.addEventListener("click",()=>{
   if(isReadingStory)stopReading();mode=btn.dataset.mode;try{localStorage.setItem("littleLanternsReadingMode",mode);}catch(e){}document.querySelectorAll(".mode-button").forEach(b=>b.classList.toggle("active",b===btn));renderStory();
 }));
-$("previousPage").addEventListener("click",()=>{if(isReadingStory)stopReading();if(page>0){page--;renderStory();syncReadingRoute();}});
-$("nextPage").addEventListener("click",()=>{if(isReadingStory)stopReading();if(page<storyPages.length-1){page++;renderStory();syncReadingRoute();}else{showToast("Wonderful reading! You finished every chapter. 🌟");page=0;renderStory();syncReadingRoute();}});
+$("previousPage").addEventListener("click",async()=>{
+ if(isReadingStory)stopReading();
+ let targetChapter=activeChapterIndex,targetPage=currentPageNumber-1;
+ if(targetPage<1){targetChapter--;if(targetChapter<0)return;targetPage=readingChapters[targetChapter].pageCount;}
+ if(await loadReadingPage(targetChapter,targetPage))syncReadingRoute();
+});
+$("nextPage").addEventListener("click",async()=>{
+ if(isReadingStory)stopReading();
+ let targetChapter=activeChapterIndex,targetPage=currentPageNumber+1;
+ if(targetPage>readingChapters[targetChapter].pageCount){targetChapter++;targetPage=1;}
+ if(targetChapter>=readingChapters.length){showToast("Wonderful reading! You finished every chapter. 🌟");return;}
+ if(await loadReadingPage(targetChapter,targetPage))syncReadingRoute();
+});
 $("smallerText").addEventListener("click",()=>{fontSize=Math.max(16,fontSize-1);try{localStorage.setItem("littleLanternsFontSize",String(fontSize));}catch(e){}renderStory();});
 $("largerText").addEventListener("click",()=>{fontSize=Math.min(28,fontSize+1);try{localStorage.setItem("littleLanternsFontSize",String(fontSize));}catch(e){}renderStory();});
 
