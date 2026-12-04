@@ -417,6 +417,7 @@ function renderStory(){
  const safeChapterPage=currentPageNumber;
  const safeChapterLength=chapter.pageCount||1;
  $("storyTitle").textContent=chapter.title||current.title;
+ $("conceptExplorerToggle").disabled=false;$("storySpeakButton").disabled=false;
  $("storySubtitle").textContent=chapter.subtitle||"Take your time. Every page is a new discovery.";
  $("readerTag").textContent="READING CHAPTER "+String(safeChapterIndex+1).padStart(2,"0");
  $("pageCount").textContent="PAGE "+safeChapterPage+" OF "+safeChapterLength;
@@ -922,12 +923,26 @@ async function loadReadingPage(chapterIndex,pageNumber){
   return false;
  }
 }
+function renderReaderEmptyState(){
+ $("storyTitle").textContent="Choose a chapter";
+ $("storySubtitle").textContent="Pick a story from the library to begin reading.";
+ $("readerTag").textContent="READY TO READ";
+ $("pageCount").textContent="No page selected";
+ $("storyText").textContent="Your reading page will appear here after you choose a chapter. Only that page will be requested.";
+ $("previousPage").disabled=true;$("nextPage").disabled=true;
+ $("progressDots").innerHTML="";
+ $("sourceNoteText").textContent="";
+ $("readingTakeaway").textContent="";
+ $("storyArt").innerHTML="";
+ $("conceptExplorerToggle").disabled=true;
+ $("storySpeakButton").disabled=true;
+}
 async function ensureReadingReady(){
- $("storyText").textContent="Opening your storybook…";
+ if(!storyPages[0])$("storyText").textContent="Loading the chapter list…";
  await loadReaderAssets();
  try{
   await loadReadingCatalog();
-  if(activeChapterIndex<0&&readingChapters.length)await loadReadingPage(0,1);
+  if(!storyPages[0])renderReaderEmptyState();
  }catch(error){showToast("The reading library could not load. Please try again.");}
 }
 function lessonSlug(chapter){
@@ -982,7 +997,8 @@ async function applyLocationRoute(){
   try{
    await loadReaderAssets();
    await loadReadingCatalog();
-   const slug=parts[1]||lessonSlug(readingChapters[0]||{title:""});
+   if(!parts[1]){if(!storyPages[0])renderReaderEmptyState();return;}
+   const slug=parts[1];
    let index=readingChapters.findIndex(chapter=>chapter.id===slug||lessonSlug(chapter)===slug);
    if(index<0){
     const dua=slug.match(/dua-(\d+)/i);
