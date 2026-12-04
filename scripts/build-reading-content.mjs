@@ -47,12 +47,10 @@ for(const chapter of readingChapters){
  addChapter(chapter,pages);
 }
 
-const enhancementSource=fs.readFileSync(path.join(root,"reading-enhancements.js"),"utf8");
-const extraMarker="const newChapters = [";
-const extraStart=enhancementSource.indexOf(extraMarker);
-const extraEnd=enhancementSource.indexOf("  ];\n\n  const firstNewPage",extraStart);
-if(extraStart<0||extraEnd<0)throw new Error("Could not isolate supplemental chapter data.");
-const extraLiteral=enhancementSource.slice(extraStart+ "const newChapters = ".length,extraEnd+4);
+const enhancementSource=fs.readFileSync(path.join(root,"_tools","reading-enhancements-content-source.js"),"utf8");
+const extraStart=enhancementSource.indexOf("const newChapters = ");
+if(extraStart<0)throw new Error("Could not isolate supplemental chapter data.");
+const extraLiteral=enhancementSource.slice(extraStart+"const newChapters = ".length).trim();
 const extraContext={};
 vm.runInNewContext("globalThis.__EXTRA_READING_CHAPTERS__="+extraLiteral,extraContext,{timeout:10000});
 const extraChapters=extraContext.__EXTRA_READING_CHAPTERS__;
