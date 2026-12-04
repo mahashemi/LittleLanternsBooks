@@ -473,6 +473,7 @@ function renderStory(){
  $("readerTag").textContent="READING CHAPTER "+String(safeChapterIndex+1).padStart(2,"0");
  $("pageCount").textContent="PAGE "+safeChapterPage+" OF "+safeChapterLength;
  storyText.style.setProperty("font-size",fontSize+"px","important");
+ updateReaderTextSize();
  const reflectionHtml=chapter.reflection&&safeChapterPage===safeChapterLength?'<aside class="islamic-reflection"><b>'+(chapter.category==="sahifa"?"A little rhyme to remember":"Think with the Qur’an and Ahlulbayt")+'</b><p>'+linkQuranReferences(renderParagraph(chapter.reflection),chapter.reflection,current)+'</p></aside>':"";
  storyText.innerHTML=current.paragraphs.map(p=>"<p>"+linkQuranReferences(renderParagraph(p),p,current)+"</p>").join("")+reflectionHtml;
  const storySpeakButton=$("storySpeakButton");
@@ -509,6 +510,13 @@ function renderStory(){
  $("modeHint").textContent=mode==="syllables"?"Longer words are divided into syllables. Tap any word to hear it and explore its meaning.":mode==="mixed"?"Longer words are divided; shorter words stay whole. Tap any word to hear it and explore its meaning.":"Read in ordinary English spelling. Tap a word to hear it and explore its meaning.";
  renderStoryLibrary();
 }
+function updateReaderTextSize(){
+ const value=$("textSizeValue"),smaller=$("smallerText"),larger=$("largerText");
+ if(storyText)storyText.style.setProperty("font-size",fontSize+"px","important");
+ if(value){value.textContent=fontSize+" px";value.setAttribute("aria-label","Reading text size "+fontSize+" pixels");}
+ if(smaller)smaller.disabled=fontSize<=16;
+ if(larger)larger.disabled=fontSize>=28;
+}
 function selectWord(target){
   openWordModal(target);
 }
@@ -535,8 +543,9 @@ $("nextPage").addEventListener("click",async()=>{
  if(targetChapter>=readingChapters.length){showToast("Wonderful reading! You finished every chapter. 🌟");return;}
  if(await loadReadingPage(targetChapter,targetPage))syncReadingRoute();
 });
-$("smallerText").addEventListener("click",()=>{fontSize=Math.max(16,fontSize-1);try{localStorage.setItem("littleLanternsFontSize",String(fontSize));}catch(e){}renderStory();});
-$("largerText").addEventListener("click",()=>{fontSize=Math.min(28,fontSize+1);try{localStorage.setItem("littleLanternsFontSize",String(fontSize));}catch(e){}renderStory();});
+$("smallerText").addEventListener("click",()=>{fontSize=Math.max(16,fontSize-1);try{localStorage.setItem("littleLanternsFontSize",String(fontSize));}catch(e){}updateReaderTextSize();});
+$("largerText").addEventListener("click",()=>{fontSize=Math.min(28,fontSize+1);try{localStorage.setItem("littleLanternsFontSize",String(fontSize));}catch(e){}updateReaderTextSize();});
+updateReaderTextSize();
 
 
 let speechRate=(()=>{try{return Math.max(.1,Math.min(1.5,Number(localStorage.getItem("littleLanternsSpeechRate"))||1));}catch(e){return 1;}})(),
