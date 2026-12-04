@@ -94,10 +94,13 @@ assert.ok(globalCss.includes("overflow-x:auto;overflow-y:hidden;padding:1px 1px 
 
 const readerCss=fs.readFileSync(path.join(root,"responsive-cleanup.css"),"utf8");
 assert.ok(html.includes("What would you love to discover today?"),"The Reading route must have a welcoming, child-friendly library introduction.");
-assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome::after"),"The Reading library must have a responsive hero illustration treatment.");
+assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome::after,")&&readerCss.includes("display:none!important;"),"The Reading library must avoid the oversized decorative banner artwork.");
 assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home .story-library{\n  display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),"The Reading library must use a clear desktop story-card grid.");
 assert.ok(readerCss.includes("content:\"EXPLORE BY TOPIC\""),"The Reading library must clearly label topic filters.");
-assert.ok(readerCss.includes("overflow-x:auto;overflow-y:hidden;gap:7px;"),"Mobile Reading topic filters must scroll horizontally without trapping vertical page scrolling.");
+assert.ok(readerCss.includes("overflow-x:auto;")&&readerCss.includes("flex-wrap:nowrap;")&&readerCss.includes("scrollbar-width:none;"),"Mobile Reading topic filters must stay in one compact horizontal row.");
 assert.ok(readerCss.includes("#readingView.active.library-home{height:auto!important;min-height:0!important;display:block!important;overflow:visible!important}"),"The Reading library must not inherit the fixed-height immersive reader layout on mobile.");
 
 console.log("Request-driven content validated: "+catalog.chapterCount+" chapters, "+catalog.pageCount+" separately requested pages.");
+
+assert.ok(readerCss.includes("Compact Reading library discovery")&&readerCss.includes("min-height:0;")&&readerCss.includes("reading-search-count{\n  display:none!important;"),"The Reading library banner and search metadata must not consume excessive vertical space.");
+assert.ok(readerCss.includes("category-filter>span:last-child{\n  display:none!important;"),"Reading topic chips must hide redundant count badges to stay compact.");
