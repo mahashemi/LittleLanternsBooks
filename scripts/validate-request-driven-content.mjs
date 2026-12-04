@@ -105,3 +105,9 @@ console.log("Request-driven content validated: "+catalog.chapterCount+" chapters
 assert.ok(readerCss.includes(".chapter-category-filters::before{display:none!important;content:none!important}"),"Reading topic filters must not add a full-width decorative heading row.");
 assert.ok(readerCss.includes("flex-wrap:nowrap;gap:7px;")&&readerCss.includes("overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain"),"Reading topic filters must stay compact in a horizontal scrolling row.");
 assert.ok(readerCss.includes("min-height:31px;padding:6px 10px"),"Reading topic chips must use compact dimensions.");
+
+assert.ok(app.includes("function updateReaderTextSize()"),"Reader text size must update in place without rebuilding the lesson.");
+assert.ok(app.includes('updateReaderTextSize();});'),"Both text-size controls must use the shared in-place updater.");
+assert.ok(html.includes('id="textSizeValue"')&&html.includes('role="group" aria-label="Reading text size"'),"Text-size controls must expose a live size value and accessible group.");
+assert.ok(readerCss.includes(".settings-sidebar .text-size-controls{")&&readerCss.includes("grid-template-columns:48px minmax(0,1fr) 48px"),"Text-size controls must have stable, responsive button geometry.");
+assert.ok(readerCss.includes("max(22px,env(safe-area-inset-bottom))"),"Mobile settings must respect the device safe area.");
