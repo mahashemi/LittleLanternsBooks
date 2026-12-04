@@ -43,6 +43,10 @@ for(const chapter of catalog.chapters){
 assert.equal(pageCount,catalog.pageCount);
 const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
 assert.ok(app.includes("async function loadReadingPage("),"Reader must fetch pages through the shared content loader.");
+const readyStart=app.indexOf("async function ensureReadingReady()"),readyEnd=app.indexOf("function lessonSlug",readyStart);
+assert.ok(readyStart>=0&&readyEnd>readyStart&&!app.slice(readyStart,readyEnd).includes("loadReadingPage("),"Opening the Reading library must not request the first chapter page.");
+assert.ok(app.includes('if(!parts[1]){if(!storyPages[0])renderReaderEmptyState();return;}'),"A bare Reading route must show the catalogue without fetching a page.");
+assert.ok(app.includes("function renderReaderEmptyState()"),"The reader must show a clear empty state before a chapter is selected.");
 assert.ok(app.includes("async function loadReadingCatalog("),"The chapter catalogue must have a shared loader.");
 assert.ok(app.includes("async function loadReadingSearchIndex("),"Full-text search index must have a separate loader.");
 assert.ok(app.includes("async function handleChapterSearch()"),"The search index should load only after a search request.");
