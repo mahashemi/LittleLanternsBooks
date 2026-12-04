@@ -412,6 +412,9 @@ function openConceptModal(){
 function renderStory(){
  const current=storyPages[0];
  if(!current)return;
+ $("readerLayout").classList.remove("is-library-home");
+ $("storySidebar").setAttribute("aria-hidden","true");
+ closeChapterDrawer(false);
  const chapter=readingChapters[activeChapterIndex]||{};
  const safeChapterIndex=activeChapterIndex;
  const safeChapterPage=currentPageNumber;
@@ -925,6 +928,8 @@ async function loadReadingPage(chapterIndex,pageNumber){
  }
 }
 function renderReaderEmptyState(){
+ $("readerLayout").classList.add("is-library-home");
+ $("storySidebar").setAttribute("aria-hidden","false");
  $("storyTitle").textContent="Choose a chapter";
  $("storySubtitle").textContent="Pick a story from the library to begin reading.";
  $("readerTag").textContent="READY TO READ";
@@ -950,7 +955,8 @@ function lessonSlug(chapter){
   return chapter.title.toLowerCase().replace(/[’\']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
 function currentLessonRoute(){
- const chapter=readingChapters[activeChapterIndex]||readingChapters[0];
+ const current=storyPages[0];
+ const chapter=current?readingChapters[activeChapterIndex]:null;
  return chapter?"#/reading/"+lessonSlug(chapter)+(currentPageNumber>1?"?page="+currentPageNumber:""):"#/reading";
 }
 function routeForView(view){

@@ -80,9 +80,10 @@
 
     <section class="view" id="readingView">
       <div class="page-heading"><div><div class="eyebrow">STORIES & WORDS</div><h1>Reading <span>adventures</span></h1><p>Take your time. Every page is a new discovery.</p></div><span class="heading-emoji">📚</span></div>
-      <button class="chapter-drawer-scrim" id="readerDrawerScrim" type="button" aria-label="Close reader drawer"></button><div class="reader-layout">
+      <button class="chapter-drawer-scrim" id="readerDrawerScrim" type="button" aria-label="Close reader drawer"></button><div class="reader-layout" id="readerLayout">
         <aside class="story-sidebar" id="storySidebar" aria-label="Choose a reading chapter" aria-hidden="true">
           <div class="drawer-heading"><b>Choose a story</b><button id="closeChapterDrawer" type="button" aria-label="Close chapters">×</button></div>
+          <div class="chapter-landing-welcome"><span class="chapter-landing-sparkle" aria-hidden="true">✦</span><div class="eyebrow">YOUR LITTLE READING GARDEN</div><h2>Choose your next adventure</h2><p>Pick a story, discover a new idea, and let your reading journey begin.</p></div>
           <div class="sidebar-title">YOUR STORYBOOK <span>01</span></div>
           <label class="reading-search-label" for="chapterSearch">FIND A CHAPTER</label>
           <div class="reading-search-control"><span aria-hidden="true">⌕</span><input id="chapterSearch" type="search" placeholder="Search reading passages…" aria-label="Search all reading passages" autocomplete="off"></div>
@@ -125,7 +126,7 @@
             </div>
             <span class="audio-status" id="audioStatus" aria-live="polite">Ready when you are</span>
           </div>
-          <div class="reader-bottom"><span class="progress-dots" id="progressDots"><i class="on"></i><i></i><i></i></span><div class="page-buttons"><button class="button button-outline" id="previousPage" disabled>← Previous</button><button class="button button-primary" id="nextPage">Next page →</button></div></div>
+          <div class="reader-bottom"><span class="progress-dots" id="progressDots"><i class="on"></i><i></i><i></i></span><div class="page-buttons"><button class="button button-outline" id="previousPage" disabled>← Previous</button><button class="button button-primary" id="nextPage">Next page →</button></div><button class="text-button reader-lesson-inline" type="button" data-go="values">Explore the lesson →</button></div>
           <div class="source-note"><span>📜</span><span><b>Source note:</b> <span id="sourceNoteText">Educational retelling inspired by Surah Yusuf 12:4–6; not a direct translation.</span> <a href="./SOURCES.md" target="_blank" rel="noopener">Full source register</a></span></div>
         </article>
       </div>
