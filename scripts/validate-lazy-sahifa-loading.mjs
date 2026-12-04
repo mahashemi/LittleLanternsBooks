@@ -1,0 +1,15 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const html=fs.readFileSync("index.html","utf8");
+const app=fs.readFileSync("app.js","utf8");
+assert.doesNotMatch(html,/<script[^>]+src=["']\\.\\/sahifa-content\\.js["']/i,"The large Sahifa corpus must not be a parser-blocking startup script");
+assert.match(html,/<link rel="preload"[^>]+sahifa-content\\.js[^>]+fetchpriority="low"/,"Sahifa may be prefetched at low priority without blocking startup");
+assert.match(app,/function loadSahifaContent\\(\\)/);
+assert.match(app,/script\\.async\\s*=\\s*true/);
+assert.match(app,/little-lanterns-sahifa-ready/);
+assert.match(app,/activeChapterCategory==="sahifa"[^]*?loadSahifaContent\\(\\)/);
+assert.match(app,/function hydrateSahifaContent\\(\\)/);
+assert.match(app,/__littleLanternsSahifaHydrated=true/);
+assert.match(app,/chapterIndex:index/,"Hydrated pages must rebuild chapter metadata");
+assert.match(app,/readingChapters\\.splice\\(chapterInsertIndex\\+\\+,0/,"Full supplications should replace summaries in the existing library position");
+console.log("Lazy Sahifa startup checks passed.");
