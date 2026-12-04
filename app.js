@@ -16,6 +16,8 @@ let activeChapterIndex=-1;
 let currentPageNumber=1;
 let readingCatalog=null;
 let readingCatalogPromise=null;
+let readingSearchIndex=null;
+let readingSearchPromise=null;
 let pageLoadToken=0;
 const readingMemoryCache=new Map();
 const lazyScripts=new Map();
@@ -212,7 +214,14 @@ function renderStoryLibrary(){
  if(!readingCatalog){host.innerHTML='<p class="reading-no-results">Open Reading to load the chapter catalogue.</p>';return;}
  renderChapterCategoryFilters();
  const query=($("chapterSearch")?.value||"").trim().toLowerCase();
- const matches=readingChapters.map((chapter,index)=>({chapter,index})).filter(({chapter})=>(activeChapterCategory==="all"||chapter.category===activeChapterCategory)&&(!query||[chapter.title,chapter.subtitle,chapter.source,chapter.takeaway,...(chapter.tags||[])].join(" ").toLowerCase().includes(query)));
+ const queryTokens=query.match(/[a-z0-9]+/g)||[];
+ const matches=readingChapters.map((chapter,index)=>({chapter,index})).filter(({chapter})=>{
+  if(activeChapterCategory!=="all"&&chapter.category!==activeChapterCategory)return false;
+  if(!query)return true;
+  const metadata=[chapter.title,chapter.subtitle,chapter.source,chapter.takeaway,...(chapter.tags||[])].join(" ").toLowerCase();
+  if(metadata.includes(query))return true;
+  return !!readingSearchIndex&&queryTokens.length>0&&queryTokens.every(term=>(readingSearchIndex.terms[term]||[]).includes(chapter.id));
+ });
  const count=$("chapterSearchCount");
  if(count){const category=chapterCategories.find(item=>item.id===activeChapterCategory);count.textContent=query?matches.length+" chapter"+(matches.length===1?"":"s")+" found":activeChapterCategory==="all"?readingChapters.length+" adventures to explore":matches.length+" chapters · "+(category?category.label:"");}
  const search=$("chapterSearch");if(search)search.setAttribute("aria-label","Search all "+readingChapters.length+" reading chapters");
@@ -222,7 +231,15 @@ $("chapterCategoryFilters")?.addEventListener("click",event=>{
  const button=event.target.closest("[data-category]");if(!button||button.disabled)return;
  activeChapterCategory=button.dataset.category;renderChapterCategoryFilters();renderStoryLibrary();
 });
-$("chapterSearch")?.addEventListener("input",renderStoryLibrary);
+async function handleChapterSearch(){
+ const query=($("chapterSearch")?.value||"").trim();
+ if(query.length>=2&&!readingSearchIndex){
+  const count=$("chapterSearchCount");if(count)count.textContent="Searching the reading pages…";
+  try{await loadReadingSearchIndex();}catch(error){showToast("Full-text search is temporarily unavailable.");}
+ }
+ renderStoryLibrary();
+}
+$("chapterSearch")?.addEventListener("input",handleChapterSearch);
 $("storyLibrary")?.addEventListener("click",async event=>{
  const button=event.target.closest("[data-chapter]");if(!button)return;
  if(isReadingStory)stopReading();
@@ -830,6 +847,24 @@ async function loadReadingCatalog(){
   return catalog;
  })().catch(error=>{readingCatalogPromise=null;throw error;});
  return readingCatalogPromise;
+}
+async function loadReadingSearchIndex(){
+ if(readingSearchIndex)return readingSearchIndex;
+ if(readingSearchPromise)return readingSearchPromise;
+ readingSearchPromise=(async()=>{
+  await loadReadingCatalog();
+  const key=readingCatalog.version+":search-index";
+  let index=readingMemoryCache.get(key)||await readCachedPage(key);
+  if(!index){
+   const response=await fetch("./content/reading/search-index.json?v="+encodeURIComponent(readingCatalog.version),{cache:"force-cache"});
+   if(!response.ok)throw new Error("Reading search index request failed ("+response.status+")");
+   index=await response.json();
+   if(!index||index.schemaVersion!==1||index.version!==readingCatalog.version||!index.terms)throw new Error("Reading search index is invalid.");
+   readingMemoryCache.set(key,index);writeCachedPage(key,index);
+  }else readingMemoryCache.set(key,index);
+  readingSearchIndex=index;return index;
+ })().catch(error=>{readingSearchPromise=null;throw error;});
+ return readingSearchPromise;
 }
 async function loadReadingPage(chapterIndex,pageNumber){
  await loadReadingCatalog();
