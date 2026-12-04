@@ -33,6 +33,6 @@ assert.ok(app.includes("startSpeechFallback"),"Narration must have a fallback wh
 assert.ok(app.includes("clearSpeechFallback"),"Narration fallback timers must be cleaned up on pause, stop and cancellation.");
 assert.ok(app.includes("node.dataset.charStart"),"Narration highlighting must map character positions to rendered word spans.");
 assert.ok(app.includes("lastBoundaryAt"),"Fallback progression must yield to real speech boundary events.");
-for(const [id,alt,caption] of media){assert.ok(symbols.has(id),"Missing SVG symbol: "+id);assert.ok(alt.trim().length>12,"Image alt text is too short: "+id);assert.ok(caption.trim().length>10,"Image caption is too short: "+id);}
+for(const [,id,alt,caption] of media){assert.ok(symbols.has(id),"Missing SVG symbol: "+id);assert.ok(alt.trim().length>12,"Image alt text is too short: "+id);assert.ok(caption.trim().length>10,"Image caption is too short: "+id);}
 for(const title of ["Tiny World, Big Ideas","Space ABC","The Little Scientist’s Discovery Primer","Meet the Robots","The Secret Code Inside You","Worlds Beyond Our Sun"])assert.ok(catalog.chapters.some(chapter=>chapter.title===title),"Missing STEM chapter: "+title);
 console.log("Validated "+pageMedia.length+" on-demand STEM illustrations and "+symbols.size+" SVG symbols.");
