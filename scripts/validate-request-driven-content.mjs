@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 
 const root=process.cwd();
@@ -15,6 +16,11 @@ assert.ok(fs.existsSync(searchPath),"Search index must be generated separately f
 const searchIndex=JSON.parse(fs.readFileSync(searchPath,"utf8"));
 assert.equal(searchIndex.version,catalog.version);
 assert.ok(searchIndex.terms.paper&&searchIndex.terms.bridge,"Search index must cover the page text.");
+const versionDigest=createHash("sha256");
+versionDigest.update(JSON.stringify(catalog.chapters));
+for(const chapter of catalog.chapters)for(const relative of chapter.pageFiles)versionDigest.update(fs.readFileSync(path.join(root,"content","reading",relative)));
+versionDigest.update(JSON.stringify(searchIndex.terms));
+assert.equal(catalog.version,versionDigest.digest("hex").slice(0,20),"Content version must be deterministic so deployment does not create endless generated-file commits.");
 const ids=new Set();
 let pageCount=0;
 for(const chapter of catalog.chapters){
