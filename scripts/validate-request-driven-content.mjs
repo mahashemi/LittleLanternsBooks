@@ -52,7 +52,10 @@ assert.ok(app.includes('$("readingView").classList.add("library-home")'),"The mo
 assert.ok(app.includes('$("readerLayout").classList.remove("is-library-home")'),"Selecting a chapter must switch from the library landing to the reader.");
 assert.ok(app.includes('const current=storyPages[0];'),"A bare Reading route must not be rewritten as the first chapter before a page is selected.");
 assert.ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("chapter-landing-welcome"),"The Reading landing page must have a clear child-friendly introduction.");
-assert.ok(fs.readFileSync(path.join(root,"responsive-cleanup.css"),"utf8").includes(".reader-lesson-inline"),"Mobile readers must retain a visible lesson-exploration action.");
+assert.ok(fs.readFileSync(path.join(root,"styles.css"),"utf8").includes("#readingView.active .reader-bottom .page-buttons .button"),"Reader page navigation must remain visible in the global stylesheet.");
+assert.ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("data-open-concepts"),"Lesson exploration must open ideas for the current page rather than navigate to Values.");
+assert.ok(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes('data-go="values">Explore the lesson'),"Reader lesson actions must not navigate away to the generic Values page.");
+assert.ok(app.includes('document.querySelectorAll("[data-open-concepts]").forEach(button=>button.addEventListener("click",openConceptModal))'),"Both in-reader lesson actions must open the current page concept explorer.");
 assert.ok(app.includes('$("nextPage").disabled=false;'),"Next-page navigation must be re-enabled after a page is loaded.");
 assert.ok(app.includes("async function loadReadingCatalog("),"The chapter catalogue must have a shared loader.");
 assert.ok(app.includes("async function loadReadingSearchIndex("),"Full-text search index must have a separate loader.");
