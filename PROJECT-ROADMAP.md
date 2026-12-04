@@ -1,6 +1,6 @@
 # Little Lanterns — Live Project Status & Roadmap
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-04_
 
 ## Product direction
 A warm, responsive, English-first reading and Islamic learning experience for children. Original Qur'an, hadith and dua texts remain distinct from child-friendly explanations, reflections and original memory aids. Preserve the mobile experience while making desktop layouts spacious and useful.
@@ -34,6 +34,17 @@ Each core dua record includes stable ID, collection ID, ordinal, source title, E
 
 **Active reader-quality board:** [docs/READER-QUALITY-TASKBOARD.md](docs/READER-QUALITY-TASKBOARD.md). P0 reader bugs and P1 visual emphasis are tracked there.
 
+
+
+### Request-driven content architecture — framework-level performance
+- [x] Remove chapter and page prose from the initial JavaScript application bundle.
+- [x] Generate a lightweight chapter catalogue plus a separate JSON file for every reading page, including every one of the 54 complete Sahifa supplications.
+- [x] Fetch only the selected page when a chapter opens or the learner moves to another page; do not prefetch the rest of the chapter or collection.
+- [x] Cache only pages already requested in memory and versioned IndexedDB storage; new content versions naturally use new cache keys.
+- [x] Load reader, speaking, flag, and learner-language modules/styles only when their view or language is requested.
+- [x] Fetch page illustrations only after the learner asks to see them; prepare concept content only when the Concepts dialog opens.
+- [x] Add build-time extraction and regression checks so new chapters follow the same page-loading contract without one-off loaders.
+- [ ] Verify request counts and repeat-visit caching in desktop Chrome, mobile Chrome and Safari; confirm no unrelated chapter/page JSON is requested.
 
 ### Shared reading experience — all chapters and supplications
 - [x] Automatically pronounce the selected word when its meaning modal opens; provide a separate speaker icon to replay the word.
