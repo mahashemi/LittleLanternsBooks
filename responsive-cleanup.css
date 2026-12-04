@@ -953,3 +953,106 @@ body.settings-drawer-open #readingView .settings-sidebar[aria-hidden="false"]{
  #readingView.active>.reader-layout.is-library-home .story-choice,
  #readingView.active>.reader-layout.is-library-home .category-filter{transition:none}
 }
+
+
+/* Compact Reading discovery — keep the library focused on finding a story. */
+#readingView.active>.reader-layout.is-library-home>.story-sidebar{
+  padding:clamp(16px,2.2vw,26px)!important;
+  border-radius:20px!important;
+  background:#fff!important;
+  box-shadow:0 8px 26px rgba(49,64,47,.045)!important;
+}
+#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome{
+  display:flex;align-items:center;justify-content:flex-start;gap:14px;
+  min-height:0;margin:0 0 18px;padding:0 0 16px;
+  border:0;border-bottom:1px solid #edf0e9;border-radius:0;
+  background:transparent;text-align:left;overflow:visible;
+}
+#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome::after{display:none!important;content:none!important}
+#readingView.active>.reader-layout.is-library-home .chapter-landing-sparkle{
+  display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+  margin:0;border-radius:13px;background:#f2f5eb;color:#638168;
+  font-size:21px;box-shadow:none;
+}
+#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome>div{
+  flex:1;min-width:0;
+}
+#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome .eyebrow{
+  margin:0 0 3px;color:#8b978a;font-size:8px;letter-spacing:1.45px;
+}
+#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome h2{
+  max-width:none;margin:0 0 3px;color:#304536;
+  font-size:clamp(20px,2.5vw,27px);line-height:1.18;letter-spacing:-.65px;
+}
+#readingView.active>.reader-layout.is-library-home .chapter-landing-welcome p{
+  max-width:none;margin:0;color:#7c887e;font-size:12px;line-height:1.45;
+}
+#readingView.active>.reader-layout.is-library-home .sidebar-title{
+  margin:0 0 7px;padding:0 1px;color:#879286;font-size:8px;letter-spacing:1.2px;
+}
+#readingView.active>.reader-layout.is-library-home .sidebar-title span{display:none}
+#readingView.active>.reader-layout.is-library-home .reading-search-label{
+  margin:0 0 5px;color:#8b978a;font-size:8px;letter-spacing:1px;
+}
+#readingView.active>.reader-layout.is-library-home .reading-search-control{
+  min-height:44px;padding:0 12px;border-radius:12px;background:#fafbf8;
+}
+#readingView.active>.reader-layout.is-library-home .reading-search-control input{
+  height:42px;font-size:13px;
+}
+#readingView.active>.reader-layout.is-library-home .reading-search-count{
+  min-height:0;margin:5px 1px 8px;font-size:9px;
+}
+#readingView.active>.reader-layout.is-library-home .chapter-category-filters{
+  display:flex;align-items:center;flex-wrap:nowrap;gap:7px;
+  max-width:none;margin:0 0 14px;padding:1px 1px 7px;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+#readingView.active>.reader-layout.is-library-home .chapter-category-filters::before{display:none!important;content:none!important}
+#readingView.active>.reader-layout.is-library-home .category-filter{
+  display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;
+  width:auto;min-width:0;min-height:31px;padding:6px 10px;
+  border:1px solid #e7ece4;border-radius:999px;background:#fff;
+  box-shadow:none;font-size:10px;line-height:1.1;white-space:nowrap;
+}
+#readingView.active>.reader-layout.is-library-home .category-filter .category-filter-icon{font-size:13px}
+#readingView.active>.reader-layout.is-library-home .category-filter>span:last-child{
+  min-width:0;height:auto;margin-left:1px;padding:0;background:transparent;
+  font-size:9px;
+}
+#readingView.active>.reader-layout.is-library-home .category-filter.active{
+  border-color:#477b62;background:#477b62;color:#fff;box-shadow:none;
+}
+#readingView.active>.reader-layout.is-library-home .story-library{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;
+}
+#readingView.active>.reader-layout.is-library-home .story-choice{
+  min-height:174px;padding:14px;border-radius:15px;
+}
+#readingView.active>.reader-layout.is-library-home .story-thumb{
+  width:40px;height:40px;flex-basis:40px;margin-bottom:10px;font-size:21px;
+}
+@media(max-width:900px){
+ #readingView.active>.reader-layout.is-library-home .story-library{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ #readingView.active>.reader-layout.is-library-home>.story-sidebar{padding:14px 12px!important;border-radius:17px!important}
+ #readingView.active>.reader-layout.is-library-home .chapter-landing-welcome{gap:10px;margin-bottom:13px;padding-bottom:12px}
+ #readingView.active>.reader-layout.is-library-home .chapter-landing-sparkle{flex-basis:36px;width:36px;height:36px;border-radius:11px;font-size:18px}
+ #readingView.active>.reader-layout.is-library-home .chapter-landing-welcome h2{font-size:20px;letter-spacing:-.45px}
+ #readingView.active>.reader-layout.is-library-home .chapter-landing-welcome p{font-size:10px}
+ #readingView.active>.reader-layout.is-library-home .reading-search-control{min-height:41px}
+ #readingView.active>.reader-layout.is-library-home .reading-search-control input{height:39px;font-size:12px}
+ #readingView.active>.reader-layout.is-library-home .chapter-category-filters{margin-bottom:10px}
+ #readingView.active>.reader-layout.is-library-home .category-filter{min-height:30px;padding:6px 9px;font-size:9px}
+ #readingView.active>.reader-layout.is-library-home .story-library{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #readingView.active>.reader-layout.is-library-home .story-choice{min-height:155px;padding:11px;border-radius:13px}
+ #readingView.active>.reader-layout.is-library-home .story-thumb{width:36px;height:36px;flex-basis:36px;margin-bottom:8px;font-size:19px}
+ #readingView.active>.reader-layout.is-library-home .story-choice-copy b{font-size:11px}
+ #readingView.active>.reader-layout.is-library-home .story-choice-copy small{font-size:9px}
+}
+@media(max-width:370px){
+ #readingView.active>.reader-layout.is-library-home .chapter-landing-welcome h2{font-size:18px}
+ #readingView.active>.reader-layout.is-library-home .story-library{grid-template-columns:1fr}
+}
