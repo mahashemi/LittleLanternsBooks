@@ -209,6 +209,51 @@ function renderChapterCategoryFilters(){
  host.innerHTML='<button class="category-filter '+(activeChapterCategory==="all"?"active":"")+'" data-category="all" type="button" aria-pressed="'+(activeChapterCategory==="all")+'">All <span>'+readingChapters.length+'</span></button>'+
  chapterCategories.map(category=>'<button class="category-filter category-'+category.color+' '+(activeChapterCategory===category.id?"active":"")+'" data-category="'+category.id+'" type="button" aria-pressed="'+(activeChapterCategory===category.id)+'" '+(counts[category.id]===0?'disabled title="More chapters coming soon"':'')+'><span class="category-filter-icon">'+category.icon+'</span>'+escapeHtml(category.label)+' <span>'+counts[category.id]+'</span></button>').join("");
 }
+function renderHomeLibrary(){
+ const host=$("homeStoryLibrary");if(!host)return;
+ const count=$("homeChapterCount");const filterHost=$("homeCategoryFilters");
+ if(!readingCatalog){if(count)count.textContent="Loading stories…";return;}
+ const counts=Object.fromEntries(chapterCategories.map(category=>[category.id,readingChapters.filter(chapter=>chapter.category===category.id).length]));
+ if(filterHost){
+  filterHost.innerHTML='<button class="home-filter-chip '+(activeChapterCategory==="all"?"active":"")+'" type="button" data-home-category="all" aria-pressed="'+(activeChapterCategory==="all")+'">All stories <span>'+readingChapters.length+'</span></button>'+
+   chapterCategories.filter(category=>counts[category.id]>0).map(category=>'<button class="home-filter-chip '+(activeChapterCategory===category.id?"active":"")+'" type="button" data-home-category="'+category.id+'" aria-pressed="'+(activeChapterCategory===category.id)+'"><span>'+category.icon+'</span> '+escapeHtml(category.label)+' <span>'+counts[category.id]+'</span></button>').join("");
+ }
+ const query=($("homeChapterSearch")?.value||"").trim().toLowerCase();
+ const tokens=query.match(/[a-z0-9]+/g)||[];
+ const matches=readingChapters.map((chapter,index)=>({chapter,index})).filter(({chapter})=>{
+  if(activeChapterCategory!=="all"&&chapter.category!==activeChapterCategory)return false;
+  if(!query)return true;
+  const metadata=[chapter.title,chapter.subtitle,chapter.source,chapter.takeaway,...(chapter.tags||[])].join(" ").toLowerCase();
+  if(metadata.includes(query))return true;
+  return !!readingSearchIndex&&tokens.length>0&&tokens.every(term=>(readingSearchIndex.terms[term]||[]).includes(chapter.id));
+ });
+ if(count)count.textContent=query?matches.length+" result"+(matches.length===1?"":"s"):readingChapters.length+" reading adventures";
+ host.innerHTML=matches.length?matches.slice(0,9).map(({chapter,index})=>{
+  const category=chapterCategories.find(item=>item.id===chapter.category);
+  const colors={science:"science",akhlaq:"akhlaq",aqaed:"aqaed",sahifa:"sahifa"};
+  return '<button class="home-story-card '+(colors[chapter.category]||"general")+'" data-home-chapter="'+index+'" type="button"><span class="home-story-art">'+(chapter.icon||"📖")+'</span><span class="home-story-meta">'+escapeHtml(category?.label||"READING")+'</span><strong>'+escapeHtml(chapter.title)+'</strong><small>'+escapeHtml(chapter.subtitle||chapter.takeaway||"A little adventure awaits.")+'</small><span class="home-story-open">Read this story <b>→</b></span></button>';
+ }).join(""):'<div class="home-no-results"><span>🔎</span><b>No stories found just yet.</b><small>Try another search or choose a different topic.</small></div>';
+}
+async function handleHomeChapterSearch(){
+ const query=($("homeChapterSearch")?.value||"").trim();
+ if(query.length>=2&&!readingSearchIndex){
+  if($("homeChapterCount"))$("homeChapterCount").textContent="Searching the reading pages…";
+  try{await loadReadingSearchIndex();}catch(error){showToast("Full-text search is temporarily unavailable.");}
+ }
+ renderHomeLibrary();
+}
+$("homeChapterSearch")?.addEventListener("input",handleHomeChapterSearch);
+$("homeCategoryFilters")?.addEventListener("click",event=>{
+ const button=event.target.closest("[data-home-category]");if(!button)return;
+ activeChapterCategory=button.dataset.homeCategory;renderHomeLibrary();renderChapterCategoryFilters();renderStoryLibrary();
+});
+$("homeStoryLibrary")?.addEventListener("click",async event=>{
+ const button=event.target.closest("[data-home-chapter]");if(!button)return;
+ const index=Number(button.dataset.homeChapter);
+ activateView("reading");await ensureReadingReady();
+ const loaded=await loadReadingPage(index,1);
+ if(loaded){syncReadingRoute();renderStoryLibrary();}
+});
 function renderStoryLibrary(){
  const host=$("storyLibrary");if(!host)return;
  if(!readingCatalog){host.innerHTML='<p class="reading-no-results">Open Reading to load the chapter catalogue.</p>';return;}
@@ -971,6 +1016,7 @@ function routeForView(view){
  return "#/"+(routes[view]||extraRoutes[view]||view);
 }
 function activateView(view,scroll=true){
+  if(view!=="reading")document.body.classList.remove("reader-immersive");
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   const target=$(view+"View");if(target)target.classList.add("active");
   document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
@@ -984,6 +1030,7 @@ async function navigate(view,options={}){
  activateView(view,options.scroll!==false);
  try{
   if(view==="reading"){await ensureReadingReady();renderStoryLibrary();}
+  else if(view==="home"){await loadReadingCatalog();renderHomeLibrary();}
   else if(view==="rhymes"){await loadRhymesAssets();await loadReadingCatalog();window.renderRhymesView?.();}
   else if(view==="speak")await loadSpeakingAssets();
   else if(view==="flagSpotter"||view==="flagMemorizer")await loadFlagAssets();
@@ -1058,6 +1105,7 @@ $("toggleWordBorders").checked=showWordBorders;
 $("autoScrollToggle").checked=autoScrollEnabled;
 document.querySelectorAll(".mode-button").forEach(btn=>btn.classList.toggle("active",btn.dataset.mode===mode));
 applyLocationRoute();
+loadReadingCatalog().then(renderHomeLibrary).catch(()=>{const host=$("homeStoryLibrary");if(host)host.innerHTML='<div class="home-no-results"><b>The story shelves could not load.</b><small>Please refresh and try again.</small></div>';});
 
 // Editorial QA: every token is classified as reviewed syllables, known one-syllable,
 // or REVIEW. Possessives are checked against their base word without losing the suffix.
