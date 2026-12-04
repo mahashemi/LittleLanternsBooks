@@ -20,7 +20,8 @@ assert.ok(app.includes("setTimeout(()=>speakAt(index+1),420)"),"Sentence boundar
 assert.ok(app.includes("if(announce)speakConceptNarration(slide.caption||slide.alt)"),"Advancing concepts must narrate the current idea.");
 assert.equal(app.split("function openConceptModal(").length-1,1,"There must be one modal opener.");
 assert.ok(app.includes("showConceptSlide(conceptSlideIndex,true)"),"Opening the modal must speak the first concept.");
-assert.ok(app.includes('addEventListener("click",()=>showConceptSlide(conceptSlideIndex+1,true))'),"Next must advance and narrate.");
+assert.ok(app.includes('addEventListener("click",()=>navigateConceptPage(1))'),"Next must request and narrate the next page concept.");
+assert.ok(app.includes("async function navigateConceptPage(direction)"),"Concept navigation must request adjacent page data rather than preload the chapter.");
 assert.ok(app.includes('addEventListener("click",openConceptModal)'),"The Concepts button must open the dialog.");
 assert.ok(app.includes('addEventListener("close",()=>$("conceptExplorerToggle").focus())'),"Closing the dialog must restore focus.");
 assert.ok(visuals.includes(".story-art{display:none!important}")&&!visuals.includes("little-lanterns-art-drift"),"Decorative artwork must not run in the reading pane.");
