@@ -393,7 +393,7 @@ function hydrateSahifaContent(){
    chapterMedia:storyPages[i].media||null,chapterIndex:index,chapterCategory:chapter.category,
    chapterStart:i===chapter.start,chapterPage:i-chapter.start+1,chapterLength:chapter.end-chapter.start+1
   });
- });
+ }
  window.__littleLanternsSahifaHydrated=true;
  if(currentDua){const match=readingChapters.find(c=>c.category==="sahifa"&&new RegExp("Dua\\\\s*"+currentDua+"\\\\s*:","i").test(c.title));if(match)page=match.start;}
  if(location.hash.startsWith("#/reading/"))applyLocationRouteForHydratedSahifa();
