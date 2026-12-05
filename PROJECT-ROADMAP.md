@@ -174,3 +174,12 @@ The Concepts dialog now presents distinct chapter illustrations as a navigable s
 - [ ] Desktop dock stays horizontal and integrated with the reader; mobile dock stays compact and does not create a nested vertical scroll trap.
 - [ ] Verify desktop wide/short viewports, mobile narrow/standard widths, keyboard focus, disabled controls and all existing handlers.
 - [ ] Keep open until browser/device visual review confirms no clipping, stretching, overlap or blocked passage content.
+
+
+## Reader toolbar single-row correction — open until visually verified
+
+- [ ] Remove the redundant “Choose a story, then enjoy reading” text.
+- [ ] Put Chapters, optional Concepts, narration play/stop, speed, text size, Expand and Settings together in one compact header row.
+- [ ] Make “Ready when you are” an assistive-technology status only, not a visible expanding element; keep live narration announcements accessible.
+- [ ] Verify desktop and mobile widths, especially narrow phones, no overlap behind Expand, keyboard access and working control handlers.
+- [ ] Keep open until browser/device visual review confirms no clipping, wrapping or overlap.
