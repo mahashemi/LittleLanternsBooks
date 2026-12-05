@@ -94,6 +94,7 @@ assert.ok(globalCss.includes("overflow-x:auto;overflow-y:hidden;padding:1px 1px 
 
 const readerCss=fs.readFileSync(path.join(root,"responsive-cleanup.css"),"utf8");
 const focusedReaderCss=fs.readFileSync(path.join(root,"reader-layout.css"),"utf8");
+const readerLayoutCss=focusedReaderCss;
 assert.ok(html.includes("Find your next little adventure."),"The Reading route must have a concise library introduction.");
 assert.ok(readerCss.includes(".chapter-landing-welcome::after{display:none!important;content:none!important}"),"The Reading library must not use the oversized decorative hero illustration.");
 assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home .story-library{\n  display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),"The Reading library must use a clear desktop story-card grid.");
@@ -119,4 +120,4 @@ assert.ok(readerCss.includes("max(22px,env(safe-area-inset-bottom))"),"Mobile se
 assert.equal((html.match(/class="audio-toolbar reader-control-dock"/g)||[]).length,1,"One persistent reading dock is required.");
 for(const id of ["readAloud","stopSpeech","slowerSpeech","fasterSpeech","speechRate","smallerText","largerText","textSizeValue","toggleImmersive","audioStatus"])assert.equal((html.match(new RegExp('id="'+id+'"',"g"))||[]).length,1,"Reader control "+id+" must appear exactly once.");
 assert.ok(html.indexOf('class="audio-toolbar reader-control-dock"')<html.indexOf('class="reader-topline"'),"Reading controls must appear before the passage.");
-assert.ok(readerCss.includes(".reader-control-dock")&&readerCss.includes("position:sticky"),"Reader controls must stay accessible at the top.");
+assert.ok(readerLayoutCss.includes(".reader-control-dock")&&readerLayoutCss.includes("position:sticky"),"Reader controls must stay accessible at the top.");
