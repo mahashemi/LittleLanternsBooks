@@ -99,6 +99,9 @@ assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home
 assert.ok(readerCss.includes("content:\"EXPLORE BY TOPIC\""),"The Reading library must clearly label topic filters.");
 assert.ok(readerCss.includes("overflow-x:auto;overflow-y:hidden;gap:7px;"),"Mobile Reading topic filters must scroll horizontally without trapping vertical page scrolling.");
 assert.ok(readerCss.includes("#readingView.active.library-home{height:auto!important;min-height:0!important;display:block!important;overflow:visible!important}"),"The Reading library must not inherit the fixed-height immersive reader layout on mobile.");
+assert.ok(readerCss.includes("body.reader-immersive #readingView.active .reader-card")&&readerCss.includes("overflow:visible!important"),"Mobile reader pages must allow the full document to scroll past the passage to its controls.");
+assert.ok(readerCss.includes("body.reader-immersive #readingView.active .story-text")&&readerCss.includes("overflow:visible!important"),"Mobile story text must not trap vertical scrolling inside the passage.");
+assert.ok(html.includes('id="conceptExplorerToggle" data-open-concepts hidden'),"The concepts entry point must remain wired but hidden until its experience is verified.");
 
 console.log("Request-driven content validated: "+catalog.chapterCount+" chapters, "+catalog.pageCount+" separately requested pages.");
 
