@@ -93,12 +93,16 @@ assert.ok(globalCss.includes("overflow-x:auto;overflow-y:hidden;padding:1px 1px 
 
 
 const readerCss=fs.readFileSync(path.join(root,"responsive-cleanup.css"),"utf8");
+const focusedReaderCss=fs.readFileSync(path.join(root,"reader-layout.css"),"utf8");
 assert.ok(html.includes("Find your next little adventure."),"The Reading route must have a concise library introduction.");
 assert.ok(readerCss.includes(".chapter-landing-welcome::after{display:none!important;content:none!important}"),"The Reading library must not use the oversized decorative hero illustration.");
 assert.ok(readerCss.includes("#readingView.active>.reader-layout.is-library-home .story-library{\n  display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),"The Reading library must use a clear desktop story-card grid.");
 assert.ok(readerCss.includes("content:\"EXPLORE BY TOPIC\""),"The Reading library must clearly label topic filters.");
 assert.ok(readerCss.includes("overflow-x:auto;overflow-y:hidden;gap:7px;"),"Mobile Reading topic filters must scroll horizontally without trapping vertical page scrolling.");
 assert.ok(readerCss.includes("#readingView.active.library-home{height:auto!important;min-height:0!important;display:block!important;overflow:visible!important}"),"The Reading library must not inherit the fixed-height immersive reader layout on mobile.");
+assert.ok(focusedReaderCss.includes("body.reader-immersive #readingView.active .reader-card")&&focusedReaderCss.includes("overflow:visible!important"),"Mobile reader pages must allow the full document to scroll past the passage to its controls.");
+assert.ok(focusedReaderCss.includes("body.reader-immersive #readingView.active .story-reading-stage .story-text")&&focusedReaderCss.includes("overflow:visible!important"),"Mobile story text must not trap vertical scrolling inside the passage.");
+assert.ok(html.includes('id="conceptExplorerToggle" data-open-concepts hidden'),"The concepts entry point must remain wired but hidden until its experience is verified.");
 
 console.log("Request-driven content validated: "+catalog.chapterCount+" chapters, "+catalog.pageCount+" separately requested pages.");
 
