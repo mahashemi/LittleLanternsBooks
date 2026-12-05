@@ -684,3 +684,44 @@ body.reader-immersive #readingView.active .story-reading-stage{flex:1;min-height
 }
 .story-art .art-load-button:hover{transform:translateY(-1px);background:#fff;}
 .story-art .art-load-button:focus-visible{outline:3px solid #8a73c9;outline-offset:3px;}
+
+
+/* Mobile: keep the document as the scroll container. The fixed-height reader
+   and independently scrolling passage trapped everything below the passage,
+   including the narration controls and speaking activity. */
+@media(max-width:760px){
+  html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important}
+  body.reader-immersive{overflow-y:auto!important}
+  body.reader-immersive main,
+  main{height:auto!important;min-height:0!important;overflow:visible!important}
+  #readingView,
+  #readingView.active{
+    display:block!important;height:auto!important;min-height:0!important;
+    overflow:visible!important;padding-bottom:24px;
+  }
+  #readingView.active>.reader-layout,
+  #readingView.active>.reader-layout.is-library-home{
+    display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;
+  }
+  #readingView.active .reader-card,
+  body.reader-immersive #readingView.active .reader-card{
+    display:flex!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+  }
+  #readingView.active .story-reading-stage,
+  body.reader-immersive #readingView.active .story-reading-stage{
+    display:block!important;flex:none!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+  }
+  #readingView.active .story-reading-stage .story-text,
+  body.reader-immersive #readingView.active .story-reading-stage .story-text{
+    display:block!important;flex:none!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+    overscroll-behavior:auto!important;
+  }
+  #readingView.active .audio-toolbar,
+  #readingView.active .story-speaking-cta,
+  #readingView.active .reader-bottom,
+  #readingView.active .source-note,
+  #readingView.active>.after-reading{flex-shrink:0}
+}
