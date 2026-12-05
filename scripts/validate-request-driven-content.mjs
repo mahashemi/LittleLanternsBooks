@@ -125,4 +125,4 @@ assert.ok(readerLayoutCss.includes(".reader-control-dock")&&readerLayoutCss.incl
 assert.ok(html.includes('class="reader-drawer-toolbar"')&&html.indexOf('class="audio-toolbar reader-control-dock"')<html.indexOf('class="reader-topline"'),"Reader controls must be integrated into the top navigation row before the passage.");
 assert.ok(!html.includes("Choose a story, then enjoy reading."),"Remove the redundant reader toolbar helper text.");
 assert.equal((html.match(/id="audioStatus"/g)||[]).length,1,"Keep exactly one accessible narration status region.");
-assert.ok(readerCss.includes("reader-status-live")&&readerCss.includes("flex-wrap:nowrap"),"The narration status must not consume toolbar space and the header must remain one row.");
+assert.ok(readerLayoutCss.includes("reader-status-live")&&readerLayoutCss.includes("flex-wrap:nowrap"),"The narration status must not consume toolbar space and the header must remain one row.");
