@@ -1027,3 +1027,87 @@ main{min-height:calc(100vh - 86px);min-height:calc(100dvh - 86px);height:auto;ov
 @media(prefers-reduced-motion:reduce){
  .home-story-card,.home-feature-card,.home-filter-chip{transition:none}
 }
+
+
+/* Desktop reader audio dock: keep controls grouped instead of distributing
+   each control across the entire row. The previous space-between rule caused
+   large gaps and made the speed/voice controls look detached. */
+#readingView.active .audio-toolbar{
+  display:flex!important;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  padding:12px 16px;
+}
+#readingView.active .audio-toolbar-main{
+  display:flex!important;
+  flex:0 1 auto;
+  align-items:center;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap;
+  gap:10px;
+  min-width:0;
+}
+#readingView.active .audio-toolbar-main>*{flex:0 0 auto}
+#readingView.active .audio-toolbar-divider{height:30px;flex:0 0 1px}
+#readingView.active .audio-speed-control{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-width:max-content;
+  white-space:nowrap;
+}
+#readingView.active .audio-speed-control button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:62px;
+  min-height:36px;
+  padding:7px 10px;
+  border:1px solid #e0e9dc;
+  border-radius:9px;
+  background:#fff;
+  color:#54715a;
+  font:800 11px Nunito,system-ui,sans-serif;
+  opacity:1;
+  cursor:pointer;
+}
+#readingView.active .audio-speed-control button:disabled{
+  opacity:.38;
+  cursor:not-allowed;
+}
+#readingView.active .audio-speed-control span{
+  min-width:42px;
+  font-size:12px;
+}
+#readingView.active .immersive-toggle{margin-left:4px;white-space:nowrap}
+#readingView.active .audio-status{
+  flex:0 1 auto;
+  min-width:0;
+  margin-left:auto;
+  text-align:right;
+  white-space:normal;
+}
+@media(max-width:760px){
+  #readingView.active .audio-toolbar{
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:9px!important;
+  }
+  #readingView.active .audio-toolbar-main{
+    flex:1 1 100%;
+    flex-wrap:wrap;
+    justify-content:flex-start!important;
+    gap:7px;
+  }
+  #readingView.active .audio-status{
+    flex:1 1 100%;
+    margin-left:0;
+    text-align:left;
+  }
+}
