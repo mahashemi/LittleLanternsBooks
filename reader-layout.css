@@ -725,3 +725,22 @@ body.reader-immersive #readingView.active .story-reading-stage{flex:1;min-height
   #readingView.active .source-note,
   #readingView.active>.after-reading{flex-shrink:0}
 }
+
+@media(min-width:761px){
+#readingView.active .reader-control-dock{position:sticky;top:8px;z-index:8;display:flex!important;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:none;min-height:58px;margin:0 0 16px;padding:8px 12px;box-sizing:border-box;overflow:visible;border:1px solid #e1e8dc;border-radius:16px;background:rgba(255,255,252,.97);box-shadow:0 5px 18px rgba(48,67,46,.07);backdrop-filter:blur(12px)}
+#readingView.active .reader-control-dock .audio-toolbar-main{display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px;width:auto;min-width:0;flex:0 1 auto}
+#readingView.active .reader-control-dock .reader-transport-group,#readingView.active .reader-control-dock .audio-speed-control,#readingView.active .reader-control-dock .reader-inline-text-size{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:0;padding:4px 7px;border:1px solid #e6ebe2;border-radius:12px;background:#fff}
+#readingView.active .reader-control-dock .reader-transport-group button,#readingView.active .reader-control-dock .audio-speed-control button,#readingView.active .reader-control-dock .reader-inline-text-size button,#readingView.active .reader-control-dock .immersive-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:38px;min-height:38px;padding:0;border:1px solid #dfe8da;border-radius:10px;background:#f4f8f1;color:#45694d;font-size:14px;font-weight:800;box-shadow:none;cursor:pointer}
+#readingView.active .reader-control-dock .reader-transport-group #readAloud{min-height:38px;background:#e8f2e5}
+#readingView.active .reader-control-dock .audio-speed-control #speechRate,#readingView.active .reader-control-dock .text-size-value{display:block;min-width:48px;text-align:center;white-space:nowrap;color:#405c45;font-size:12px;font-weight:800}
+#readingView.active .reader-control-dock .audio-status{display:block!important;flex:1 1 auto;min-width:0;margin:0;color:#718074;font-size:11px;text-align:right;white-space:nowrap}
+}
+@media(max-width:760px){
+#readingView.active .reader-control-dock{position:sticky;top:0;z-index:8;display:flex!important;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:48px;margin:0 0 8px;padding:5px 6px;border:1px solid #e1e8dc;border-radius:12px;background:rgba(255,255,252,.97);box-shadow:0 3px 12px rgba(48,67,46,.07)}
+#readingView.active .reader-control-dock .audio-toolbar-main{display:flex!important;align-items:center;justify-content:center!important;flex-wrap:nowrap;gap:clamp(3px,1vw,7px);width:100%;min-width:0}
+#readingView.active .reader-control-dock .reader-transport-group,#readingView.active .reader-control-dock .audio-speed-control,#readingView.active .reader-control-dock .reader-inline-text-size{display:flex;align-items:center;justify-content:center;gap:2px;min-width:0;padding:2px;border:1px solid #e6ebe2;border-radius:9px;background:#fff}
+#readingView.active .reader-control-dock .reader-transport-group button,#readingView.active .reader-control-dock .audio-speed-control button,#readingView.active .reader-control-dock .reader-inline-text-size button,#readingView.active .reader-control-dock .immersive-toggle{display:inline-flex;align-items:center;justify-content:center;width:clamp(29px,8vw,36px);height:clamp(29px,8vw,36px);min-width:0;min-height:0;padding:0;border-radius:8px;font-size:clamp(12px,3.8vw,15px)}
+#readingView.active .reader-control-dock .audio-speed-control #speechRate,#readingView.active .reader-control-dock .text-size-value{min-width:30px;text-align:center;font-size:clamp(8px,2.4vw,10px)}
+#readingView.active .reader-control-dock .audio-status{display:none!important}
+#readingView.active .reader-control-dock .immersive-toggle span{display:none!important}
+}

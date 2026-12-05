@@ -166,3 +166,11 @@ The Concepts dialog now presents distinct chapter illustrations as a navigable s
 ### Two-way English conversation practice
 - [x] Add short topic- and chapter-specific follow-up questions so children practise listening, thinking and responding across three turns.
 - [ ] Observe real conversation attempts and refine question wording and difficulty.
+
+
+## Reader controls redesign — open until visually verified
+
+- [ ] Replace the stretched footer toolbar with a compact persistent control dock before the reading passage. Include play/stop, narration speed, text size and expand controls.
+- [ ] Desktop dock stays horizontal and integrated with the reader; mobile dock stays compact and does not create a nested vertical scroll trap.
+- [ ] Verify desktop wide/short viewports, mobile narrow/standard widths, keyboard focus, disabled controls and all existing handlers.
+- [ ] Keep open until browser/device visual review confirms no clipping, stretching, overlap or blocked passage content.
