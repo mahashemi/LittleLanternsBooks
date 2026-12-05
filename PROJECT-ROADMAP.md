@@ -15,6 +15,14 @@ A warm, responsive, English-first reading and Islamic learning experience for ch
 - Structured JSON corpus with stable IDs, source traceability and paragraph chunk IDs for future RAG.
 - Live roadmap and editorial source register.
 
+## Open work — reader actions and post-reading activities
+
+These controls must remain hidden until their destination and complete learner experience have been verified end to end.
+
+- [ ] **Talk about this story:** Keep the speaking invitation below the reading audio/control panel. Verify that it opens the intended Speaking Studio route, carries the selected chapter/page context, and provides a clear return path to the same reading position. Review the child-facing prompts and microphone/typed-answer fallbacks before treating this feature as complete.
+- [ ] **Explore this page’s ideas:** Keep all “Explore this page’s ideas” entry points and the Concepts launcher hidden for now. The current implementation appears intended to open a page-specific animated concept explorer with narrated slides and previous/next navigation, rather than navigate to a separate page. Verify the actual assets, page-to-concept mapping, narration, navigation, empty states and return behavior on representative chapters before restoring the control.
+- [ ] Only expose an action after its destination is implemented, tested and documented; do not show placeholder or ambiguous navigation.
+
 ## Sahifa corpus scope
 
 **Latest import check (2026-11-09):** CI extracted all 54 core supplications and validated 39,851 words from the credited English-only PDF. Editorial introductions are stored separately from the prayer text, and original paragraph breaks are preserved. Manual item-by-item comparison against the PDF remains open.
