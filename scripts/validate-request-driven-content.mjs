@@ -121,3 +121,8 @@ assert.equal((html.match(/class="audio-toolbar reader-control-dock"/g)||[]).leng
 for(const id of ["readAloud","stopSpeech","slowerSpeech","fasterSpeech","speechRate","smallerText","largerText","textSizeValue","toggleImmersive","audioStatus"])assert.equal((html.match(new RegExp('id="'+id+'"',"g"))||[]).length,1,"Reader control "+id+" must appear exactly once.");
 assert.ok(html.indexOf('class="audio-toolbar reader-control-dock"')<html.indexOf('class="reader-topline"'),"Reading controls must appear before the passage.");
 assert.ok(readerLayoutCss.includes(".reader-control-dock")&&readerLayoutCss.includes("position:sticky"),"Reader controls must stay accessible at the top.");
+
+assert.ok(html.includes('class="reader-drawer-toolbar"')&&html.indexOf('class="audio-toolbar reader-control-dock"')<html.indexOf('class="reader-topline"'),"Reader controls must be integrated into the top navigation row before the passage.");
+assert.ok(!html.includes("Choose a story, then enjoy reading."),"Remove the redundant reader toolbar helper text.");
+assert.equal((html.match(/id="audioStatus"/g)||[]).length,1,"Keep exactly one accessible narration status region.");
+assert.ok(readerLayoutCss.includes("reader-status-live")&&readerLayoutCss.includes("flex-wrap:nowrap"),"The narration status must not consume toolbar space and the header must remain one row.");
