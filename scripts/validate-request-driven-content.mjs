@@ -142,3 +142,7 @@ const toolbarFix=fs.readFileSync(path.join(root,"reader-toolbar-final.css"),"utf
 assert.ok(app.includes('await loadStyleOnce("./reader-toolbar-final.css")'),"The final toolbar stylesheet must load after all deferred reader stylesheets.");
 assert.ok(toolbarFix.includes("grid-template-columns:max-content minmax(0,1fr) max-content")&&toolbarFix.includes("grid-column:1 / -1")&&toolbarFix.includes("grid-row:2"),"The final toolbar stylesheet must define explicit desktop and mobile layouts.");
 assert.ok(toolbarFix.includes("overflow-x:auto")&&toolbarFix.includes("touch-action:pan-x"),"Narrow control docks must remain usable without clipping or squeezing their controls.");
+
+const textSizeControl=html.match(/<div class="reader-inline-text-size"[\\s\\S]*?<\\/div>/)?.[0]||"";
+assert.ok(textSizeControl.includes('class="reader-text-size-indicator"')&&textSizeControl.indexOf('id="smallerText"')<textSizeControl.indexOf('reader-text-size-indicator')&&textSizeControl.indexOf('reader-text-size-indicator')<textSizeControl.indexOf('id="largerText"'),"Text-size controls must display an A between the decrease and increase buttons.");
+assert.ok(fs.readFileSync(path.join(root,"reader-toolbar-final.css"),"utf8").includes(".reader-text-size-indicator"),"The text-size A indicator must have responsive styling in the final reader toolbar layer.");
