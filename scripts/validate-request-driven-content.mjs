@@ -85,6 +85,7 @@ assert.ok(app.includes("function renderHomeLibrary()"),"The home story tiles mus
 assert.ok(app.includes('else if(view==="home"){await loadReadingCatalog();renderHomeLibrary();}'),"Returning home must refresh the catalogue view without requesting story pages.");
 assert.ok(app.includes('if(view!=="reading")document.body.classList.remove("reader-immersive")'),"Leaving the reader must reset immersive mode so the home page can scroll.");
 const globalCss=fs.readFileSync(path.join(root,"styles.css"),"utf8");
+const loadedReaderCss=globalCss;
 assert.ok(globalCss.includes("body:not(.reader-immersive){overflow-y:auto!important}"),"The normal site document must retain vertical scrolling.");
 assert.ok(globalCss.includes("#homeView.active{display:block;height:auto;min-height:0;overflow:visible"),"The home view must not be trapped in a fixed-height scrolling container.");
 assert.ok(globalCss.includes(".home-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),"Home stories must use a responsive tile grid.");
@@ -126,3 +127,8 @@ assert.ok(html.includes('class="reader-drawer-toolbar"')&&html.indexOf('class="a
 assert.ok(!html.includes("Choose a story, then enjoy reading."),"Remove the redundant reader toolbar helper text.");
 assert.equal((html.match(/id="audioStatus"/g)||[]).length,1,"Keep exactly one accessible narration status region.");
 assert.ok(readerLayoutCss.includes("reader-status-live")&&readerLayoutCss.includes("flex-wrap:nowrap"),"The narration status must not consume toolbar space and the header must remain one row.");
+
+assert.ok(loadedReaderCss.includes("grid-template-columns:max-content max-content minmax(0,1fr) 42px"),"Desktop reader header must use intentional navigation, centered control and settings zones in the loaded stylesheet.");
+assert.ok(loadedReaderCss.includes("width:max-content!important")&&loadedReaderCss.includes("justify-self:center"),"Desktop narration controls must remain a compact centered dock, not stretch across the row.");
+assert.ok(loadedReaderCss.includes(".reader-control-dock .audio-status{display:none!important}"),"The narration status must not consume visible toolbar width.");
+assert.ok(loadedReaderCss.includes("@media(max-width:760px)")&&loadedReaderCss.includes("justify-content:space-between"),"Mobile reader controls must retain a compact single row.");
