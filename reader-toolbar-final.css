@@ -12,14 +12,19 @@
   margin:0 0 16px!important;
   padding:0!important;
 }
-#readingView.active .reader-drawer-toolbar>.chapter-toolbar-button,
-#readingView.active .reader-drawer-toolbar>.concept-toolbar-button{
+#readingView.active .reader-drawer-toolbar>.reader-toolbar-nav-group{
   grid-column:1!important;grid-row:1!important;
   justify-self:start!important;align-self:center!important;
-  width:auto!important;min-width:0!important;max-width:100%!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:8px!important;flex-wrap:wrap!important;
+  width:max-content!important;max-width:100%!important;min-width:0!important;
+}
+#readingView.active .reader-toolbar-nav-group .chapter-toolbar-button,
+#readingView.active .reader-toolbar-nav-group .concept-toolbar-button{
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;
   white-space:nowrap!important;
 }
-#readingView.active .reader-drawer-toolbar>.concept-toolbar-button[hidden]{display:none!important}
+#readingView.active .reader-toolbar-nav-group .concept-toolbar-button[hidden]{display:none!important}
 #readingView.active .reader-drawer-toolbar>.reader-control-dock{
   grid-column:2!important;grid-row:1!important;
   justify-self:center!important;align-self:center!important;
@@ -93,9 +98,12 @@
     grid-template-rows:auto auto!important;
     gap:8px!important;margin:0 0 12px!important;
   }
-  #readingView.active .reader-drawer-toolbar>.chapter-toolbar-button,
-  #readingView.active .reader-drawer-toolbar>.concept-toolbar-button{
+  #readingView.active .reader-drawer-toolbar>.reader-toolbar-nav-group{
     grid-column:1!important;grid-row:1!important;justify-self:start!important;
+    align-self:center!important;gap:6px!important;width:max-content!important;max-width:100%!important;
+  }
+  #readingView.active .reader-toolbar-nav-group .chapter-toolbar-button,
+  #readingView.active .reader-toolbar-nav-group .concept-toolbar-button{
     min-height:38px!important;padding:8px 12px!important;font-size:12px!important;
   }
   #readingView.active .reader-drawer-toolbar>.settings-toolbar-button{
@@ -160,3 +168,7 @@
 @media(max-width:390px){
   #readingView.active .reader-control-dock .reader-text-size-indicator{flex-basis:20px!important;width:20px!important;min-width:20px!important;font-size:18px!important}
 }
+
+/* The navigation actions share one grid cell as a flex group, never as overlapping grid items. */
+#readingView.active .reader-drawer-toolbar>.reader-toolbar-nav-group{min-width:0!important}
+#readingView.active .reader-toolbar-nav-group>*{position:static!important;transform:none!important}
