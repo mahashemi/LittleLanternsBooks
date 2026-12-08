@@ -143,6 +143,18 @@ assert.ok(app.includes('await loadStyleOnce("./reader-toolbar-final.css")'),"The
 assert.ok(toolbarFix.includes("grid-template-columns:max-content minmax(0,1fr) max-content")&&toolbarFix.includes("grid-column:1 / -1")&&toolbarFix.includes("grid-row:2"),"The final toolbar stylesheet must define explicit desktop and mobile layouts.");
 assert.ok(toolbarFix.includes("overflow-x:auto")&&toolbarFix.includes("touch-action:pan-x"),"Narrow control docks must remain usable without clipping or squeezing their controls.");
 
-const textSizeControl=html.match(/<div class="reader-inline-text-size"[\\s\\S]*?<\\/div>/)?.[0]||"";
+const textSizeStart=html.indexOf('<div class="reader-inline-text-size"');
+const textSizeEnd=html.indexOf('</div>',textSizeStart);
+const textSizeControl=textSizeStart>=0&&textSizeEnd>textSizeStart?html.slice(textSizeStart,textSizeEnd+6):"";
+
 assert.ok(textSizeControl.includes('class="reader-text-size-indicator"')&&textSizeControl.indexOf('id="smallerText"')<textSizeControl.indexOf('reader-text-size-indicator')&&textSizeControl.indexOf('reader-text-size-indicator')<textSizeControl.indexOf('id="largerText"'),"Text-size controls must display an A between the decrease and increase buttons.");
 assert.ok(fs.readFileSync(path.join(root,"reader-toolbar-final.css"),"utf8").includes(".reader-text-size-indicator"),"The text-size A indicator must have responsive styling in the final reader toolbar layer.");
+
+const navGroupStart=html.indexOf('<div class="reader-toolbar-nav-group"');
+const navGroupEnd=html.indexOf('</div>',navGroupStart);
+const navGroup=navGroupStart>=0&&navGroupEnd>navGroupStart?html.slice(navGroupStart,navGroupEnd+6):"";
+assert.ok(navGroup.includes('id="chapterDrawerToggle"')&&navGroup.includes('id="conceptExplorerToggle"')&&navGroup.indexOf('id="chapterDrawerToggle"')<navGroup.indexOf('id="conceptExplorerToggle"'),"Chapter and concept actions must live together in one ordered navigation group.");
+assert.ok(toolbarFix.includes(".reader-drawer-toolbar>.reader-toolbar-nav-group")&&toolbarFix.includes("display:flex!important")&&toolbarFix.includes("gap:8px!important"),"Desktop navigation actions must occupy one flex group rather than competing for the same grid cell.");
+assert.ok(toolbarFix.includes(".reader-toolbar-nav-group .concept-toolbar-button[hidden]"),"The hidden Concepts button must stay out of the navigation group until available.");
+assert.ok(toolbarFix.includes("grid-template-columns:minmax(0,1fr) 40px!important")&&toolbarFix.includes(".reader-drawer-toolbar>.reader-toolbar-nav-group"),"Mobile navigation and settings must occupy separate top-row grid cells.");
+assert.ok(!toolbarFix.includes(".reader-drawer-toolbar>.chapter-toolbar-button,")&&!toolbarFix.includes(".reader-drawer-toolbar>.concept-toolbar-button{"),"No individual navigation buttons may be positioned into the same toolbar grid cell.");
