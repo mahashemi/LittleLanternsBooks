@@ -114,12 +114,12 @@ assert.ok(readerCss.includes("min-height:31px;padding:6px 10px"),"Reading topic 
 
 assert.ok(app.includes("function updateReaderTextSize()"),"Reader text size must update in place without rebuilding the lesson.");
 assert.ok(app.includes('updateReaderTextSize();});'),"Both text-size controls must use the shared in-place updater.");
-assert.ok(html.includes('id="textSizeValue"')&&html.includes('role="group" aria-label="Reading text size"'),"Text-size controls must expose a live size value and accessible group.");
+assert.ok(!html.includes('id="textSizeValue"')&&html.includes('role="group" aria-label="Reading text size"'),"Text-size controls must use compact plus/minus buttons without a redundant pixel readout.");
 assert.ok(readerCss.includes(".settings-sidebar .text-size-controls{")&&readerCss.includes("grid-template-columns:48px minmax(0,1fr) 48px"),"Text-size controls must have stable, responsive button geometry.");
 assert.ok(readerCss.includes("max(22px,env(safe-area-inset-bottom))"),"Mobile settings must respect the device safe area.");
 
 assert.equal((html.match(/class="audio-toolbar reader-control-dock"/g)||[]).length,1,"One persistent reading dock is required.");
-for(const id of ["readAloud","stopSpeech","slowerSpeech","fasterSpeech","speechRate","smallerText","largerText","textSizeValue","toggleImmersive","audioStatus"])assert.equal((html.match(new RegExp('id="'+id+'"',"g"))||[]).length,1,"Reader control "+id+" must appear exactly once.");
+for(const id of ["readAloud","stopSpeech","slowerSpeech","fasterSpeech","speechRate","smallerText","largerText","toggleImmersive","audioStatus"])assert.equal((html.match(new RegExp('id="'+id+'"',"g"))||[]).length,1,"Reader control "+id+" must appear exactly once.");
 assert.ok(html.indexOf('class="audio-toolbar reader-control-dock"')<html.indexOf('class="reader-topline"'),"Reading controls must appear before the passage.");
 assert.ok(readerLayoutCss.includes(".reader-control-dock")&&readerLayoutCss.includes("position:sticky"),"Reader controls must stay accessible at the top.");
 
@@ -132,3 +132,9 @@ assert.ok(loadedReaderCss.includes("grid-template-columns:max-content max-conten
 assert.ok(loadedReaderCss.includes("width:max-content!important")&&loadedReaderCss.includes("justify-self:center"),"Desktop narration controls must remain a compact centered dock, not stretch across the row.");
 assert.ok(loadedReaderCss.includes(".reader-control-dock .audio-status{display:none!important}"),"The narration status must not consume visible toolbar width.");
 assert.ok(loadedReaderCss.includes("@media(max-width:760px)")&&loadedReaderCss.includes("justify-content:space-between"),"Mobile reader controls must retain a compact single row.");
+
+
+assert.ok(!html.includes('id="textSizeValue"'),"Do not show a redundant pixel-size readout in the reader toolbar.");
+assert.ok(html.includes('id="smallerText"')&&html.includes('>−</button>')&&html.includes('id="largerText"')&&html.includes('>+</button>'),"Text size must use compact minus and plus buttons.");
+assert.ok(globalCss.includes("grid-template-columns:max-content minmax(0,1fr) max-content!important"),"Desktop toolbar must have three intentional zones without a phantom empty grid track.");
+assert.ok(globalCss.includes("grid-column:1 / -1;grid-row:2")&&globalCss.includes("grid-template-rows:auto auto"),"Mobile toolbar must use a separate full-width control row rather than compressing every control into one line.");
