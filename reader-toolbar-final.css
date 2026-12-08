@@ -222,3 +222,15 @@
   }
   #readingView.active .reader-control-dock .immersive-toggle{min-width:92px!important}
 }
+
+/* Topic chips wrap on phones; avoid adding a second horizontal scroll surface. */
+@media(max-width:760px){
+  #readingView.active .chapter-category-filters,
+  #readingView.active>.reader-layout.is-library-home .chapter-category-filters{
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+    overflow:visible!important;overscroll-behavior:auto!important;
+    padding:0!important;scrollbar-width:none!important;
+  }
+  #readingView.active .chapter-category-filters::-webkit-scrollbar{display:none!important}
+}
