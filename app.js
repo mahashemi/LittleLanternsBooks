@@ -862,6 +862,8 @@ async function loadReaderAssets(){
   loadStyleOnce("./reader-visuals.css"),
   loadStyleOnce("./sahifa-experience.css")
  ]);
+ // Apply the toolbar fix only after every deferred reader stylesheet has loaded.
+ await loadStyleOnce("./reader-toolbar-final.css");
  await Promise.all([
   loadScriptOnce("./reading-enhancements.js"),
   loadScriptOnce("./reader-layout.js"),
