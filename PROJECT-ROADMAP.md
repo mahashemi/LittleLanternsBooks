@@ -183,3 +183,11 @@ The Concepts dialog now presents distinct chapter illustrations as a navigable s
 - [ ] Make “Ready when you are” an assistive-technology status only, not a visible expanding element; keep live narration announcements accessible.
 - [ ] Verify desktop and mobile widths, especially narrow phones, no overlap behind Expand, keyboard access and working control handlers.
 - [ ] Keep open until browser/device visual review confirms no clipping, wrapping or overlap.
+
+
+## Reader toolbar correction — December 2026 (open pending visual QA)
+- [ ] Remove the redundant pixel-size readout; keep only compact − and + text-size buttons.
+- [ ] Desktop toolbar uses three intentional zones: Chapters/available navigation left, controls centered, Settings right; no phantom empty grid column.
+- [ ] Mobile toolbar uses a navigation/settings row and a separate full-width reading-controls row with touch-sized controls.
+- [ ] Verify at 320px, 360px, 390px, 430px, tablet, standard desktop and short desktop viewport in real browsers.
+- [ ] Verify no clipping/overlap and confirm narration, speed, text size, expand, chapter drawer and settings all work.
