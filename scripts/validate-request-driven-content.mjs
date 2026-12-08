@@ -146,6 +146,7 @@ assert.ok(toolbarFix.includes("#readingView.active .story-reading-stage .story-t
 assert.ok(toolbarFix.includes("#readingView.active .reader-card")&&toolbarFix.includes("height:auto!important")&&toolbarFix.includes("overflow:visible!important"),"Mobile reader card must use document flow rather than a fixed-height scrolling panel.");
 assert.ok(toolbarFix.includes("body,body.reader-immersive")&&toolbarFix.includes("overflow-y:auto!important"),"Mobile page scrolling must remain available in both normal and immersive reader modes.");
 assert.ok(toolbarFix.includes(".reader-bottom{position:static!important"),"Mobile page navigation must not create a sticky nested scrolling region.");
+assert.ok(toolbarFix.includes(".chapter-category-filters")&&toolbarFix.includes("flex-wrap:wrap!important")&&toolbarFix.includes("overflow:visible!important"),"Mobile chapter topic filters must wrap naturally instead of introducing a horizontal scrollbar.");
 assert.ok(!/reader-control-dock[^}]*overflow-x:auto/s.test(toolbarFix),"The reader control dock must never become a horizontal scroller.");
 
 const textSizeStart=html.indexOf('<div class="reader-inline-text-size"');
