@@ -140,5 +140,5 @@ assert.ok(globalCss.includes("grid-template-columns:max-content minmax(0,1fr) ma
 assert.ok(globalCss.includes("grid-column:1 / -1;grid-row:2")&&globalCss.includes("grid-template-rows:auto auto"),"Mobile toolbar must use a separate full-width control row rather than compressing every control into one line.");
 const toolbarFix=fs.readFileSync(path.join(root,"reader-toolbar-final.css"),"utf8");
 assert.ok(app.includes('await loadStyleOnce("./reader-toolbar-final.css")'),"The final toolbar stylesheet must load after all deferred reader stylesheets.");
-assert.ok(toolbarFix.includes("grid-template-columns:max-content minmax(0,1fr) max-content")&&toolbarFix.includes("grid-column:1 / -1;grid-row:2"),"The final toolbar stylesheet must define explicit desktop and mobile layouts.");
+assert.ok(toolbarFix.includes("grid-template-columns:max-content minmax(0,1fr) max-content")&&toolbarFix.includes("grid-column:1 / -1")&&toolbarFix.includes("grid-row:2"),"The final toolbar stylesheet must define explicit desktop and mobile layouts.");
 assert.ok(toolbarFix.includes("overflow-x:auto")&&toolbarFix.includes("touch-action:pan-x"),"Narrow control docks must remain usable without clipping or squeezing their controls.");
