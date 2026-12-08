@@ -1,7 +1,6 @@
-/* Single source of truth for the reader toolbar.
-   This file is loaded after every deferred reader stylesheet. */
+/* Authoritative reader layout layer. Loaded after every deferred reader stylesheet.
+   Keep toolbar geometry independent from legacy reader-layout declarations. */
 
-/* Desktop: navigation | compact centered controls | settings. */
 #readingView.active .reader-drawer-toolbar{
   display:grid!important;
   grid-template-columns:max-content minmax(0,1fr) max-content!important;
@@ -12,17 +11,19 @@
   min-width:0!important;
   margin:0 0 14px!important;
   padding:0!important;
+  box-sizing:border-box!important;
 }
 #readingView.active .reader-drawer-toolbar>.reader-toolbar-nav-group{
   grid-column:1!important;grid-row:1!important;
   display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  flex-wrap:wrap!important;gap:8px!important;
+  flex-wrap:nowrap!important;gap:8px!important;
   width:max-content!important;max-width:100%!important;min-width:0!important;
   justify-self:start!important;align-self:center!important;
 }
 #readingView.active .reader-toolbar-nav-group .chapter-toolbar-button,
 #readingView.active .reader-toolbar-nav-group .concept-toolbar-button{
-  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+  display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:center!important;
   width:auto!important;min-width:0!important;max-width:100%!important;
   min-height:38px!important;padding:8px 12px!important;
   white-space:nowrap!important;line-height:1.15!important;
@@ -31,7 +32,7 @@
 #readingView.active .reader-drawer-toolbar>.reader-control-dock{
   grid-column:2!important;grid-row:1!important;
   display:flex!important;position:static!important;inset:auto!important;transform:none!important;
-  align-items:center!important;justify-content:center!important;gap:6px!important;
+  align-items:center!important;justify-content:center!important;
   justify-self:center!important;align-self:center!important;
   flex:0 1 auto!important;width:max-content!important;max-width:100%!important;min-width:0!important;
   min-height:46px!important;margin:0!important;padding:4px 8px!important;
@@ -57,7 +58,8 @@
 #readingView.active .reader-control-dock .audio-speed-control button,
 #readingView.active .reader-control-dock .reader-inline-text-size button,
 #readingView.active .reader-control-dock .immersive-toggle{
-  display:inline-flex!important;flex:0 0 34px!important;align-items:center!important;justify-content:center!important;
+  display:inline-flex!important;flex:0 0 34px!important;
+  align-items:center!important;justify-content:center!important;
   width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
   margin:0!important;padding:0!important;border:1px solid #dfe8da!important;border-radius:9px!important;
   background:#f4f8f1!important;color:#45694d!important;font-size:13px!important;line-height:1!important;
@@ -70,8 +72,14 @@
 }
 #readingView.active .reader-control-dock .text-size-value,
 #readingView.active .reader-control-dock .audio-status{display:none!important}
-#readingView.active .reader-control-dock .immersive-toggle{margin-left:2px!important}
+#readingView.active .reader-control-dock .immersive-toggle{width:auto!important;min-width:78px!important;padding:0 9px!important}
 #readingView.active .reader-control-dock .immersive-toggle span{display:inline!important}
+#readingView.active .reader-control-dock .reader-text-size-indicator{
+  display:inline-flex!important;flex:0 0 22px!important;align-items:center!important;justify-content:center!important;
+  width:22px!important;min-width:22px!important;height:30px!important;margin:0!important;padding:0!important;
+  color:#45694d!important;font-family:Georgia,serif!important;font-size:19px!important;font-weight:700!important;
+  line-height:1!important;text-align:center!important;user-select:none!important;
+}
 #readingView.active .reader-drawer-toolbar>.settings-toolbar-button{
   grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
   display:inline-grid!important;flex:0 0 40px!important;
@@ -80,94 +88,149 @@
 }
 #readingView.active .reader-toolbar-nav-group>*{position:static!important;transform:none!important}
 
-@media(min-width:761px) and (max-width:1050px){
-  #readingView.active .reader-drawer-toolbar{gap:7px!important}
-  #readingView.active .reader-control-dock .audio-toolbar-main{gap:3px!important}
-  #readingView.active .reader-control-dock .audio-toolbar-main>button,
-  #readingView.active .reader-control-dock .reader-transport-group button,
-  #readingView.active .reader-control-dock .audio-speed-control button,
-  #readingView.active .reader-control-dock .reader-inline-text-size button,
-  #readingView.active .reader-control-dock .immersive-toggle{
-    flex-basis:30px!important;width:30px!important;height:32px!important;min-width:30px!important;
-  }
-  #readingView.active .reader-control-dock .immersive-toggle span{display:none!important}
-}
-
-/* A clear typographic cue between the text-size controls at every width. */
-#readingView.active .reader-control-dock .reader-text-size-indicator{
-  display:inline-flex!important;flex:0 0 22px!important;align-items:center!important;justify-content:center!important;
-  width:22px!important;min-width:22px!important;height:30px!important;margin:0!important;padding:0!important;
-  color:#45694d!important;font-family:Georgia,serif!important;font-size:19px!important;font-weight:700!important;line-height:1!important;
-  text-align:center!important;user-select:none!important;
-}
-
-/* Mobile: two calm rows. All four control groups fit; no horizontal scrolling. */
-@media(max-width:760px){
+/* Intermediate widths: give the controls their own row before they become cramped. */
+@media(min-width:761px) and (max-width:980px){
   #readingView.active .reader-drawer-toolbar{
-    grid-template-columns:minmax(0,1fr) 38px!important;
-    grid-template-rows:auto auto!important;
-    gap:8px!important;width:100%!important;margin:0 0 12px!important;
+    grid-template-columns:minmax(0,1fr) 40px!important;
+    grid-template-rows:auto auto!important;gap:8px!important;
   }
   #readingView.active .reader-drawer-toolbar>.reader-toolbar-nav-group{
-    grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important;
-    width:auto!important;max-width:100%!important;gap:6px!important;flex-wrap:wrap!important;
+    grid-column:1!important;grid-row:1!important;flex-wrap:wrap!important;
+  }
+  #readingView.active .reader-drawer-toolbar>.settings-toolbar-button{
+    grid-column:2!important;grid-row:1!important;
+  }
+  #readingView.active .reader-drawer-toolbar>.reader-control-dock{
+    grid-column:1 / -1!important;grid-row:2!important;justify-self:stretch!important;
+    width:100%!important;max-width:100%!important;
+  }
+  #readingView.active .reader-control-dock .audio-toolbar-main{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-areas:"transport speed" "size expand"!important;
+    width:100%!important;gap:6px!important;
+  }
+  #readingView.active .reader-control-dock .reader-transport-group{grid-area:transport!important}
+  #readingView.active .reader-control-dock .audio-speed-control{grid-area:speed!important}
+  #readingView.active .reader-control-dock .reader-inline-text-size{grid-area:size!important}
+  #readingView.active .reader-control-dock #toggleImmersive{grid-area:expand!important}
+}
+
+/* Phones: natural document scrolling and a compact 2×2 control layout.
+   Nothing inside the reader creates a nested vertical or horizontal scroller. */
+@media(max-width:760px){
+  body,body.reader-immersive{
+    height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;
+  }
+  body.reader-immersive main,main{
+    height:auto!important;min-height:0!important;overflow:visible!important;
+  }
+  #readingView.active{
+    display:block!important;height:auto!important;min-height:0!important;
+    overflow:visible!important;padding-bottom:24px!important;
+  }
+  #readingView.active>.page-heading{display:block!important}
+  #readingView.active>.reader-layout,
+  #readingView.active>.reader-layout:not(.is-library-home){
+    display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;
+  }
+  #readingView.active .reader-card{
+    display:flex!important;flex-direction:column!important;box-sizing:border-box!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;overflow:visible!important;
+  }
+  #readingView.active .reader-drawer-toolbar{
+    grid-template-columns:minmax(0,1fr) 38px!important;
+    grid-template-rows:auto auto!important;gap:8px!important;
+    width:100%!important;margin:0 0 12px!important;
+  }
+  #readingView.active .reader-drawer-toolbar>.reader-toolbar-nav-group{
+    grid-column:1!important;grid-row:1!important;justify-self:start!important;
+    width:auto!important;max-width:100%!important;flex-wrap:wrap!important;gap:6px!important;
   }
   #readingView.active .reader-toolbar-nav-group .chapter-toolbar-button,
   #readingView.active .reader-toolbar-nav-group .concept-toolbar-button{
     min-height:36px!important;padding:7px 10px!important;font-size:11px!important;
   }
   #readingView.active .reader-drawer-toolbar>.settings-toolbar-button{
-    grid-column:2!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
+    grid-column:2!important;grid-row:1!important;justify-self:end!important;
     flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;
   }
   #readingView.active .reader-drawer-toolbar>.reader-control-dock{
     grid-column:1 / -1!important;grid-row:2!important;justify-self:stretch!important;
-    display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;
-    min-height:46px!important;margin:0!important;padding:4px 5px!important;
-    overflow:hidden!important;overflow-x:hidden!important;overflow-y:hidden!important;
+    display:flex!important;position:static!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    min-height:0!important;margin:0!important;padding:8px!important;overflow:visible!important;
     touch-action:pan-y!important;
   }
   #readingView.active .reader-control-dock .audio-toolbar-main{
-    display:grid!important;grid-template-columns:repeat(4,max-content)!important;
-    align-items:center!important;justify-content:space-between!important;
-    gap:4px!important;flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-areas:"transport speed" "size expand"!important;
+    align-items:center!important;justify-content:stretch!important;
+    gap:7px!important;flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;
   }
+  #readingView.active .reader-control-dock .reader-transport-group{grid-area:transport!important}
+  #readingView.active .reader-control-dock .audio-speed-control{grid-area:speed!important}
+  #readingView.active .reader-control-dock .reader-inline-text-size{grid-area:size!important}
+  #readingView.active .reader-control-dock #toggleImmersive{grid-area:expand!important}
   #readingView.active .reader-control-dock .reader-transport-group,
   #readingView.active .reader-control-dock .audio-speed-control,
   #readingView.active .reader-control-dock .reader-inline-text-size{
-    display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
-    gap:3px!important;min-width:0!important;padding:0 2px!important;border:0!important;background:transparent!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:5px!important;min-width:0!important;padding:3px!important;
+    border:1px solid #e8ede5!important;border-radius:10px!important;background:#fff!important;
   }
   #readingView.active .reader-control-dock .audio-toolbar-main>button,
   #readingView.active .reader-control-dock .reader-transport-group button,
   #readingView.active .reader-control-dock .audio-speed-control button,
-  #readingView.active .reader-control-dock .reader-inline-text-size button,
+  #readingView.active .reader-control-dock .reader-inline-text-size button{
+    flex:0 0 32px!important;width:32px!important;height:32px!important;
+    min-width:32px!important;min-height:32px!important;font-size:13px!important;
+  }
+  #readingView.active .reader-control-dock .audio-speed-control #speechRate{min-width:36px!important;font-size:10px!important}
+  #readingView.active .reader-control-dock .reader-text-size-indicator{flex:0 0 20px!important;width:20px!important;min-width:20px!important;font-size:18px!important}
   #readingView.active .reader-control-dock .immersive-toggle{
-    display:inline-flex!important;flex:0 0 30px!important;align-items:center!important;justify-content:center!important;
-    width:30px!important;height:32px!important;min-width:30px!important;min-height:32px!important;
-    margin:0!important;padding:0!important;font-size:12px!important;border-radius:8px!important;
+    display:inline-flex!important;flex:0 0 auto!important;justify-self:center!important;
+    width:auto!important;min-width:100px!important;min-height:34px!important;height:34px!important;
+    padding:0 12px!important;font-size:12px!important;
   }
-  #readingView.active .reader-control-dock #speechRate{min-width:25px!important;font-size:9px!important}
-  #readingView.active .reader-control-dock .immersive-toggle{margin:0!important}
-  #readingView.active .reader-control-dock .immersive-toggle span{display:none!important}
-  #readingView.active .reader-control-dock .reader-text-size-indicator{
-    flex:0 0 18px!important;width:18px!important;min-width:18px!important;font-size:17px!important;
+  #readingView.active .reader-control-dock .immersive-toggle span{display:inline!important}
+  #readingView.active .story-reading-stage{
+    display:block!important;flex:none!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;margin:0!important;
+    padding:14px 10px!important;
   }
+  #readingView.active .story-reading-stage .story-text{
+    display:block!important;flex:none!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important;
+    width:100%!important;max-width:100%!important;padding:8px 5px!important;
+    scrollbar-gutter:auto!important;
+    font-size:var(--reader-text-size,19px)!important;line-height:1.85!important;
+  }
+  #readingView.active .reader-bottom{position:static!important;bottom:auto!important}
+  #readingView.active .source-note{display:flex!important}
+  #readingView.active>.after-reading{display:flex!important}
 }
 @media(max-width:390px){
   #readingView.active .reader-drawer-toolbar{gap:6px!important}
-  #readingView.active .reader-control-dock{padding-right:3px!important;padding-left:3px!important}
-  #readingView.active .reader-control-dock .audio-toolbar-main{gap:2px!important}
-  #readingView.active .reader-control-dock .reader-transport-group,
-  #readingView.active .reader-control-dock .audio-speed-control,
-  #readingView.active .reader-control-dock .reader-inline-text-size{gap:2px!important;padding:0!important}
+  #readingView.active .reader-toolbar-nav-group .chapter-toolbar-button,
+  #readingView.active .reader-toolbar-nav-group .concept-toolbar-button{font-size:10px!important;padding:6px 8px!important}
+  #readingView.active .reader-control-dock .audio-toolbar-main{gap:5px!important}
   #readingView.active .reader-control-dock .audio-toolbar-main>button,
   #readingView.active .reader-control-dock .reader-transport-group button,
   #readingView.active .reader-control-dock .audio-speed-control button,
-  #readingView.active .reader-control-dock .reader-inline-text-size button,
-  #readingView.active .reader-control-dock .immersive-toggle{
-    flex-basis:27px!important;width:27px!important;height:30px!important;min-width:27px!important;min-height:30px!important;
+  #readingView.active .reader-control-dock .reader-inline-text-size button{
+    flex-basis:30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
   }
-  #readingView.active .reader-control-dock #speechRate{min-width:22px!important;font-size:8px!important}
-  #readingView.active .reader-control-dock .reader-text-size-indicator{flex-basis:17px!important;width:17px!important;min-width:17px!important;font-size:16px!important}
+  #readingView.active .reader-control-dock .immersive-toggle{min-width:92px!important}
+}
+
+/* Topic chips wrap on phones; avoid adding a second horizontal scroll surface. */
+@media(max-width:760px){
+  #readingView.active .chapter-category-filters,
+  #readingView.active>.reader-layout.is-library-home .chapter-category-filters{
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+    overflow:visible!important;overscroll-behavior:auto!important;
+    padding:0!important;scrollbar-width:none!important;
+  }
+  #readingView.active .chapter-category-filters::-webkit-scrollbar{display:none!important}
 }
