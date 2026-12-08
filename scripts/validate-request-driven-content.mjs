@@ -141,8 +141,12 @@ assert.ok(globalCss.includes("grid-column:1 / -1;grid-row:2")&&globalCss.include
 const toolbarFix=fs.readFileSync(path.join(root,"reader-toolbar-final.css"),"utf8");
 assert.ok(app.includes('await loadStyleOnce("./reader-toolbar-final.css")'),"The final toolbar stylesheet must load after all deferred reader stylesheets.");
 assert.ok(toolbarFix.includes("grid-template-columns:max-content minmax(0,1fr) max-content")&&toolbarFix.includes("grid-column:1 / -1")&&toolbarFix.includes("grid-row:2"),"The final toolbar stylesheet must define explicit desktop and mobile layouts.");
-assert.ok(toolbarFix.includes("grid-template-columns:repeat(4,max-content)")&&toolbarFix.includes("overflow-x:hidden")&&toolbarFix.includes("touch-action:pan-y"),"Mobile reader controls must fit into four compact groups without horizontal scrolling.");
-assert.ok(!/reader-control-dock[^}]*overflow-x:auto/s.test(toolbarFix),"The mobile reader control dock must not create a horizontal scrollbar.");
+assert.ok(toolbarFix.includes('grid-template-areas:"transport speed" "size expand"')&&toolbarFix.includes("grid-template-columns:repeat(2,minmax(0,1fr))"),"Tablet and mobile controls must use a two-by-two layout that cannot force horizontal scrolling.");
+assert.ok(toolbarFix.includes("#readingView.active .story-reading-stage .story-text")&&toolbarFix.includes("overflow:visible!important")&&toolbarFix.includes("overscroll-behavior:auto!important"),"Mobile story text must expand naturally instead of becoming a nested scroll area.");
+assert.ok(toolbarFix.includes("#readingView.active .reader-card")&&toolbarFix.includes("height:auto!important")&&toolbarFix.includes("overflow:visible!important"),"Mobile reader card must use document flow rather than a fixed-height scrolling panel.");
+assert.ok(toolbarFix.includes("body,body.reader-immersive")&&toolbarFix.includes("overflow-y:auto!important"),"Mobile page scrolling must remain available in both normal and immersive reader modes.");
+assert.ok(toolbarFix.includes(".reader-bottom{position:static!important"),"Mobile page navigation must not create a sticky nested scrolling region.");
+assert.ok(!/reader-control-dock[^}]*overflow-x:auto/s.test(toolbarFix),"The reader control dock must never become a horizontal scroller.");
 
 const textSizeStart=html.indexOf('<div class="reader-inline-text-size"');
 const textSizeEnd=html.indexOf('</div>',textSizeStart);
