@@ -1111,3 +1111,136 @@ main{min-height:calc(100vh - 86px);min-height:calc(100dvh - 86px);height:auto;ov
     text-align:left;
   }
 }
+
+
+
+/* Desktop reader header: navigation, compact controls and settings form
+   three intentional zones. Keep this in the stylesheet actually loaded by index. */
+@media(min-width:761px){
+ #readingView.active .reader-drawer-toolbar{
+  display:grid!important;
+  grid-template-columns:max-content max-content minmax(0,1fr) 42px;
+  align-items:center;column-gap:12px;row-gap:0;
+  width:100%;min-width:0;margin:0 0 16px;padding:0;
+ }
+ #readingView.active .reader-drawer-toolbar>.chapter-toolbar-button,
+ #readingView.active .reader-drawer-toolbar>.concept-toolbar-button{
+  grid-column:auto;justify-self:start;flex:none;width:auto;min-width:max-content;
+  white-space:nowrap;
+ }
+ #readingView.active .reader-drawer-toolbar>.concept-toolbar-button[hidden]{display:none!important}
+ #readingView.active .reader-drawer-toolbar>.reader-control-dock{
+  grid-column:3;justify-self:center;align-self:center;
+  display:inline-flex!important;position:static!important;inset:auto!important;transform:none!important;
+  flex:0 0 auto;width:max-content!important;max-width:100%;min-width:0;
+  min-height:46px;margin:0!important;padding:4px 8px!important;
+  align-items:center;justify-content:center!important;gap:8px;
+  border:1px solid #e1e8dc;border-radius:14px;background:#fffefa;
+  box-shadow:0 3px 12px rgba(48,67,46,.06);overflow:visible;
+ }
+ #readingView.active .reader-control-dock .audio-toolbar-main{
+  display:flex!important;align-items:center;justify-content:center!important;
+  flex-wrap:nowrap;gap:7px;width:max-content!important;max-width:100%;min-width:0;flex:0 0 auto;
+ }
+ #readingView.active .reader-control-dock .reader-transport-group,
+ #readingView.active .reader-control-dock .audio-speed-control,
+ #readingView.active .reader-control-dock .reader-inline-text-size{
+  display:flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;
+  min-width:0;padding:0 5px;border:0;border-right:1px solid #e8ede5;
+  border-radius:0;background:transparent;
+ }
+ #readingView.active .reader-control-dock .reader-inline-text-size{border-right:0}
+ #readingView.active .reader-control-dock .audio-status{display:none!important}
+ #readingView.active .reader-control-dock .audio-toolbar-main>button,
+ #readingView.active .reader-control-dock .reader-transport-group button,
+ #readingView.active .reader-control-dock .audio-speed-control button,
+ #readingView.active .reader-control-dock .reader-inline-text-size button{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 34px;width:34px;height:34px;min-width:34px;min-height:34px;
+  margin:0;padding:0;border:1px solid #dfe8da;border-radius:9px;
+  background:#f4f8f1;color:#45694d;font-size:13px;font-weight:850;
+  line-height:1;box-shadow:none;
+ }
+ #readingView.active .reader-control-dock #readAloud{background:#e8f2e5}
+ #readingView.active .reader-control-dock #speechRate,
+ #readingView.active .reader-control-dock .text-size-value{
+  display:block;min-width:34px;margin:0;text-align:center;white-space:nowrap;
+  color:#405c45;font-size:11px;font-weight:850;
+ }
+ #readingView.active .reader-drawer-toolbar>.settings-toolbar-button{
+  grid-column:4;justify-self:end;align-self:center;
+  position:static!important;transform:none!important;margin:0!important;
+  flex:0 0 40px;width:40px;height:40px;
+ }
+}
+@media(min-width:761px) and (max-width:1050px){
+ #readingView.active .reader-drawer-toolbar{column-gap:7px}
+ #readingView.active .reader-control-dock .audio-toolbar-main{gap:3px}
+ #readingView.active .reader-control-dock .audio-toolbar-main>button,
+ #readingView.active .reader-control-dock .reader-transport-group button,
+ #readingView.active .reader-control-dock .audio-speed-control button,
+ #readingView.active .reader-control-dock .reader-inline-text-size button{
+  flex-basis:30px;width:30px;height:32px;min-width:30px;min-height:32px;
+ }
+ #readingView.active .reader-control-dock .audio-speed-control #speechRate,
+ #readingView.active .reader-control-dock .text-size-value{min-width:28px;font-size:10px}
+}
+@media(max-width:760px){
+ #readingView.active .reader-drawer-toolbar{
+  display:flex!important;align-items:center;justify-content:space-between;
+  flex-wrap:nowrap;gap:5px;width:100%;min-width:0;margin:0 0 10px;padding:0;
+ }
+ #readingView.active .reader-drawer-toolbar>.chapter-toolbar-button,
+ #readingView.active .reader-drawer-toolbar>.concept-toolbar-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;width:auto;min-width:0;white-space:nowrap;
+  padding:7px 8px;font-size:10px;
+ }
+ #readingView.active .reader-drawer-toolbar>.concept-toolbar-button[hidden]{display:none!important}
+ #readingView.active .reader-drawer-toolbar>.reader-control-dock{
+  display:inline-flex!important;position:static!important;inset:auto!important;transform:none!important;
+  flex:1 1 auto;width:auto!important;max-width:none;min-width:0;min-height:38px;
+  margin:0!important;padding:2px 3px!important;align-items:center;justify-content:center!important;
+  border:1px solid #e1e8dc;border-radius:10px;background:#fffefa;box-shadow:none;
+ }
+ #readingView.active .reader-control-dock .audio-toolbar-main{
+  display:flex!important;align-items:center;justify-content:center!important;
+  flex-wrap:nowrap;gap:2px;width:100%;min-width:0;flex:1 1 auto;
+ }
+ #readingView.active .reader-control-dock .reader-transport-group,
+ #readingView.active .reader-control-dock .audio-speed-control,
+ #readingView.active .reader-control-dock .reader-inline-text-size{
+  display:flex;align-items:center;justify-content:center;gap:1px;flex:0 1 auto;
+  min-width:0;padding:0 2px;border:0;border-right:1px solid #e8ede5;border-radius:0;background:transparent;
+ }
+ #readingView.active .reader-control-dock .reader-inline-text-size{border:0}
+ #readingView.active .reader-control-dock .audio-toolbar-main>button,
+ #readingView.active .reader-control-dock .reader-transport-group button,
+ #readingView.active .reader-control-dock .audio-speed-control button,
+ #readingView.active .reader-control-dock .reader-inline-text-size button{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 clamp(25px,7vw,32px);
+  width:clamp(25px,7vw,32px);height:32px;min-width:0;min-height:0;
+  margin:0;padding:0;border-radius:7px;font-size:clamp(9px,2.7vw,12px);line-height:1;
+ }
+ #readingView.active .reader-control-dock #speechRate,
+ #readingView.active .reader-control-dock .text-size-value{min-width:24px;font-size:8px;text-align:center}
+ #readingView.active .reader-control-dock .audio-status{display:none!important}
+ #readingView.active .reader-control-dock .immersive-toggle span{display:none!important}
+ #readingView.active .reader-drawer-toolbar>.settings-toolbar-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 34px;width:34px;height:34px;min-width:34px;
+  margin:0!important;position:static!important;transform:none!important;
+ }
+}
+@media(max-width:390px){
+ #readingView.active .reader-drawer-toolbar{gap:3px}
+ #readingView.active .reader-drawer-toolbar>.chapter-toolbar-button{padding:6px 6px;font-size:9px}
+ #readingView.active .reader-drawer-toolbar>.settings-toolbar-button{flex-basis:30px;width:30px;height:30px;min-width:30px}
+ #readingView.active .reader-control-dock .audio-toolbar-main{gap:1px}
+ #readingView.active .reader-control-dock .audio-toolbar-main>button,
+ #readingView.active .reader-control-dock .reader-transport-group button,
+ #readingView.active .reader-control-dock .audio-speed-control button,
+ #readingView.active .reader-control-dock .reader-inline-text-size button{flex-basis:25px;width:25px;min-width:25px;height:29px}
+ #readingView.active .reader-control-dock #speechRate,
+ #readingView.active .reader-control-dock .text-size-value{min-width:19px;font-size:7px}
+}
