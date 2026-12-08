@@ -149,3 +149,14 @@
   }
   #readingView.active .reader-control-dock #speechRate{min-width:26px!important;font-size:9px!important}
 }
+
+/* Keep a clear typographic cue between the text-size controls. */
+#readingView.active .reader-control-dock .reader-text-size-indicator{
+  display:inline-flex!important;flex:0 0 22px!important;align-items:center!important;justify-content:center!important;
+  width:22px!important;min-width:22px!important;height:30px!important;margin:0!important;padding:0!important;
+  color:#45694d!important;font-family:Georgia,serif!important;font-size:19px!important;font-weight:700!important;line-height:1!important;
+  text-align:center!important;user-select:none!important;
+}
+@media(max-width:390px){
+  #readingView.active .reader-control-dock .reader-text-size-indicator{flex-basis:20px!important;width:20px!important;min-width:20px!important;font-size:18px!important}
+}
