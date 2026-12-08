@@ -141,7 +141,8 @@ assert.ok(globalCss.includes("grid-column:1 / -1;grid-row:2")&&globalCss.include
 const toolbarFix=fs.readFileSync(path.join(root,"reader-toolbar-final.css"),"utf8");
 assert.ok(app.includes('await loadStyleOnce("./reader-toolbar-final.css")'),"The final toolbar stylesheet must load after all deferred reader stylesheets.");
 assert.ok(toolbarFix.includes("grid-template-columns:max-content minmax(0,1fr) max-content")&&toolbarFix.includes("grid-column:1 / -1")&&toolbarFix.includes("grid-row:2"),"The final toolbar stylesheet must define explicit desktop and mobile layouts.");
-assert.ok(toolbarFix.includes("overflow-x:auto")&&toolbarFix.includes("touch-action:pan-x"),"Narrow control docks must remain usable without clipping or squeezing their controls.");
+assert.ok(toolbarFix.includes("grid-template-columns:repeat(4,max-content)")&&toolbarFix.includes("overflow-x:hidden")&&toolbarFix.includes("touch-action:pan-y"),"Mobile reader controls must fit into four compact groups without horizontal scrolling.");
+assert.ok(!/reader-control-dock[^}]*overflow-x:auto/s.test(toolbarFix),"The mobile reader control dock must not create a horizontal scrollbar.");
 
 const textSizeStart=html.indexOf('<div class="reader-inline-text-size"');
 const textSizeEnd=html.indexOf('</div>',textSizeStart);
@@ -156,5 +157,6 @@ const navGroup=navGroupStart>=0&&navGroupEnd>navGroupStart?html.slice(navGroupSt
 assert.ok(navGroup.includes('id="chapterDrawerToggle"')&&navGroup.includes('id="conceptExplorerToggle"')&&navGroup.indexOf('id="chapterDrawerToggle"')<navGroup.indexOf('id="conceptExplorerToggle"'),"Chapter and concept actions must live together in one ordered navigation group.");
 assert.ok(toolbarFix.includes(".reader-drawer-toolbar>.reader-toolbar-nav-group")&&toolbarFix.includes("display:flex!important")&&toolbarFix.includes("gap:8px!important"),"Desktop navigation actions must occupy one flex group rather than competing for the same grid cell.");
 assert.ok(toolbarFix.includes(".reader-toolbar-nav-group .concept-toolbar-button[hidden]"),"The hidden Concepts button must stay out of the navigation group until available.");
-assert.ok(toolbarFix.includes("grid-template-columns:minmax(0,1fr) 40px!important")&&toolbarFix.includes(".reader-drawer-toolbar>.reader-toolbar-nav-group"),"Mobile navigation and settings must occupy separate top-row grid cells.");
+assert.ok(toolbarFix.includes("grid-template-columns:minmax(0,1fr) 38px!important")&&toolbarFix.includes(".reader-drawer-toolbar>.reader-toolbar-nav-group"),"Mobile navigation and settings must occupy separate top-row grid cells.");
+assert.ok(toolbarFix.includes("grid-template-columns:repeat(4,max-content)")&&toolbarFix.includes("grid-column:1 / -1!important"),"Mobile controls must use four fixed-width groups in their own full-width row.");
 assert.ok(!toolbarFix.includes(".reader-drawer-toolbar>.chapter-toolbar-button,")&&!toolbarFix.includes(".reader-drawer-toolbar>.concept-toolbar-button{"),"No individual navigation buttons may be positioned into the same toolbar grid cell.");
