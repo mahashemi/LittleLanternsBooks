@@ -97,10 +97,10 @@ assert.ok(app.includes("function renderHomeLibrary()"),"The home story tiles mus
 assert.ok(app.includes('else if(view==="home"){await loadReadingCatalog();renderHomeLibrary();}'),"Returning home must refresh the catalogue view without requesting story pages.");
 assert.ok(app.includes('if(view!=="reading")document.body.classList.remove("reader-immersive")'),"Leaving the reader must reset immersive mode so the home page can scroll.");
 assert.ok(app.includes("let routeChangeToken=0;"),"Route transitions must have a generation token so stale async work cannot continue.");
-assert.ok(app.includes('pageLoadToken++;\\n  stopReading();\\n  closeChapterDrawer(false);\\n  closeSettingsDrawer(false);'),"Leaving Reading through in-app navigation must cancel pending page loads and close reader drawers.");
+assert.ok(app.includes('pageLoadToken++;\n  stopReading();\n  closeChapterDrawer(false);\n  closeSettingsDrawer(false);'),"Leaving Reading through in-app navigation must cancel pending page loads and close reader drawers.");
 assert.ok(app.includes('if(!$("readingView").classList.contains("active")||!location.hash.startsWith("#/reading"))return false;'),"A delayed story-page request must not render after the learner leaves Reading.");
 assert.ok(app.includes('if(navigationToken!==routeChangeToken)return;'),"Stale asynchronous route handlers must stop after a newer navigation.");
-assert.ok(app.includes('pageLoadToken++;\\n stopReading();\\n closeChapterDrawer(false);\\n closeSettingsDrawer(false);\\n activateView(view,false);'),"Browser history navigation away from Reading must also tear down reader activity.");
+assert.ok(app.includes('pageLoadToken++;\n stopReading();\n closeChapterDrawer(false);\n closeSettingsDrawer(false);\n activateView(view,false);'),"Browser history navigation away from Reading must also tear down reader activity.");
 assert.ok(app.includes('if(view==="home")renderHomeLibrary();'),"Returning home through browser history must refresh the home story shelf.");
 const globalCss=fs.readFileSync(path.join(root,"styles.css"),"utf8");
 const loadedReaderCss=globalCss;
