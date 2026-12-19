@@ -94,7 +94,7 @@ assert.ok(!enhancements.includes("const newChapters = ["),"Supplementary chapter
 
 assert.ok(html.includes('id="homeStoryLibrary"')&&html.includes('id="homeCategoryFilters"')&&html.includes('id="homeChapterSearch"'),"The home page must expose its searchable, filterable story library.");
 assert.ok(app.includes("function renderHomeLibrary()"),"The home story tiles must be rendered from the lightweight reading catalogue.");
-assert.ok(app.includes('else if(view==="home"){await loadReadingCatalog();renderHomeLibrary();}'),"Returning home must refresh the catalogue view without requesting story pages.");
+assert.ok(app.includes('else if(view==="home"){await loadReadingCatalog();if(navigationToken!==routeChangeToken)return;renderHomeLibrary();}'),"Returning home must refresh the catalogue view without requesting story pages or allowing stale route work.");
 assert.ok(app.includes('if(view!=="reading")document.body.classList.remove("reader-immersive")'),"Leaving the reader must reset immersive mode so the home page can scroll.");
 assert.ok(app.includes("let routeChangeToken=0;"),"Route transitions must have a generation token so stale async work cannot continue.");
 assert.ok(app.includes('pageLoadToken++;\n  stopReading();\n  closeChapterDrawer(false);\n  closeSettingsDrawer(false);'),"Leaving Reading through in-app navigation must cancel pending page loads and close reader drawers.");
