@@ -5,30 +5,24 @@ const $=id=>document.getElementById(id);
 const toolbar=document.querySelector(".audio-toolbar-main");
 if(!toolbar)return;
 
-const size=document.createElement("div");
-size.className="reader-inline-text-size";
-size.setAttribute("role","group");
-size.setAttribute("aria-label","Reading text size");
-
-const originalSizeGroup=document.querySelector(".drawer-setting-group:has(#smallerText)");
-if(originalSizeGroup)originalSizeGroup.style.display="none";
-const transport=document.createElement("div");
-transport.className="reader-transport-group";
-transport.setAttribute("role","group");
-transport.setAttribute("aria-label","Playback controls");
-const play=$("readAloud"),stop=$("stopSpeech");
-if(play&&stop){
-  toolbar.insertBefore(transport,play);
-  transport.append(play,stop);
+/* The approved HTML already contains these groups. Configure them in place:
+   moving their child buttons again breaks insertBefore's direct-child rule and
+   can disturb the toolbar structure. */
+const transport=toolbar.querySelector(".reader-transport-group");
+if(transport){
+  transport.setAttribute("role","group");
+  transport.setAttribute("aria-label","Playback controls");
+}
+const size=toolbar.querySelector(".reader-inline-text-size");
+if(size){
+  size.setAttribute("role","group");
+  size.setAttribute("aria-label","Reading text size");
 }
 
 const smaller=$("smallerText"),larger=$("largerText");
 if(smaller&&larger){
-  size.append(smaller,larger);
-  const expand=$("toggleImmersive");
-  toolbar.insertBefore(size,expand||null);
-  smaller.textContent="A−";larger.textContent="A+";
-  smaller.title="Smaller text";larger.title="Larger text";
+  smaller.title="Smaller text";
+  larger.title="Larger text";
 }
 
 const settings=$("settingsSidebar");
