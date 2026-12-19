@@ -19,6 +19,7 @@ let readingCatalogPromise=null;
 let readingSearchIndex=null;
 let readingSearchPromise=null;
 let pageLoadToken=0;
+let routeChangeToken=0;
 const readingMemoryCache=new Map();
 const lazyScripts=new Map();
 const lazyStyles=new Map();
@@ -945,6 +946,8 @@ async function loadReadingSearchIndex(){
 }
 async function loadReadingPage(chapterIndex,pageNumber){
  await loadReadingCatalog();
+ // A page request may finish after the learner has left the Reading view.
+ if(!$("readingView").classList.contains("active")||!location.hash.startsWith("#/reading"))return false;
  const chapter=readingChapters[chapterIndex];
  if(!chapter)return false;
  const boundedPage=Math.max(1,Math.min(chapter.pageCount,Number(pageNumber)||1));
@@ -964,7 +967,7 @@ async function loadReadingPage(chapterIndex,pageNumber){
    readingMemoryCache.set(cacheKey,data);
    writeCachedPage(cacheKey,data);
   }else readingMemoryCache.set(cacheKey,data);
-  if(token!==pageLoadToken)return false;
+  if(token!==pageLoadToken||!$("readingView").classList.contains("active")||!location.hash.startsWith("#/reading"))return false;
   activeChapterIndex=chapterIndex;currentPageNumber=boundedPage;page=0;
   const current={
    ...data,chapterTitle:chapter.title,chapterSubtitle:chapter.subtitle,chapterSource:chapter.source,
@@ -1009,6 +1012,7 @@ async function ensureReadingReady(){
  await loadReaderAssets();
  try{
   await loadReadingCatalog();
+  if(!$("readingView").classList.contains("active")||!location.hash.startsWith("#/reading"))return;
   if(!storyPages[0])renderReaderEmptyState();
  }catch(error){showToast("The reading library could not load. Please try again.");}
 }
