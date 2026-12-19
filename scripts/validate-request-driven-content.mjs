@@ -94,7 +94,6 @@ assert.ok(!enhancements.includes("const newChapters = ["),"Supplementary chapter
 
 assert.ok(html.includes('id="homeStoryLibrary"')&&html.includes('id="homeCategoryFilters"')&&html.includes('id="homeChapterSearch"'),"The home page must expose its searchable, filterable story library.");
 assert.ok(app.includes("function renderHomeLibrary()"),"The home story tiles must be rendered from the lightweight reading catalogue.");
-assert.ok(app.includes("function renderHomeLibrary()"),"The home story tiles must be rendered from the lightweight reading catalogue.");
 const homeStoryStart=app.indexOf('$("homeStoryLibrary")?.addEventListener("click",async event=>{');
 const homeStoryEnd=app.indexOf("\n});",homeStoryStart);
 const homeStoryHandler=homeStoryStart>=0&&homeStoryEnd>homeStoryStart?app.slice(homeStoryStart,homeStoryEnd):"";
@@ -110,8 +109,8 @@ const routeStart=app.indexOf("async function applyLocationRoute(){");
 const routeEnd=app.indexOf('document.querySelectorAll("[data-view]")',routeStart);
 const routeHandler=routeStart>=0&&routeEnd>routeStart?app.slice(routeStart,routeEnd):"";
 assert.ok(routeHandler.includes("const navigationToken=++routeChangeToken;")&&routeHandler.includes("pageLoadToken++;"),"Browser back, forward, and hash navigation must supersede earlier route work and cancel pending page requests.");
-assert.ok(routeHandler.includes("if(navigationToken!==routeChangeToken||!$("readingView").classList.contains("active"))return;"),"A delayed direct Reading route must stop if another destination became active.");
-assert.ok(routeHandler.includes("if(navigationToken!==routeChangeToken||!$("readingView").classList.contains("active")||!loaded)return;"),"A direct story URL must not rewrite browser history after its page request becomes stale.");
+assert.ok(routeHandler.includes('if(navigationToken!==routeChangeToken||!$("readingView").classList.contains("active"))return;'),"A delayed direct Reading route must stop if another destination became active.");
+assert.ok(routeHandler.includes('if(navigationToken!==routeChangeToken||!$("readingView").classList.contains("active")||!loaded)return;'),"A direct story URL must not rewrite browser history after its page request becomes stale.");
 const pageLoaderStart=app.indexOf("async function loadReadingPage(chapterIndex,pageNumber){");
 const pageLoaderEnd=app.indexOf("function renderReaderEmptyState()",pageLoaderStart);
 const pageLoader=pageLoaderStart>=0&&pageLoaderEnd>pageLoaderStart?app.slice(pageLoaderStart,pageLoaderEnd):"";
