@@ -19,6 +19,7 @@ let readingCatalogPromise=null;
 let readingSearchIndex=null;
 let readingSearchPromise=null;
 let pageLoadToken=0;
+let routeChangeToken=0;
 const readingMemoryCache=new Map();
 const lazyScripts=new Map();
 const lazyStyles=new Map();
@@ -250,8 +251,11 @@ $("homeCategoryFilters")?.addEventListener("click",event=>{
 $("homeStoryLibrary")?.addEventListener("click",async event=>{
  const button=event.target.closest("[data-home-chapter]");if(!button)return;
  const index=Number(button.dataset.homeChapter);
+ const navigationToken=++routeChangeToken;
  activateView("reading");await ensureReadingReady();
+ if(navigationToken!==routeChangeToken)return;
  const loaded=await loadReadingPage(index,1);
+ if(navigationToken!==routeChangeToken)return;
  if(loaded){syncReadingRoute();renderStoryLibrary();}
 });
 function renderStoryLibrary(){
@@ -945,6 +949,7 @@ async function loadReadingSearchIndex(){
 }
 async function loadReadingPage(chapterIndex,pageNumber){
  await loadReadingCatalog();
+ if(!$("readingView").classList.contains("active"))return false;
  const chapter=readingChapters[chapterIndex];
  if(!chapter)return false;
  const boundedPage=Math.max(1,Math.min(chapter.pageCount,Number(pageNumber)||1));
@@ -964,7 +969,7 @@ async function loadReadingPage(chapterIndex,pageNumber){
    readingMemoryCache.set(cacheKey,data);
    writeCachedPage(cacheKey,data);
   }else readingMemoryCache.set(cacheKey,data);
-  if(token!==pageLoadToken)return false;
+  if(token!==pageLoadToken||!$("readingView").classList.contains("active"))return false;
   activeChapterIndex=chapterIndex;currentPageNumber=boundedPage;page=0;
   const current={
    ...data,chapterTitle:chapter.title,chapterSubtitle:chapter.subtitle,chapterSource:chapter.source,
@@ -978,7 +983,7 @@ async function loadReadingPage(chapterIndex,pageNumber){
   renderStory();renderStoryLibrary();
   return true;
  }catch(error){
-  if(token===pageLoadToken){
+  if(token===pageLoadToken&&$("readingView").classList.contains("active")){
    $("storyTitle").textContent=chapter.title;
    $("storyText").textContent="This page could not be loaded. Please check your connection and try again.";
    showToast("This reading page could not load. Please try again.");
@@ -1038,15 +1043,32 @@ function activateView(view,scroll=true){
   if(scroll)window.scrollTo({top:0,behavior:"auto"});
 }
 async function navigate(view,options={}){
+ const navigationToken=++routeChangeToken;
+ if(view!=="reading")pageLoadToken++;
  activateView(view,options.scroll!==false);
  try{
-  if(view==="reading"){await ensureReadingReady();renderStoryLibrary();}
-  else if(view==="home"){await loadReadingCatalog();renderHomeLibrary();}
-  else if(view==="rhymes"){await loadRhymesAssets();await loadReadingCatalog();window.renderRhymesView?.();}
+  if(view==="reading"){
+   await ensureReadingReady();
+   if(navigationToken!==routeChangeToken)return;
+   renderStoryLibrary();
+  }
+  else if(view==="home"){
+   await loadReadingCatalog();
+   if(navigationToken!==routeChangeToken)return;
+   renderHomeLibrary();
+  }
+  else if(view==="rhymes"){
+   await loadRhymesAssets();
+   if(navigationToken!==routeChangeToken)return;
+   await loadReadingCatalog();
+   if(navigationToken!==routeChangeToken)return;
+   window.renderRhymesView?.();
+  }
   else if(view==="speak")await loadSpeakingAssets();
   else if(view==="flagSpotter"||view==="flagMemorizer")await loadFlagAssets();
   else if(view==="about"){}
- }catch(error){showToast("This part of the learning garden could not load. Please try again.");}
+ }catch(error){if(navigationToken===routeChangeToken)showToast("This part of the learning garden could not load. Please try again.");}
+ if(navigationToken!==routeChangeToken)return;
  const next=view==="reading"?currentLessonRoute():routeForView(view);
  if(options.replace)history.replaceState({view},"",next);
  else if(location.hash!==next)history.pushState({view},"",next);
@@ -1057,6 +1079,8 @@ function syncReadingRoute(replace=false){
   else if(location.hash!==next)history.pushState({view:"reading"},"",next);
 }
 async function applyLocationRoute(){
+ const navigationToken=++routeChangeToken;
+ pageLoadToken++;
  const raw=location.hash.slice(1);
  const clean=raw.startsWith("/")?raw.slice(1):raw;
  const [path,query=""]=clean.split("?");
@@ -1066,7 +1090,9 @@ async function applyLocationRoute(){
   activateView("reading",false);
   try{
    await loadReaderAssets();
+   if(navigationToken!==routeChangeToken)return;
    await loadReadingCatalog();
+   if(navigationToken!==routeChangeToken||!$("readingView").classList.contains("active"))return;
    if(!parts[1]){if(!storyPages[0])renderReaderEmptyState();return;}
    const slug=parts[1];
    let index=readingChapters.findIndex(chapter=>chapter.id===slug||lessonSlug(chapter)===slug);
@@ -1078,19 +1104,27 @@ async function applyLocationRoute(){
    const chapter=readingChapters[index];
    const params=new URLSearchParams(query);
    const requestedPage=Math.max(1,Math.min(chapter.pageCount,Number(params.get("page"))||1));
-   await loadReadingPage(index,requestedPage);
+   const loaded=await loadReadingPage(index,requestedPage);
+   if(navigationToken!==routeChangeToken||!$("readingView").classList.contains("active")||!loaded)return;
    if(parts[1]!==lessonSlug(chapter))history.replaceState({view:"reading"},"",currentLessonRoute());
-  }catch(error){showToast("The reading library could not load. Please try again.");}
+  }catch(error){if(navigationToken===routeChangeToken)showToast("The reading library could not load. Please try again.");}
   return;
  }
  const views={"home":"home","speech":"speak","flag-spotter":"flagSpotter","flag-memorizer":"flagMemorizer","values":"values","rhymes":"rhymes","about":"about"};
  const view=views[route]||"home";
  activateView(view,false);
  try{
-  if(view==="rhymes"){await loadRhymesAssets();await loadReadingCatalog();window.renderRhymesView?.();}
+  if(view==="rhymes"){
+   await loadRhymesAssets();
+   if(navigationToken!==routeChangeToken)return;
+   await loadReadingCatalog();
+   if(navigationToken!==routeChangeToken)return;
+   window.renderRhymesView?.();
+  }
   else if(view==="speak")await loadSpeakingAssets();
   else if(view==="flagSpotter"||view==="flagMemorizer")await loadFlagAssets();
- }catch(error){showToast("This activity could not load. Please try again.");}
+ }catch(error){if(navigationToken===routeChangeToken)showToast("This activity could not load. Please try again.");}
+ if(navigationToken!==routeChangeToken)return;
  if(!raw)history.replaceState({view:"home"},"","#/home");
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>navigate(btn.dataset.view)));
