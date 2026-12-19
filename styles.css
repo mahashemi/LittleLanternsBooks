@@ -705,6 +705,10 @@ body.reader-immersive #readingView.active .story-reading-stage .story-text{
 }
 body.reader-immersive #readingView.active .reader-bottom{
   margin-top:9px;padding:10px 0 2px;border-top:1px solid #eeeae0;background:#fffefa;
+  /* bottom: 0px !important;
+  margin-bottom: 0px;
+  position: fixed !important; */
+  width: 97%;
 }
 body.reader-immersive #readingView.active .source-note{display:none}
 body.reader-immersive #readingView.active .mode-hint{display:none}

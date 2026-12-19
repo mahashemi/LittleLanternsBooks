@@ -816,7 +816,7 @@ function setImmersiveMode(enabled){
   if(!button)return;
   button.setAttribute("aria-pressed",String(enabled));
   button.title=enabled?"Exit immersive reading":"Expand the reader";
-  button.innerHTML=enabled?'↙ <span>Exit focus</span>':'⛶ <span>Expand</span>';
+  button.innerHTML=enabled?'↙':'⛶';
 }
 $("toggleImmersive").addEventListener("click",()=>{
   setImmersiveMode(!document.body.classList.contains("reader-immersive"));

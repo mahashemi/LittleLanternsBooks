@@ -101,12 +101,10 @@
     grid-column:2!important;grid-row:1!important;
   }
   #readingView.active .reader-drawer-toolbar>.reader-control-dock{
-    grid-column:1 / -1!important;grid-row:2!important;justify-self:stretch!important;
-    width:100%!important;max-width:100%!important;
+    grid-column:1 / -1!important;
+    grid-row:1;
   }
   #readingView.active .reader-control-dock .audio-toolbar-main{
-    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    grid-template-areas:"transport speed" "size expand"!important;
     width:100%!important;gap:6px!important;
   }
   #readingView.active .reader-control-dock .reader-transport-group{grid-area:transport!important}
@@ -156,16 +154,17 @@
     flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;
   }
   #readingView.active .reader-drawer-toolbar>.reader-control-dock{
-    grid-column:1 / -1!important;grid-row:2!important;justify-self:stretch!important;
-    display:flex!important;position:static!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    grid-column:1 / -1!important;grid-row:2!important;
+    display:flex!important;position:static!important;
+    max-width:100%!important;min-width:0!important;
     min-height:0!important;margin:0!important;padding:8px!important;overflow:visible!important;
     touch-action:pan-y!important;
   }
   #readingView.active .reader-control-dock .audio-toolbar-main{
-    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    grid-template-areas:"transport speed" "size expand"!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
     align-items:center!important;justify-content:stretch!important;
-    gap:7px!important;flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    gap:1px!important;flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;
   }
   #readingView.active .reader-control-dock .reader-transport-group{grid-area:transport!important}
   #readingView.active .reader-control-dock .audio-speed-control{grid-area:speed!important}
@@ -174,6 +173,7 @@
   #readingView.active .reader-control-dock .reader-transport-group,
   #readingView.active .reader-control-dock .audio-speed-control,
   #readingView.active .reader-control-dock .reader-inline-text-size{
+    max-width: fit-content;
     display:flex!important;align-items:center!important;justify-content:center!important;
     gap:5px!important;min-width:0!important;padding:3px!important;
     border:1px solid #e8ede5!important;border-radius:10px!important;background:#fff!important;
