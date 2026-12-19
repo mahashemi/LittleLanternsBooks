@@ -1012,7 +1012,7 @@ async function ensureReadingReady(){
  await loadReaderAssets();
  try{
   await loadReadingCatalog();
-  if(!$("readingView").classList.contains("active")||!location.hash.startsWith("#/reading"))return;
+  if(!$("readingView").classList.contains("active"))return;
   if(!storyPages[0])renderReaderEmptyState();
  }catch(error){showToast("The reading library could not load. Please try again.");}
 }
