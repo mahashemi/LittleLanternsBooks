@@ -71,6 +71,18 @@ assert.ok(!app.includes("const storyPages = ["),"The app shell must not embed ch
 assert.ok(!app.includes("const readingChapters = ["),"The app shell must not embed the chapter registry.");
 assert.ok(!app.includes("loadSahifaContent"),"Sahifa must use the same generic page loader as every chapter.");
 const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+const readerLayoutScript=fs.readFileSync(path.join(root,"reader-layout.js"),"utf8");
+const transportGroupStart=html.indexOf('class="reader-transport-group"');
+const transportButtonStart=html.indexOf('id="readAloud"',transportGroupStart);
+const transportGroupEnd=html.indexOf("</div>",transportGroupStart);
+assert.ok(transportGroupStart>=0&&transportButtonStart>transportGroupStart&&transportButtonStart<transportGroupEnd,"Playback buttons must remain inside the existing transport group.");
+const sizeGroupStart=html.indexOf('class="reader-inline-text-size"');
+const smallerButtonStart=html.indexOf('id="smallerText"',sizeGroupStart);
+const sizeGroupEnd=html.indexOf("</div>",sizeGroupStart);
+assert.ok(sizeGroupStart>=0&&smallerButtonStart>sizeGroupStart&&smallerButtonStart<sizeGroupEnd,"Text-size buttons must remain inside the existing text-size group.");
+assert.ok(readerLayoutScript.includes('toolbar.querySelector(".reader-transport-group")')&&readerLayoutScript.includes('toolbar.querySelector(".reader-inline-text-size")'),"Reader layout must configure the existing toolbar groups in place.");
+assert.ok(!readerLayoutScript.includes("insertBefore(")&&!readerLayoutScript.includes("transport.append(")&&!readerLayoutScript.includes("size.append("),"Reader layout must not move controls that are already nested inside their approved toolbar groups.");
+
 assert.ok(!html.includes("sahifa-content.js")&&!html.includes("reading-enhancements.js"),"Large reading data and enhancements must not be eager scripts.");
 assert.ok((html.match(/<script defer src=/g)||[]).length===1,"Only the lightweight app shell should be an eager external script.");
 const workflow=fs.readFileSync(path.join(root,".github","workflows","pages.yml"),"utf8");
