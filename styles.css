@@ -1292,3 +1292,7 @@ main{min-height:calc(100vh - 86px);min-height:calc(100dvh - 86px);height:auto;ov
  #readingView.active .reader-control-dock .immersive-toggle{flex-basis:32px;width:32px;height:34px;min-width:32px;min-height:34px}
  #readingView.active .reader-control-dock #speechRate{min-width:26px;font-size:10px}
 }
+
+
+/* Route isolation: only the selected application view may be visible. */
+.view:not(.active){display:none!important}
