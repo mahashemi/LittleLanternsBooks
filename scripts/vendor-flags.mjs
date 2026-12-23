@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile, access } from "node:fs/promises";
 import { constants } from "node:fs";
 import { join } from "node:path";
 
-const data = await readFile("flags-data.js", "utf8");
+const data = await readFile("js/flags-data.js", "utf8");
 const codes = [...data.matchAll(/^([A-Z]{2})\|/gm)].map((match) => match[1].toLowerCase());
 const uniqueCodes = [...new Set(codes)];
 if (uniqueCodes.length !== 221) throw new Error(`Expected 221 unique flag codes; found ${uniqueCodes.length}`);
