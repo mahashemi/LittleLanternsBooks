@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const html=fs.readFileSync("index.html","utf8");
-const app=fs.readFileSync("js/app.js","utf8");
+const app=fs.readFileSync("_tools/reading-content-source.js","utf8");
 assert.ok(!html.includes("sahifa-content.js"),"The 1 MB Sahifa corpus must not be requested by the initial HTML");
 const scripts=[...html.matchAll(/<script\b[^>]*src=["'][^"']+["'][^>]*>/gi)].map(match=>match[0]);
 assert.ok(scripts.length>0&&scripts.every(tag=>/\bdefer\b/.test(tag)),"Application scripts must download without blocking HTML parsing");
