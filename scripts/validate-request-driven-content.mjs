@@ -61,8 +61,8 @@ assert.ok(app.includes("async function loadReadingCatalog("),"The chapter catalo
 assert.ok(app.includes("async function loadReadingSearchIndex("),"Full-text search index must have a separate loader.");
 assert.ok(app.includes("async function handleChapterSearch()"),"The search index should load only after a search request.");
 assert.ok(app.includes("async function loadReaderAssets("),"Reader enhancements must be loaded on demand.");
-assert.ok(app.includes("loadStyleOnce(\"./speaking-practice.css\")"),"Speaking assets must be loaded only when the speech view is opened.");
-assert.ok(app.includes("loadScriptOnce(\"./learner-language.js\")"),"Translations must be loaded only when a learner selects a language.");
+assert.ok(app.includes("loadStyleOnce(\"./css/speaking-practice.css\")"),"Speaking assets must be loaded only when the speech view is opened.");
+assert.ok(app.includes("loadScriptOnce(\"./js/learner-language.js\")"),"Translations must be loaded only when a learner selects a language.");
 assert.ok(app.includes("art-load-button"),"Illustrations must have an explicit on-demand control.");
 assert.ok(app.includes("if(storyPages[0])renderConceptExplorer(storyPages[0])"),"Concept media must load only when the explorer is opened.");
 assert.ok(app.includes("indexedDB.open("),"Requested pages must be cached locally.");
