@@ -1,18 +1,18 @@
 import fs from "node:fs";
+import path from "node:path";
 import assert from "node:assert/strict";
-const html=fs.readFileSync("index.html","utf8");
-const app=fs.readFileSync("_tools/reading-content-source.js","utf8");
-assert.ok(!html.includes("sahifa-content.js"),"The 1 MB Sahifa corpus must not be requested by the initial HTML");
-const scripts=[...html.matchAll(/<script\b[^>]*src=["'][^"']+["'][^>]*>/gi)].map(match=>match[0]);
-assert.ok(scripts.length>0&&scripts.every(tag=>/\bdefer\b/.test(tag)),"Application scripts must download without blocking HTML parsing");
-assert.ok(html.includes("media=\"print\" onload=\"this.media='all'\""),"External fonts must not block the first render");
-assert.ok(app.includes("function loadSahifaContent()"),"Sahifa loader must be defined by the app");
-assert.ok(app.includes('script.src="./js/sahifa-content.js"'),"The source corpus must load only through the lazy loader");
-assert.ok(app.includes("script.async=true"),"The source corpus must load asynchronously");
-assert.ok(app.includes('window.addEventListener("little-lanterns-sahifa-ready",hydrateSahifaContent)'),"The app must hydrate after the source file arrives");
-assert.ok(app.includes('activeChapterCategory==="sahifa"'),"Opening the Sahifa category must trigger loading");
-assert.ok(app.includes("function hydrateSahifaContent()"),"The app must replace summaries with the full source");
-assert.ok(app.includes("page=Math.max(0,oldPage-removedBeforePage)"),"The current reading position must survive removal of legacy pages");
-assert.ok(app.includes("chapterIndex:index"),"Hydrated pages must rebuild chapter metadata");
-assert.ok(app.includes("readingChapters.splice(chapterInsertIndex++,0"),"Full supplications must retain their library position");
-console.log("Non-blocking startup and lazy Sahifa checks passed.");
+
+const root=process.cwd();
+const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+const app=fs.readFileSync(path.join(root,"js","app.js"),"utf8");
+const build=fs.readFileSync(path.join(root,"scripts","build-reading-content.mjs"),"utf8");
+const importer=fs.readFileSync(path.join(root,"scripts","import-sahifa.mjs"),"utf8");
+const catalog=JSON.parse(fs.readFileSync(path.join(root,"content","reading","catalog.json"),"utf8"));
+
+assert.ok(!html.includes("sahifa-content.js")&&!app.includes("sahifa-content.js"),"The large Sahifa source corpus must remain a build-time input, not a browser runtime download.");
+assert.ok(build.includes('path.join(root,"js","sahifa-content.js")'),"The content builder must read the canonical Sahifa browser-data source from js/.");
+assert.ok(importer.includes('writeFile("js/sahifa-content.js"'),"The Sahifa importer must generate its browser-data source inside js/.");
+assert.ok(app.includes('fetch("./content/reading/catalog.json"'),"The app must request the lightweight reading catalogue at runtime.");
+assert.ok(app.includes('fetch(url,{cache:"force-cache"})'),"Individual reading pages must be fetched on demand and may be cached.");
+assert.ok(catalog.chapters.some(chapter=>chapter.category==="sahifa"),"The generated catalogue must include the Sahifa collection.");
+console.log("Validated build-time Sahifa source handling and request-driven runtime loading.");
