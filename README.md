@@ -33,7 +33,7 @@ Then visit http://localhost:8000.
 
 Browser stylesheets live in `css/`, runtime JavaScript and generated reader data live in `js/`, project documentation lives in `docs/`, and build/validation tools live in `scripts/`. The GitHub Pages entrypoint (`index.html`) stays at the repository root.
 
-See [Project structure](docs/PROJECT-STRUCTURE.md) for the file map, stylesheet responsibilities, lazy-loading order, and rules for safely moving or updating modules.
+See [Project structure](docs/PROJECT-STRUCTURE.md) for the file map, stylesheet responsibilities, lazy-loading order, and rules for safely moving or updating modules. CI also checks that no stylesheet forces an inactive reader route to display.
 
 ## Request-driven reading content
 
