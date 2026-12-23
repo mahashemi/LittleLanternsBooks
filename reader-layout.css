@@ -684,7 +684,6 @@ body.reader-immersive #readingView.active .story-reading-stage{flex:1;min-height
   body.reader-immersive{overflow-y:auto!important}
   body.reader-immersive main,
   main{height:auto!important;min-height:0!important;overflow:visible!important}
-  #readingView,
   #readingView.active{
     display:block!important;height:auto!important;min-height:0!important;
     overflow:visible!important;padding-bottom:24px;
