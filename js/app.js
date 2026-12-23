@@ -857,31 +857,31 @@ function loadStyleOnce(href){
 }
 async function loadReaderAssets(){
  await Promise.all([
-  loadStyleOnce("./reader-layout.css"),
-  loadStyleOnce("./responsive-cleanup.css"),
-  loadStyleOnce("./reader-visuals.css"),
-  loadStyleOnce("./sahifa-experience.css")
+  loadStyleOnce("./css/reader-layout.css"),
+  loadStyleOnce("./css/responsive-cleanup.css"),
+  loadStyleOnce("./css/reader-visuals.css"),
+  loadStyleOnce("./css/sahifa-experience.css")
  ]);
  // Apply the toolbar fix only after every deferred reader stylesheet has loaded.
- await loadStyleOnce("./reader-toolbar-final.css");
+ await loadStyleOnce("./css/reader-toolbar-final.css");
  await Promise.all([
-  loadScriptOnce("./reading-enhancements.js"),
-  loadScriptOnce("./reader-layout.js"),
-  loadScriptOnce("./sahifa-experience.js")
+  loadScriptOnce("./js/reading-enhancements.js"),
+  loadScriptOnce("./js/reader-layout.js"),
+  loadScriptOnce("./js/sahifa-experience.js")
  ]);
 }
 async function loadSpeakingAssets(){
- await Promise.all([loadStyleOnce("./speaking-practice.css"),loadScriptOnce("./speaking-practice.js")]);
+ await Promise.all([loadStyleOnce("./css/speaking-practice.css"),loadScriptOnce("./js/speaking-practice.js")]);
 }
 async function loadRhymesAssets(){
- await Promise.all([loadStyleOnce("./sahifa-experience.css"),loadScriptOnce("./sahifa-experience.js")]);
+ await Promise.all([loadStyleOnce("./css/sahifa-experience.css"),loadScriptOnce("./js/sahifa-experience.js")]);
 }
 async function loadFlagAssets(){
- await Promise.all([loadScriptOnce("./flags-data.js"),loadScriptOnce("./flags.js")]);
+ await Promise.all([loadScriptOnce("./js/flags-data.js"),loadScriptOnce("./js/flags.js")]);
 }
 async function loadLearnerLanguage(next){
  if(next!=="en"){
-  await Promise.all([loadStyleOnce("./learner-language.css"),loadScriptOnce("./learner-language.js")]);
+  await Promise.all([loadStyleOnce("./css/learner-language.css"),loadScriptOnce("./js/learner-language.js")]);
   window.LittleLanternsLanguage?.setLanguage(next);
  }else window.LittleLanternsLanguage?.setLanguage("en");
 }
