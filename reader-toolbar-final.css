@@ -234,3 +234,6 @@
   }
   #readingView.active .chapter-category-filters::-webkit-scrollbar{display:none!important}
 }
+
+/* Route visibility must out-rank ID-only reader layout rules, including mobile overrides. */
+#readingView:not(.active){display:none!important}

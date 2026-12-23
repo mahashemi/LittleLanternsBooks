@@ -101,6 +101,7 @@ const loadedReaderCss=globalCss;
 assert.ok(globalCss.includes("body:not(.reader-immersive){overflow-y:auto!important}"),"The normal site document must retain vertical scrolling.");
 assert.ok(globalCss.includes("#homeView.active{display:block;height:auto;min-height:0;overflow:visible"),"The home view must not be trapped in a fixed-height scrolling container.");
 assert.ok(globalCss.includes(".view:not(.active){display:none!important}"),"Inactive route views must be hidden so story content cannot remain visible after navigation.");
+assert.ok(globalCss.trim().endsWith("#readingView:not(.active){display:none!important}"),"The global ID-specific reader visibility guard must remain the final global rule.");
 assert.ok(globalCss.includes(".home-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),"Home stories must use a responsive tile grid.");
 assert.ok(globalCss.includes(".home-category-filters{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}"),"Home topic filters must wrap on larger screens.");
 assert.ok(globalCss.includes("overflow-x:auto;overflow-y:hidden;padding:1px 1px 8px;scrollbar-width:thin"),"Mobile topic filters must scroll horizontally without trapping page scrolling.");
@@ -153,6 +154,7 @@ assert.ok(globalCss.includes("grid-template-columns:max-content minmax(0,1fr) ma
 assert.ok(globalCss.includes("grid-column:1 / -1;grid-row:2")&&globalCss.includes("grid-template-rows:auto auto"),"Mobile toolbar must use a separate full-width control row rather than compressing every control into one line.");
 const toolbarFix=fs.readFileSync(path.join(root,"reader-toolbar-final.css"),"utf8");
 assert.ok(app.includes('await loadStyleOnce("./reader-toolbar-final.css")'),"The final toolbar stylesheet must load after all deferred reader stylesheets.");
+assert.ok(toolbarFix.trim().endsWith("#readingView:not(.active){display:none!important}"),"The ID-specific reader visibility guard must follow every deferred responsive reader override.");
 assert.ok(toolbarFix.includes("grid-template-columns:max-content minmax(0,1fr) max-content")&&toolbarFix.includes("grid-column:1 / -1")&&toolbarFix.includes("grid-row:2"),"The final toolbar stylesheet must define explicit desktop and mobile layouts.");
 assert.ok(toolbarFix.includes("@media(min-width:761px) and (max-width:980px)")&&toolbarFix.includes("grid-column:1 / -1!important")&&toolbarFix.includes("grid-row:1;")&&toolbarFix.includes("width:100%!important;gap:6px!important"),"Tablet controls must retain the approved compact toolbar rules.");
 assert.ok(toolbarFix.includes("#readingView.active .story-reading-stage .story-text")&&toolbarFix.includes("overflow:visible!important")&&toolbarFix.includes("overscroll-behavior:auto!important"),"Mobile story text must expand naturally instead of becoming a nested scroll area.");
