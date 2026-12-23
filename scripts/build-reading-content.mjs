@@ -11,7 +11,7 @@ vm.runInNewContext(source+"\nglobalThis.__LITTLE_LANTERNS_DATA__={storyPages,rea
 const {storyPages,readingChapters,chapterCategories}=context.__LITTLE_LANTERNS_DATA__;
 
 const sahifaContext={window:{}};
-vm.runInNewContext(fs.readFileSync(path.join(root,"js","sahifa-content.js"),"utf8",sahifaContext,{timeout:10000});
+vm.runInNewContext(fs.readFileSync(path.join(root,"js","sahifa-content.js"),"utf8"),sahifaContext,{timeout:10000});
 const duas=sahifaContext.window.LITTLE_LANTERNS_SAHIFA?.duas;
 if(!Array.isArray(duas)||duas.length!==54)throw new Error("Expected the complete 54-supplication Sahifa source.");
 
