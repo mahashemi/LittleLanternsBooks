@@ -348,7 +348,7 @@ function loadSahifaContent(){
  if(sahifaLoadPromise)return sahifaLoadPromise;
  sahifaLoadPromise=new Promise(resolve=>{
   const script=document.createElement("script");
-  script.src="./sahifa-content.js";
+  script.src="./js/sahifa-content.js";
   script.async=true;
   script.onload=()=>{window.dispatchEvent(new Event("little-lanterns-sahifa-ready"));resolve(true);};
   script.onerror=()=>{sahifaLoadPromise=null;showToast("The full supplication collection could not load. Please try again.");resolve(false);};
