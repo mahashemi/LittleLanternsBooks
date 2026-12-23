@@ -1294,5 +1294,6 @@ main{min-height:calc(100vh - 86px);min-height:calc(100dvh - 86px);height:auto;ov
 }
 
 
-/* Route isolation: only the selected application view may be visible. */
+/* Route isolation: keep inactive views hidden at every viewport. The ID-level reader guard also wins over any later mobile rule targeting #readingView without an .active state. */
 .view:not(.active){display:none!important}
+#readingView:not(.active){display:none!important}
