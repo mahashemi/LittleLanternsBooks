@@ -37,6 +37,12 @@ jobs:
         run: node scripts/validate-stem-media.mjs
       - name: Validate reader chapter metadata wiring
         run: node scripts/validate-reader-metadata.mjs
+      - name: Validate responsive route visibility and desktop layout
+        run: |
+          node scripts/validate-responsive-route-visibility.mjs
+          node scripts/validate-desktop-reader.mjs
+      - name: Validate lazy Sahifa loading
+        run: node scripts/validate-lazy-sahifa-loading.mjs
       - name: Validate child English speaking practice
         run: |
           node --check js/speaking-practice.js
