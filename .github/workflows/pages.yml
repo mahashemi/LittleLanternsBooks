@@ -37,9 +37,15 @@ jobs:
         run: node scripts/validate-stem-media.mjs
       - name: Validate reader chapter metadata wiring
         run: node scripts/validate-reader-metadata.mjs
+      - name: Validate responsive route visibility and desktop layout
+        run: |
+          node scripts/validate-responsive-route-visibility.mjs
+          node scripts/validate-desktop-reader.mjs
+      - name: Validate lazy Sahifa loading
+        run: node scripts/validate-lazy-sahifa-loading.mjs
       - name: Validate child English speaking practice
         run: |
-          node --check speaking-practice.js
+          node --check js/speaking-practice.js
           node scripts/validate-speaking-practice.mjs
       - name: Validate accessible word meaning modal
         run: node scripts/validate-word-meaning-modal.mjs
@@ -47,18 +53,18 @@ jobs:
         run: node scripts/validate-concept-explorer.mjs
       - name: Check JavaScript syntax
         run: |
-          node --check app.js
-          node --check reading-enhancements.js
+          node --check js/app.js
+          node --check js/reading-enhancements.js
           node --check scripts/build-reading-content.mjs
           node --check scripts/validate-request-driven-content.mjs
-          node --check sahifa-content.js
-          node --check sahifa-experience.js
+          node --check js/sahifa-content.js
+          node --check js/sahifa-experience.js
           node --check scripts/import-sahifa.mjs
-          node --check learner-language.js
+          node --check js/learner-language.js
           node scripts/validate-learner-language.mjs
-          node --check reader-layout.js
-          node --check flags.js
-          node --check flags-data.js
+          node --check js/reader-layout.js
+          node --check js/flags.js
+          node --check js/flags-data.js
           node --check scripts/vendor-flags.mjs
           node --check scripts/validate-concept-explorer.mjs
   prepare-content:
@@ -79,14 +85,14 @@ jobs:
           node scripts/import-sahifa.mjs
       - name: Check JavaScript syntax
         run: |
-          node --check app.js
-          node --check sahifa-content.js
-          node --check sahifa-experience.js
+          node --check js/app.js
+          node --check js/sahifa-content.js
+          node --check js/sahifa-experience.js
           node --check scripts/import-sahifa.mjs
-          node --check reading-enhancements.js
-          node --check reader-layout.js
-          node --check flags.js
-          node --check flags-data.js
+          node --check js/reading-enhancements.js
+          node --check js/reader-layout.js
+          node --check js/flags.js
+          node --check js/flags-data.js
           node --check scripts/vendor-flags.mjs
       - name: Download and vendor flag SVGs
         run: node scripts/vendor-flags.mjs
@@ -96,7 +102,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/flags data/sahifa/core.json sahifa-content.js content/reading
+          git add assets/flags data/sahifa/core.json js/sahifa-content.js content/reading
           if ! git diff --cached --quiet; then
             git commit -m "Refresh local assets and generated reading page store"
             git push

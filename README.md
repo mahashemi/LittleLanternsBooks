@@ -29,6 +29,12 @@ python3 -m http.server 8000
 Then visit http://localhost:8000.
 
 
+## Repository layout
+
+Browser stylesheets live in `css/`, runtime JavaScript and generated reader data live in `js/`, project documentation lives in `docs/`, and build/validation tools live in `scripts/`. The GitHub Pages entrypoint (`index.html`) stays at the repository root.
+
+See [Project structure](docs/PROJECT-STRUCTURE.md) for the file map, stylesheet responsibilities, lazy-loading order, and rules for safely moving or updating modules. CI also checks that no stylesheet forces an inactive reader route to display.
+
 ## Request-driven reading content
 
 Reading content is generated into a lightweight catalogue and one JSON file per page. The browser requests the catalogue only when the Reading or Rhymes view is opened, then requests a page only when the learner opens that chapter or navigates to that page. It does not download the rest of the chapter or the full collection. This applies equally to ordinary stories, STEM lessons, supplementary passages and all 54 complete Sahifa supplications.
@@ -98,6 +104,6 @@ This is the first visual and functional prototype, not a completed or source-app
 
 The Reading library imports the 54 core supplications in full from the English-only edition hosted by duas.org. The credited edition identifies The Rashed Foundation as distributor, and individual duas.org pages include an Al-Islam.org courtesy credit. Reproduction permission has been confirmed by the project maintainer; see the About & Sources tab.
 
-The build generates and commits `data/sahifa/core.json` (canonical structured corpus for indexing/RAG) and `sahifa-content.js` (browser reader data). To regenerate locally, install `poppler-utils` and run `node scripts/import-sahifa.mjs`. Use `node scripts/import-sahifa.mjs --refresh` only when deliberately refreshing from the source PDF. The importer validates exactly 54 sequential, non-empty supplications.
+The build generates and commits `data/sahifa/core.json` (canonical structured corpus for indexing/RAG) and `js/sahifa-content.js` (browser reader data). To regenerate locally, install `poppler-utils` and run `node scripts/import-sahifa.mjs`. Use `node scripts/import-sahifa.mjs --refresh` only when deliberately refreshing from the source PDF. The importer validates exactly 54 sequential, non-empty supplications.
 
-See [PROJECT-ROADMAP.md](PROJECT-ROADMAP.md) for status and priorities.
+See [PROJECT-ROADMAP.md](docs/PROJECT-ROADMAP.md) for status and priorities.

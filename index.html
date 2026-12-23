@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
   <div class="top-glow"></div>
@@ -123,7 +123,7 @@
           <dialog class="concept-modal" id="conceptModal" aria-labelledby="conceptModalTitle" aria-describedby="conceptModalDescription"><section class="concept-modal-card"><button id="closeConceptModal" class="concept-modal-close" type="button" aria-label="Close concept explorer">×</button><span class="concept-modal-eyebrow">LOOK CLOSER</span><h2 id="conceptModalTitle">Explore this idea</h2><div class="concept-animation-stage" id="conceptAnimation" role="img" aria-label="Animated illustration for this reading page"></div><p class="concept-modal-description" id="conceptModalDescription">Explore an idea from the page with a picture.</p><div class="concept-tags" id="conceptTags" aria-label="Key ideas on this page"></div><div class="concept-navigation" aria-label="Concept picture navigation"><button id="previousConcept" type="button" aria-label="Previous concept">← Back</button><span id="conceptSlideCount" aria-live="polite">1 of 1</span><button id="hearConcept" type="button" aria-label="Hear this concept again">🔊 Hear</button><button id="nextConcept" class="concept-next-button" type="button" aria-label="Next concept">Next ✨</button></div><p class="concept-modal-hint">Look, listen, and find this idea in the story.</p></section></dialog>
           
           <div class="story-speaking-cta" style="display: none;"><div><b>Ready to tell someone what you learned?</b><span>Use your own English words. There is no perfect answer.</span></div><button class="button button-primary" id="storySpeakButton" type="button">🎤 Talk about this story</button></div>
-          <div class="source-note"><span>📜</span><span><b>Source note:</b> <span id="sourceNoteText">Educational retelling inspired by Surah Yusuf 12:4–6; not a direct translation.</span> <a href="./SOURCES.md" target="_blank" rel="noopener">Full source register</a></span></div>
+          <div class="source-note"><span>📜</span><span><b>Source note:</b> <span id="sourceNoteText">Educational retelling inspired by Surah Yusuf 12:4–6; not a direct translation.</span> <a href="./docs/SOURCES.md" target="_blank" rel="noopener">Full source register</a></span></div>
           <div class="reader-bottom"><span class="progress-dots" id="progressDots"><i class="on"></i><i></i><i></i></span><div class="page-buttons"><button class="button button-outline" id="previousPage" disabled>← Previous</button><button class="button button-primary" id="nextPage">Next page →</button></div></div>
           
         </article>
@@ -303,6 +303,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="modal-backdrop" id="parentModal" hidden><div class="parent-modal"><button class="modal-close" id="closeModal">×</button><span class="modal-icon">🌼</span><h2>A note for grown-ups</h2><p>Little Lanterns is an early visual prototype. Stories, syllable annotations, Qur’anic translations, audio and assessments will go through editorial review before being treated as finished learning material.</p><p>Children should use the site with an appropriate parent or teacher. Little Lanterns does not create child accounts or send learning progress to a server. Flag-learning progress is saved only in this browser on this device. The site does not record a child’s voice.</p><button class="button button-primary" id="gotIt">Got it</button></div></div>
   <script>window.__initialLessonHash = location.hash;</script>
-  <script defer src="./app.js"></script>
+  <script defer src="./js/app.js"></script>
 </body>
 </html>

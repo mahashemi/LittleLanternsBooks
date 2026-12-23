@@ -41,7 +41,7 @@ for(const chapter of catalog.chapters){
  }
 }
 assert.equal(pageCount,catalog.pageCount);
-const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+const app=fs.readFileSync(path.join(root,"js","app.js"),"utf8");
 assert.ok(app.includes("async function loadReadingPage("),"Reader must fetch pages through the shared content loader.");
 const readyStart=app.indexOf("async function ensureReadingReady()"),readyEnd=app.indexOf("function lessonSlug",readyStart);
 assert.ok(readyStart>=0&&readyEnd>readyStart&&!app.slice(readyStart,readyEnd).includes("loadReadingPage("),"Opening the Reading library must not request the first chapter page.");
@@ -52,7 +52,7 @@ assert.ok(app.includes('$("readingView").classList.add("library-home")'),"The mo
 assert.ok(app.includes('$("readerLayout").classList.remove("is-library-home")'),"Selecting a chapter must switch from the library landing to the reader.");
 assert.ok(app.includes('const current=storyPages[0];'),"A bare Reading route must not be rewritten as the first chapter before a page is selected.");
 assert.ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("chapter-landing-welcome"),"The Reading landing page must have a clear child-friendly introduction.");
-assert.ok(fs.readFileSync(path.join(root,"styles.css"),"utf8").includes("#readingView.active .reader-bottom .page-buttons .button"),"Reader page navigation must remain visible in the global stylesheet.");
+assert.ok(fs.readFileSync(path.join(root,"css","styles.css"),"utf8").includes("#readingView.active .reader-bottom .page-buttons .button"),"Reader page navigation must remain visible in the global stylesheet.");
 assert.ok(fs.readFileSync(path.join(root,"index.html"),"utf8").includes("data-open-concepts"),"Lesson exploration must open ideas for the current page rather than navigate to Values.");
 assert.ok(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes('data-go="values">Explore the lesson'),"Reader lesson actions must not navigate away to the generic Values page.");
 assert.ok(app.includes('document.querySelectorAll("[data-open-concepts]").forEach(button=>button.addEventListener("click",openConceptModal))'),"Both in-reader lesson actions must open the current page concept explorer.");
@@ -61,8 +61,8 @@ assert.ok(app.includes("async function loadReadingCatalog("),"The chapter catalo
 assert.ok(app.includes("async function loadReadingSearchIndex("),"Full-text search index must have a separate loader.");
 assert.ok(app.includes("async function handleChapterSearch()"),"The search index should load only after a search request.");
 assert.ok(app.includes("async function loadReaderAssets("),"Reader enhancements must be loaded on demand.");
-assert.ok(app.includes("loadStyleOnce(\"./speaking-practice.css\")"),"Speaking assets must be loaded only when the speech view is opened.");
-assert.ok(app.includes("loadScriptOnce(\"./learner-language.js\")"),"Translations must be loaded only when a learner selects a language.");
+assert.ok(app.includes("loadStyleOnce(\"./css/speaking-practice.css\")"),"Speaking assets must be loaded only when the speech view is opened.");
+assert.ok(app.includes("loadScriptOnce(\"./js/learner-language.js\")"),"Translations must be loaded only when a learner selects a language.");
 assert.ok(app.includes("art-load-button"),"Illustrations must have an explicit on-demand control.");
 assert.ok(app.includes("if(storyPages[0])renderConceptExplorer(storyPages[0])"),"Concept media must load only when the explorer is opened.");
 assert.ok(app.includes("indexedDB.open("),"Requested pages must be cached locally.");
@@ -71,7 +71,7 @@ assert.ok(!app.includes("const storyPages = ["),"The app shell must not embed ch
 assert.ok(!app.includes("const readingChapters = ["),"The app shell must not embed the chapter registry.");
 assert.ok(!app.includes("loadSahifaContent"),"Sahifa must use the same generic page loader as every chapter.");
 const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
-const readerLayoutScript=fs.readFileSync(path.join(root,"reader-layout.js"),"utf8");
+const readerLayoutScript=fs.readFileSync(path.join(root,"js","reader-layout.js"),"utf8");
 const transportGroupStart=html.indexOf('class="reader-transport-group"');
 const transportButtonStart=html.indexOf('id="readAloud"',transportGroupStart);
 const transportGroupEnd=html.indexOf("</div>",transportGroupStart);
@@ -87,16 +87,16 @@ assert.ok(!html.includes("sahifa-content.js")&&!html.includes("reading-enhanceme
 assert.ok((html.match(/<script defer src=/g)||[]).length===1,"Only the lightweight app shell should be an eager external script.");
 const workflow=fs.readFileSync(path.join(root,".github","workflows","pages.yml"),"utf8");
 assert.ok(workflow.includes("prepare-content"),"The workflow must prepare and commit generated page files before native Pages publishing.");
-assert.ok(workflow.includes("git add assets/flags data/sahifa/core.json sahifa-content.js content/reading"),"The generated page store must be committed to main for the native Pages build.");
+assert.ok(workflow.includes("git add assets/flags data/sahifa/core.json js/sahifa-content.js content/reading"),"The generated page store must be committed to main for the native Pages build.");
 assert.ok(!workflow.includes("actions/deploy-pages"),"Do not run a duplicate Actions deployment alongside the native branch Pages build.");
-const enhancements=fs.readFileSync(path.join(root,"reading-enhancements.js"),"utf8");
+const enhancements=fs.readFileSync(path.join(root,"js","reading-enhancements.js"),"utf8");
 assert.ok(!enhancements.includes("const newChapters = ["),"Supplementary chapters must live in the page store, not the browser bundle.");
 
 assert.ok(html.includes('id="homeStoryLibrary"')&&html.includes('id="homeCategoryFilters"')&&html.includes('id="homeChapterSearch"'),"The home page must expose its searchable, filterable story library.");
 assert.ok(app.includes("function renderHomeLibrary()"),"The home story tiles must be rendered from the lightweight reading catalogue.");
 assert.ok(app.includes('else if(view==="home"){await loadReadingCatalog();renderHomeLibrary();}'),"Returning home must refresh the catalogue view without requesting story pages.");
 assert.ok(app.includes('if(view!=="reading")document.body.classList.remove("reader-immersive")'),"Leaving the reader must reset immersive mode so the home page can scroll.");
-const globalCss=fs.readFileSync(path.join(root,"styles.css"),"utf8");
+const globalCss=fs.readFileSync(path.join(root,"css","styles.css"),"utf8");
 const loadedReaderCss=globalCss;
 assert.ok(globalCss.includes("body:not(.reader-immersive){overflow-y:auto!important}"),"The normal site document must retain vertical scrolling.");
 assert.ok(globalCss.includes("#homeView.active{display:block;height:auto;min-height:0;overflow:visible"),"The home view must not be trapped in a fixed-height scrolling container.");
@@ -107,8 +107,8 @@ assert.ok(globalCss.includes(".home-category-filters{display:flex;align-items:ce
 assert.ok(globalCss.includes("overflow-x:auto;overflow-y:hidden;padding:1px 1px 8px;scrollbar-width:thin"),"Mobile topic filters must scroll horizontally without trapping page scrolling.");
 
 
-const readerCss=fs.readFileSync(path.join(root,"responsive-cleanup.css"),"utf8");
-const focusedReaderCss=fs.readFileSync(path.join(root,"reader-layout.css"),"utf8");
+const readerCss=fs.readFileSync(path.join(root,"css","responsive-cleanup.css"),"utf8");
+const focusedReaderCss=fs.readFileSync(path.join(root,"css","reader-layout.css"),"utf8");
 const readerLayoutCss=focusedReaderCss;
 assert.ok(html.includes("Find your next little adventure."),"The Reading route must have a concise library introduction.");
 assert.ok(readerCss.includes(".chapter-landing-welcome::after{display:none!important;content:none!important}"),"The Reading library must not use the oversized decorative hero illustration.");
@@ -153,8 +153,8 @@ assert.ok(!html.includes('id="textSizeValue"'),"Do not show a redundant pixel-si
 assert.ok(html.includes('id="smallerText"')&&html.includes('>−</button>')&&html.includes('id="largerText"')&&html.includes('>+</button>'),"Text size must use compact minus and plus buttons.");
 assert.ok(globalCss.includes("grid-template-columns:max-content minmax(0,1fr) max-content!important"),"Desktop toolbar must have three intentional zones without a phantom empty grid track.");
 assert.ok(globalCss.includes("grid-column:1 / -1;grid-row:2")&&globalCss.includes("grid-template-rows:auto auto"),"Mobile toolbar must use a separate full-width control row rather than compressing every control into one line.");
-const toolbarFix=fs.readFileSync(path.join(root,"reader-toolbar-final.css"),"utf8");
-assert.ok(app.includes('await loadStyleOnce("./reader-toolbar-final.css")'),"The final toolbar stylesheet must load after all deferred reader stylesheets.");
+const toolbarFix=fs.readFileSync(path.join(root,"css","reader-toolbar-final.css"),"utf8");
+assert.ok(app.includes('await loadStyleOnce("./css/reader-toolbar-final.css")'),"The final toolbar stylesheet must load after all deferred reader stylesheets.");
 assert.ok(toolbarFix.trim().endsWith("#readingView:not(.active){display:none!important}"),"The ID-specific reader visibility guard must follow every deferred responsive reader override.");
 assert.ok(toolbarFix.includes("grid-template-columns:max-content minmax(0,1fr) max-content")&&toolbarFix.includes("grid-column:1 / -1")&&toolbarFix.includes("grid-row:2"),"The final toolbar stylesheet must define explicit desktop and mobile layouts.");
 assert.ok(toolbarFix.includes("@media(min-width:761px) and (max-width:980px)")&&toolbarFix.includes("grid-column:1 / -1!important")&&toolbarFix.includes("grid-row:1;")&&toolbarFix.includes("width:100%!important;gap:6px!important"),"Tablet controls must retain the approved compact toolbar rules.");
@@ -170,7 +170,7 @@ const textSizeEnd=html.indexOf('</div>',textSizeStart);
 const textSizeControl=textSizeStart>=0&&textSizeEnd>textSizeStart?html.slice(textSizeStart,textSizeEnd+6):"";
 
 assert.ok(textSizeControl.includes('class="reader-text-size-indicator"')&&textSizeControl.indexOf('id="smallerText"')<textSizeControl.indexOf('reader-text-size-indicator')&&textSizeControl.indexOf('reader-text-size-indicator')<textSizeControl.indexOf('id="largerText"'),"Text-size controls must display an A between the decrease and increase buttons.");
-assert.ok(fs.readFileSync(path.join(root,"reader-toolbar-final.css"),"utf8").includes(".reader-text-size-indicator"),"The text-size A indicator must have responsive styling in the final reader toolbar layer.");
+assert.ok(fs.readFileSync(path.join(root,"css","reader-toolbar-final.css"),"utf8").includes(".reader-text-size-indicator"),"The text-size A indicator must have responsive styling in the final reader toolbar layer.");
 
 const navGroupStart=html.indexOf('<div class="reader-toolbar-nav-group"');
 const navGroupEnd=html.indexOf('</div>',navGroupStart);

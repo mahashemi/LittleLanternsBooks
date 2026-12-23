@@ -2,9 +2,9 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 
 const html = fs.readFileSync("index.html", "utf8");
-const app = fs.readFileSync("app.js", "utf8");
-const enhancements = fs.readFileSync("reading-enhancements.js", "utf8");
-const css = fs.readFileSync("reader-layout.css", "utf8");
+const app = fs.readFileSync("js/app.js", "utf8");
+const enhancements = fs.readFileSync("js/reading-enhancements.js", "utf8");
+const css = fs.readFileSync("css/reader-layout.css", "utf8");
 
 assert.match(html, /<dialog[^>]*id="wordPanel"[^>]*aria-labelledby="wordDisplay"/,
   "Word meanings must use an accessible native dialog");

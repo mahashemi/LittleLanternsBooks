@@ -31,7 +31,7 @@ if(!forceRefresh){
   stored.totalWordCount=stored.duas.reduce((sum,d)=>sum+d.wordCount,0);
   validateCorpus(stored);
   await writeFile("data/sahifa/core.json",JSON.stringify(stored,null,2)+"\n");
-  await writeFile("sahifa-content.js","window.LITTLE_LANTERNS_SAHIFA = "+JSON.stringify(stored)+";\n");
+  await mkdir("js",{recursive:true});await writeFile("js/sahifa-content.js","window.LITTLE_LANTERNS_SAHIFA = "+JSON.stringify(stored)+";\n");
   console.log("Validated and cleaned stored corpus: "+stored.count+" supplications ("+stored.totalWordCount+" words). Use --refresh to re-import the source PDF.");
   process.exit(0);
  }catch(error){if(error.code!=="ENOENT")throw error;}
@@ -61,5 +61,5 @@ const duas=headings.map((h,i)=>{const number=Number(h[1]);if(number!==i+1)throw 
 const cleanedDuas=duas.map(normalizeDua);
 const corpus={schemaVersion:"1.0.0",collectionId:"al-sahifa-al-sajjadiyya-core",title:"Al-Sahifa al-Sajjadiyya — 54 Core Supplications",author:"Imam Ali ibn al-Husayn Zayn al-Abidin (peace be upon him)",language:"en",contentType:"complete-translation",sourceEdition:{pdfUrl:PDF_URL,websiteIndex:"https://www.duas.org/sajjadiya.htm",translationSource:"duas.org",distributor:"The Rashed Foundation",courtesyCredit:"Al-Islam.org (as credited on individual duas.org pages)",permissionStatus:"Permission confirmed by the project maintainer."},attribution:"Reproduced with permission. Please retain source and distributor credits.",count:cleanedDuas.length,totalWordCount:cleanedDuas.reduce((sum,d)=>sum+d.wordCount,0),duas:cleanedDuas};
 validateCorpus(corpus);
-await mkdir("data/sahifa",{recursive:true});await writeFile("data/sahifa/core.json",JSON.stringify(corpus,null,2)+"\n");await writeFile("sahifa-content.js","window.LITTLE_LANTERNS_SAHIFA = "+JSON.stringify(corpus)+";\n");
+await mkdir("data/sahifa",{recursive:true});await writeFile("data/sahifa/core.json",JSON.stringify(corpus,null,2)+"\n");await mkdir("js",{recursive:true});await writeFile("js/sahifa-content.js","window.LITTLE_LANTERNS_SAHIFA = "+JSON.stringify(corpus)+";\n");
 console.log("Imported and validated "+duas.length+" supplications ("+duas.reduce((sum,d)=>sum+d.wordCount,0)+" words).");

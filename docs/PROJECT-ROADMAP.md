@@ -40,7 +40,7 @@ Each core dua record includes stable ID, collection ID, ordinal, source title, E
 
 ## Roadmap
 
-**Active reader-quality board:** [docs/READER-QUALITY-TASKBOARD.md](docs/READER-QUALITY-TASKBOARD.md). P0 reader bugs and P1 visual emphasis are tracked there.
+**Active reader-quality board:** [READER-QUALITY-TASKBOARD.md](READER-QUALITY-TASKBOARD.md). P0 reader bugs and P1 visual emphasis are tracked there.
 
 
 
