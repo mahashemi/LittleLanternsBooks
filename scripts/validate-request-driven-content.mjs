@@ -100,6 +100,7 @@ const globalCss=fs.readFileSync(path.join(root,"styles.css"),"utf8");
 const loadedReaderCss=globalCss;
 assert.ok(globalCss.includes("body:not(.reader-immersive){overflow-y:auto!important}"),"The normal site document must retain vertical scrolling.");
 assert.ok(globalCss.includes("#homeView.active{display:block;height:auto;min-height:0;overflow:visible"),"The home view must not be trapped in a fixed-height scrolling container.");
+assert.ok(globalCss.includes(".view:not(.active){display:none!important}"),"Inactive route views must be hidden so story content cannot remain visible after navigation.");
 assert.ok(globalCss.includes(".home-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),"Home stories must use a responsive tile grid.");
 assert.ok(globalCss.includes(".home-category-filters{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}"),"Home topic filters must wrap on larger screens.");
 assert.ok(globalCss.includes("overflow-x:auto;overflow-y:hidden;padding:1px 1px 8px;scrollbar-width:thin"),"Mobile topic filters must scroll horizontally without trapping page scrolling.");
