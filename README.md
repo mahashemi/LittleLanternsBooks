@@ -29,6 +29,12 @@ python3 -m http.server 8000
 Then visit http://localhost:8000.
 
 
+## Repository layout
+
+Browser stylesheets live in `css/`, runtime JavaScript and generated reader data live in `js/`, project documentation lives in `docs/`, and build/validation tools live in `scripts/`. The GitHub Pages entrypoint (`index.html`) stays at the repository root.
+
+See [Project structure](docs/PROJECT-STRUCTURE.md) for the file map, stylesheet responsibilities, lazy-loading order, and rules for safely moving or updating modules.
+
 ## Request-driven reading content
 
 Reading content is generated into a lightweight catalogue and one JSON file per page. The browser requests the catalogue only when the Reading or Rhymes view is opened, then requests a page only when the learner opens that chapter or navigates to that page. It does not download the rest of the chapter or the full collection. This applies equally to ordinary stories, STEM lessons, supplementary passages and all 54 complete Sahifa supplications.
