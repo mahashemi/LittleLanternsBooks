@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const app=fs.readFileSync("app.js","utf8");
+const app=fs.readFileSync("js/app.js","utf8");
 const source=fs.readFileSync("_tools/reading-content-source.js","utf8");
 const catalog=JSON.parse(fs.readFileSync("content/reading/catalog.json","utf8"));
 const sprite=fs.readFileSync("assets/stem-illustrations.svg","utf8");
-const visuals=fs.readFileSync("reader-visuals.css","utf8");
-const enhancements=fs.readFileSync("reading-enhancements.js","utf8");
-const layout=fs.readFileSync("reader-layout.css","utf8");
+const visuals=fs.readFileSync("css/reader-visuals.css","utf8");
+const enhancements=fs.readFileSync("js/reading-enhancements.js","utf8");
+const layout=fs.readFileSync("css/reader-layout.css","utf8");
 const media=[...source.matchAll(/media:m\("([^"]+)","([^"]+)","([^"]+)"\)/g)];
 const symbols=new Set([...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(match=>match[1]));
 const pageMedia=[];
@@ -19,7 +19,7 @@ assert.equal(pageMedia.length,20,"All authored STEM illustrations must be in sep
 assert.ok(!app.includes("exploreUrl")&&!app.includes("exploreLabel"),"External activity links must not be added to child page media.");
 assert.ok(!app.includes("current.chapterSourceUrl"),"External source URLs must not be rendered in the child reading pane.");
 assert.ok(app.includes('$("sourceNoteText").innerHTML=linkQuranSourceNote(chapter.source);'),"Keep source attribution without loading external activity pages.");
-assert.ok(app.includes('loadStyleOnce("./reader-visuals.css")'),"Reader visuals must load only when the reader is opened.");
+assert.ok(app.includes('loadStyleOnce("./css/reader-visuals.css")'),"Reader visuals must load only when the reader is opened.");
 assert.ok(visuals.includes(".story-art{display:none!important}"),"Decorative chapter art must stay out of the reading pane until requested.");
 assert.ok(!visuals.includes("little-lanterns-art-drift"),"Background artwork animation must not run in the reading pane.");
 assert.ok(visuals.includes("#readingView.active .story-reading-stage .story-art"),"The on-demand art panel must be available in the reader.");
