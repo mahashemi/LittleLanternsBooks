@@ -56,7 +56,7 @@ Feature modules and their stylesheets are loaded on demand by `js/app.js`. Keep 
 
 - `scripts/build-reading-content.mjs` builds the request-driven reading catalogue and page files.
 - `scripts/import-sahifa.mjs` imports the Sahifa source and generates `js/sahifa-content.js` plus the canonical data file.
-- `scripts/validate-*.mjs` contains focused regression checks. Update these when source paths or behavior contracts change.
+- `scripts/validate-*.mjs` contains focused regression checks. `validate-responsive-route-visibility.mjs` scans every stylesheet for inactive-reader display overrides; `validate-desktop-reader.mjs` checks desktop and short-viewport rules. Update these when source paths or behavior contracts change.
 - `.github/workflows/pages.yml` runs syntax checks, validation, content preparation, and deployment.
 
 When moving or renaming a runtime file, update all of the following together: `index.html` if it is an eager asset, the lazy loader in `js/app.js`, build/import scripts, CI syntax-check and commit paths, and regression tests. Keep `index.html`, `README.md`, `LICENSE`, `assets/`, `content/`, `data/`, `docs/`, `scripts/`, and `_tools/` at the root.
