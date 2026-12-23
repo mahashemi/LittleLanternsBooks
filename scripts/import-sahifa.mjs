@@ -31,7 +31,7 @@ if(!forceRefresh){
   stored.totalWordCount=stored.duas.reduce((sum,d)=>sum+d.wordCount,0);
   validateCorpus(stored);
   await writeFile("data/sahifa/core.json",JSON.stringify(stored,null,2)+"\n");
-  await writeFile("sahifa-content.js","window.LITTLE_LANTERNS_SAHIFA = "+JSON.stringify(stored)+";\n");
+  await mkdir("js",{recursive:true});await writeFile("js/sahifa-content.js","window.LITTLE_LANTERNS_SAHIFA = "+JSON.stringify(stored)+";\n");
   console.log("Validated and cleaned stored corpus: "+stored.count+" supplications ("+stored.totalWordCount+" words). Use --refresh to re-import the source PDF.");
   process.exit(0);
  }catch(error){if(error.code!=="ENOENT")throw error;}
