@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const html=fs.readFileSync("index.html","utf8");
-const app=fs.readFileSync("app.js","utf8");
+const app=fs.readFileSync("js/app.js","utf8");
 assert.ok(!html.includes("sahifa-content.js"),"The 1 MB Sahifa corpus must not be requested by the initial HTML");
 const scripts=[...html.matchAll(/<script\b[^>]*src=["'][^"']+["'][^>]*>/gi)].map(match=>match[0]);
 assert.ok(scripts.length>0&&scripts.every(tag=>/\bdefer\b/.test(tag)),"Application scripts must download without blocking HTML parsing");
 assert.ok(html.includes("media=\"print\" onload=\"this.media='all'\""),"External fonts must not block the first render");
 assert.ok(app.includes("function loadSahifaContent()"),"Sahifa loader must be defined by the app");
-assert.ok(app.includes('script.src="./sahifa-content.js"'),"The source corpus must load only through the lazy loader");
+assert.ok(app.includes('script.src="./js/sahifa-content.js"'),"The source corpus must load only through the lazy loader");
 assert.ok(app.includes("script.async=true"),"The source corpus must load asynchronously");
 assert.ok(app.includes('window.addEventListener("little-lanterns-sahifa-ready",hydrateSahifaContent)'),"The app must hydrate after the source file arrives");
 assert.ok(app.includes('activeChapterCategory==="sahifa"'),"Opening the Sahifa category must trigger loading");
