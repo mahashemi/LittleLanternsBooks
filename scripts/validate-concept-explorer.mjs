@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 const html=fs.readFileSync("index.html","utf8");
-const app=fs.readFileSync("app.js","utf8");
-const visuals=fs.readFileSync("reader-visuals.css","utf8");
-const layout=fs.readFileSync("reader-layout.css","utf8");
+const app=fs.readFileSync("js/app.js","utf8");
+const visuals=fs.readFileSync("css/reader-visuals.css","utf8");
+const layout=fs.readFileSync("css/reader-layout.css","utf8");
 assert.ok(html.includes('id="conceptExplorerToggle"'),"Reader toolbar must expose Concepts.");
 assert.ok(html.includes('id="conceptModal"')&&html.includes('id="conceptAnimation"'),"Accessible concept dialog and stage must exist.");
 assert.ok(html.includes('id="nextConcept"')&&html.includes('id="previousConcept"')&&html.includes('id="hearConcept"'),"Concept navigation and replay controls must exist.");
