@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const app=fs.readFileSync("app.js","utf8");
+const app=fs.readFileSync("js/app.js","utf8");
 const source=fs.readFileSync("_tools/reading-content-source.js","utf8");
 const catalog=JSON.parse(fs.readFileSync("content/reading/catalog.json","utf8"));
 assert.ok(source.includes("readingChapters.forEach((chapter,index)=>{"),"Build source must register all chapter metadata after content blocks.");
